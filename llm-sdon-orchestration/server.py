@@ -561,7 +561,8 @@ PARSER_MODES = ("hybrid", "rules", "llm_qwen", "llm_llama")
 PARSER_MODE = os.environ.get("SDON_PARSER_MODE", "hybrid")
 if PARSER_MODE not in PARSER_MODES:
     PARSER_MODE = "hybrid"
-LLM_ONLY_MODELS = {"llm_qwen": "qwen2.5:3b", "llm_llama": "llama3.2:1b"}
+from llm_client import PRIMARY_MODEL as _PM, FALLBACK_MODEL as _FM
+LLM_ONLY_MODELS = {"llm_qwen": _PM, "llm_llama": _FM}
 
 ROADM_RE = re.compile(r"^r\d+$")
 
