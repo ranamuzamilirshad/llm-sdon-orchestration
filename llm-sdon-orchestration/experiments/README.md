@@ -55,3 +55,13 @@ That is fine: step 6 includes rules and hybrid again.
 - The LLM prompt now also covers fiber cut/repair, degrade/clear and telemetry, and asks for
   the SLA. In hybrid mode the LLM fallback can now handle these too
   (e.g. "r1 aur r2 ke darmiyan fiber kaat do").
+
+## v2 evaluation (held-out test set)
+`testset.csv` (204 commands) was used to find the errors that led to the v2 changes
+(rule fixes, JSON-schema output for both models, a dedicated Llama prompt), so it is
+now a *development* set. `testset_heldout.csv` (124 commands) was written after the
+v2 code was frozen and was not used to change anything. No held-out command is
+closer than 0.85 (difflib ratio) to any development command or Llama example.
+
+    python3 run_benchmark.py --modes rules,hybrid,llm_qwen,llm_llama --runs 1 --live-safety --out results_v2_dev
+    python3 run_benchmark.py --testset testset_heldout.csv --modes rules,hybrid,llm_qwen,llm_llama --runs 1 --out results_v2_heldout
