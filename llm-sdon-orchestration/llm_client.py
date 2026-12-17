@@ -57,6 +57,23 @@ Return ONLY valid JSON. No explanation. No extra text.
 """
 
 
+_NS = {"type": ["string", "null"]}
+QWEN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "intent_type": {"type": "string", "enum": [
+            "PROVISION", "REMOVE", "VIEW", "CUT_FIBER", "REPAIR_FIBER",
+            "DEGRADE", "CLEAR_DEGRADATION", "TELEMETRY"]},
+        "action": _NS, "src": _NS, "dst": _NS,
+        "sla": {"type": ["string", "null"], "enum": ["GOLD", "SILVER", "BRONZE", None]},
+        "target": _NS, "lp_id": _NS, "r1": _NS, "r2": _NS,
+        "penalty_db": {"type": ["number", "null"]},
+    },
+    "required": ["intent_type", "action", "src", "dst", "sla", "target",
+                 "lp_id", "r1", "r2", "penalty_db"],
+}
+
+
 def call_single_model(model_name, user_text, timeout_sec):
     """Call one Ollama model and parse JSON response."""
     payload = {
@@ -64,13 +81,17 @@ def call_single_model(model_name, user_text, timeout_sec):
         "prompt": f"{SYSTEM_PROMPT}\nUser: \"{user_text}\"\nJSON Output:",
         "stream": False,
         "keep_alive": "60m",
+        "format": QWEN_SCHEMA,  # v2: JSON-schema constrained output
         "options": {
             "temperature": 0.0,
-            "num_predict": 200
+            "num_predict": 256
         }
     }
 
     response = requests.post(OLLAMA_URL, json=payload, timeout=timeout_sec)
+    if response.status_code == 400:
+        payload["format"] = "json"  # older Ollama without schema support
+        response = requests.post(OLLAMA_URL, json=payload, timeout=timeout_sec)
     response.raise_for_status()
 
     raw = response.json().get("response", "").strip()

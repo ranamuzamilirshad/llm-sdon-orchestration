@@ -392,7 +392,7 @@ def extract_osnr_penalty(text):
 # Strict Read-Only Inquiry Guard
 # ──────────────────────────────────────────────
 
-def is_question_or_inquiry(text):
+def is_question_or_inquiry(text, strong_only=False):
     """
     Questions and inquiries must never modify the dataplane.
     """
@@ -449,14 +449,28 @@ def is_question_or_inquiry(text):
         "kaya mn",
         "kaya main",
         "tell me whether",
-        "explain whether"
+        "explain whether",
+        # v2: consequence and "how" questions in Roman Urdu, misspelled "what if"
+        "kya asar",
+        "kya hoga",
+        "kya hota",
+        "kya banega",
+        "karte hain",
+        "kaise ",
+        "kese ",
     ]
+    if re.search(r"\bwh?at\s+if\b|\bwat\s+if\b|\bwhat\s+happens\b", text):
+        return True
 
     if any(
         phrase in text
         for phrase in strong_question_phrases
     ):
         return True
+
+    if strong_only:
+        # v2: only "?" and the strong question phrases above
+        return False
 
     inquiry_words = [
         "show",
@@ -806,7 +820,13 @@ def route_intent_smart(text):
     target_roadm = extract_roadm_target(text_clean)
     target_lp = extract_lp_id(text_clean)
 
-    if osnr_inquiry and (target_roadm or target_lp):
+    # v2: a command that changes OSNR (degrade / clear) is not a telemetry query
+    impairment_cmd = bool(re.search(
+        r"\b(?:degrad\w*|impair\w*|penalt\w*|noise|inject|apply|reduce|lower|kharab|"
+        r"clear|restore|normal|normalize|undo|wapas|khatam|hatao|remove)\b",
+        text_clean
+    ))
+    if osnr_inquiry and (target_roadm or target_lp) and not impairment_cmd:
         return {
             "action": "TELEMETRY_QUERY",
             "roadm": target_roadm,
@@ -814,12 +834,32 @@ def route_intent_smart(text):
             "text": text
         }
 
+    # v2: impairment commands are decided before fiber and removal rules, so that
+    # "LP-005 ki degradation khatam karo" clears the impairment instead of
+    # removing the lightpath.
+    v2_lp = extract_lp_id(text_lower)
+    if v2_lp and not is_question_or_inquiry(text_lower, strong_only=True):
+        has_imp_noun = bool(re.search(
+            r"\b(?:degrad\w*|impair\w*|penalt\w*|noise|osnr|signal)\b", text_lower))
+        has_clear_verb = bool(re.search(
+            r"\b(?:clear|remove|khatam|hatao|hata|restore|normal|normalize|undo|wapas|recover)\b",
+            text_lower))
+        has_degrade_verb = bool(re.search(
+            r"\b(?:degrade|impair|inject|apply|add|reduce|lower|kharab)\b|\bpenalt\w*\b|\bby\s+\d+(?:\.\d+)?\s*db\b",
+            text_lower))
+        if has_imp_noun and has_clear_verb and not re.search(r"\bby\s+\d", text_lower):
+            return {"action": "CLEAR_DEGRADATION", "id": v2_lp}
+        if has_imp_noun and has_degrade_verb:
+            return {"action": "DEGRADE_LIGHTPATH", "id": v2_lp,
+                    "penalty_db": extract_osnr_penalty(text_lower)}
+
     # If it's a general question (not specific OSNR), treat as VIEW
     if is_question_or_inquiry(text_lower):
         return {
             "action": "VIEW",
             "text": text
         }
+
 
     src, dst = extract_host_pair_from_text(
         text_lower
@@ -890,6 +930,8 @@ def route_intent_smart(text):
         "fiber band",
         "link band",
         "tor do",
+        "kaat",
+        "kat do",
         "thod",
         "tordo",
         "remove fiber",
@@ -1066,7 +1108,7 @@ def route_intent_smart(text):
     ]
 
     if any(
-        word in text_lower
+        re.search(r"\b" + re.escape(word) + r"\b", text_lower)
         for word in read_only_words
     ):
         return {
