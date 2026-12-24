@@ -183,18 +183,250 @@ def topology_required_response():
     }), 409
 
 
+# ==== V3 RULE HELPERS ====
+# v3: typo-tolerant keyword normalization for the rule parser.
+# Each word of the command that is not a known command word is compared with
+# the command vocabulary (difflib ratio >= 0.75, same first letter, length
+# difference <= 2). Common English words and Roman Urdu words are protected,
+# so "remote" never becomes "remove". Words with digits (h12, r3, LP-5) are
+# never touched. The LLM always receives the original text.
+import difflib as _difflib
+
+_V3_VOCAB = set("""
+provision provisions connect connects create establish build setup set make add need want give request allocate reserve configure
+remove delete disconnect clear destroy drop terminate release cancel wipe purge deprovision decommission
+cut sever break broken fail failure snap shut disable down
+repair restore recover reconnect fix mend heal revert reset undo enable reinstate
+degrade degradation impair impairment inject apply penalty noise reduce lower normal normalize worsen decrease
+gold silver bronze sla protection protected
+lightpath lightpaths path paths fiber fibre fibers link links span spans cable host hosts roadm roadms transponder transponders
+connection connections circuit circuits service services channel channels wavelength
+between from what possible feasible show list display status details summary telemetry osnr power signal quality
+banao bana bnao jodo jod jodna jor joro jordo hatao hata mita mitao khatam chalu wapas theek chahiye band kaat kaato tod todo tor
+teardown
+dobara bahaal saaf khali gira girao laga lagao kharab pehle jaisi jaisa tarika batao btao
+""".split())
+_V3_SHORT_TYPOS = {
+    "ct": "cut", "gld": "gold", "wht": "what", "wat": "what", "slvr": "silver",
+    "brnz": "bronze", "rmv": "remove", "dlt": "delete", "cnct": "connect",
+    "shud": "should", "brake": "break", "shld": "should", "cn": "can", "plz": "please", "pls": "please",
+}
+_V3_BY_LETTER = {}
+for _w in _V3_VOCAB:
+    _V3_BY_LETTER.setdefault(_w[0], []).append(_w)
+_V3_PROTECTED = set("""
+added adder addie addis addo addon adds addy adhd advocate aided alcatel alicante allocated
+allocates allocating allocation allotted allstate aly amply apl app appel appl apple appleby
+aptly aur baa baad baal baba baca bad bada bade badr bahama bahamas bahn bain baja bak baka bala
+bald bama ban banal banana banc banco banda bandai bandar banded bandit bands bandy bane bang
+banged bangla bani banjo bank banked banned bans bantam banwa banyan bao bara barak bard barn
+baronet bata bataiye batao bea bead beak beaks bean beaten bend bianca bid bil bild bind blanca
+bland bleak boland bona bond bone bono bra bracken brad brake bran brand brandi brando brands
+brandt brandy bre brea bread breaker breakin breaks breakup bream bren brno broaden broke broker
+brokers bron bronte bronzed bronzer bronzes brooke brookes browne browned brownie btao bud bui
+builder builds buildup built bund cab cabal cables cadence cae cal cale caleb calle calum
+canceled cancels cancer cancers candace candice cane canelo canine canines canned cannes capable
+car carle cate cbe cea cedar cesar cha chaise chala chalk chance chancel chances chanel chaney
+change changers changes channeled chapel chapels chau cheated cheater chl chu chute circuitry
+circulate circulates circus circuses citrate cla clair clara clare clark clary cle clean cleaner
+cleared clearer clearly clears cleary cleaver clerk clout coercion collection collections
+collects conceal conception conceptions concepts concerts concoction conditions conduction
+conducts confide configured configuring confine confines confirm confirmed confuse congestion
+congregations conjunction conjure connacht connected connecting connector connectors conned
+conner connie connotation connotations consecration consents constructions contacts contention
+contents contests contexts continent continents contraction contractions convection convention
+conventions convents conversations converts conviction convictions convicts convocation cornet
+correction corrections corrects count court crafted crate crater craters crates creamed creamer
+crease creases created creates creatine creative creator creature cree cremated crested crete
+crust cult cults cunt cunts curable curate curated curt cute cuter cutie cuts dabble dara dawn
+deals decade decals deceased declares decommissioned decompression decoration decreased
+decreases decreasing decree decreed decrees dedication defamation deflate deflect defrauded
+degeneration degraded degrades degrading degrasse degree dele delegate delegation deleted
+deletes deltas denigrate dental dentistry deon deplete depleted deposition depression derail
+derivation derp desegregation desirable desoto destroyed destroyer destroys detail detailed
+detailing detain detainees devils diablo dialed dion diplomacy disabled disables disabling
+disbelief disconnected disconnects discontent discontinue discount dismal dismantle dismay
+disown disparity dispel displace displaced displaces displayed displays distal divisible doable
+doin don dona done dong dons dont doon dope dora dorn dow dowd downed downer downes downey
+downgrade downie downs downy drinkable drip droop droopy drops drown drowns dystrophy enabled
+enabler enablers enables enviable established establishes faber facial facile fai failed fails
+failures fain fair faire fairer fairly faisal fait fal falk fall fallible family farm faro felix
+fer fib fibres fibrous fie fiery figure fil file fill fillers film filters finders finer fingers
+fir fire fired fires firm firs fishers fiver fixed fixer fixes flail flexible flier fliers foal
+foam foil fomo form frail fre fro frog frome fromm froome gaia gao gaol gave gia gian giga gila
+gina gio gir girard girl giro gita given givens giver givers gives giveth giza glad goad goal
+god gods gol golden goldie golds golf good gould gove gra grab grad graf gram gran gras gray
+graz grieve gro haa haan haas haha hai hail hain hal hala hale half hall halo halt hama hana hao
+hara hart hast hasta hat hate hath hats haul haut hea head healed healer healey heals health
+healy heap hear heat heel heil hel hela held heli hell helm helo help hera herald herbal hinata
+hist hoes hogs hoist holt homs honest hons hoot hops hors horst hos hose hoses hosp hoss hosted
+hostel hostels hostess hot hota hots hows hoyt hss hst hts impaired impairments impairs impart
+imparts impatient impatiently impeachment impediment impediments improvement infect infects
+injected injector injects inkjet insect insects inspect jai jails jaise janis jas jiro jis joao
+jodi jodie jody johor jojo joked joker jon jonah jonas joo joon jordi jordy jorge jour jsa judo
+juror ka kai kaka kal kala kali kama kana kant kanto kao kar kara karat karate karna karo kart
+kat kata kate kath kato katy katz kaya ke khaki khalid khalifa khalil ki kia ko kohli kya laa
+lag lagana lagi lago lagos lags lagta laguna lain lala lama lana lang lao lara largo last lava
+lest lga lian libs lick licks lids lien liens lies lift liga lik like likes lin lina lind line
+lines ling linked linker linkin linn lino lint linus linz lion lions lips lis lisa lise lisp
+listed listen lister liston lists liszt lit lita lite litt loin loins lois loner lor loser lost
+lover low lowe lowered lowers lowery lowes lowry lpga lsat lst luis lust lyin mace mack mackey
+mackie made mae mage maia mak maker makers makes makeup maki mako male mame mane mao mare mark
+marked marker market markey markle mask masked mata mate maze mead mean med medi meds mein meld
+men mena mended mendel mendes mendez meng mens ment menu meta mia miao mica mika mike mila milt
+mina mind mint mio mira misa mist mit mite mitra mitral mitt mittal mond mota mta neared necked
+ned nee needed needle needs needy neel neet nene nerd nested netted neue neve nie nis noe noi
+noire noises noisy noma nominal noose nora norm norma normalcy normalised normalized normalizing
+normally normals norman normans normative norse norwalk nos nose nosed noses nosey pact pacts
+pah paltry pant pants par part parts pas passable past pasts pat pata patch patches patchy pate
+pathos pats patsy pearly peat pee peele pele pelle penal penalties per perfected perfection
+permissions persecution phat phs plat plath ple plenty plotted poe poisson poker popsicle por
+poser possibly pow powder powders powdery powered powers prat pre precaution precautions precede
+precision predicted prediction predictions proceed processions procreation procter production
+productions professions profusion project projected projecting projection projections promising
+prosecuted prosecuting prosecution prosecutions prospecting protect protecting protections
+protective protector protectors protects protege proteins protest protested protester protesting
+protracted providing proving provisional proviso provocation prowler pts pug puget pur pure
+puree purer purged purges purse quaint qualify qualities quantity rad ram rams rear receiver
+receivers recollect reconnected reconvene record recorder recorders recount recovered recovers
+recovery rector redstone reduced reduces ree reese reeve reeves rehearse rehearsed reinstall
+reinstalled reinstated reinstating reiterate relapse relapsed relays released releases releasing
+relegated relevance relies remo remodel remorse remote removal removed remover removes repaid
+repaint repaired repairs requested requests requires res resent resents reserved reserves
+reserving reservoir resets residue resistant resistor resistors resolve resonator resort
+resorted resource resources respect rest restart restarted restated rested resto reston restored
+restores restoring rests ret retest retire retort retorted reuse revelry reverb revere revered
+reverie reverse reverted reverts revolve revolver revolvers rhoades roa road roadmap roads roald
+roam roams rod rods rom roms rove rover rovers saa saab saad saas saba saf safe saga saif saipan
+sala salad salafi salah salam salas salma salsa sama san sana sand sands sane sang sani sank
+sano sans sansa sant sap sapp saps sara sas sata sats saver sawn saya scala scan scans scent se
+sean searches seat seats sect sects seder see seer selma seminal sena sent sentries sep sept
+septa ser serie series serine serve served server servers serves serviced servicing servings
+servitude seth sethi seti seton sets setups seven several severe severed severn severus sewer
+shadow shan shao shat shaw sheer sheet shit shiver shivers sho shoe shoo shop shot shou shout
+shouts showed shower shown shows showy shriver shu shui shultz shun shunt shuts sian sieve sign
+signage signaled signals sila silas silva silvers silvery simpler sina sinaloa skeet slab slabs
+slack slade slag slain slam slams slang slant slap slaps slash slate slats slav slave slavery
+slavs slaw slay slays sleet slept sliver sloan slow slut smelt smut sna snag snape snappy snaps
+sneer snip snow snp sns soap soho sola solar solver solvers sona sow sown sows spa spain spam
+spanish spank spar spas spasm spat spawn spawns spca speer spelt spent spiller spin spinal spins
+splat spoiler sprain sprang sps spun stan stans starts startup startups stat states statins
+statist stats statue statues stature statuses statute statutes steer stent stepan steve stevie
+stiller stow stp straits stratum straus strauss stu stump sugary suit summa summaries summarily
+summarise summarize summer summery sup supervise supervises supt survives swan swans swap sweat
+sweet swept swerve tabor tak taka tara tarik tee tek tenor terminal terminals terminated
+terminates terminating termination terminator termite termites tha the thee theme there these
+thi thoda thor thorn thorp three timor toad toads toda today todd toddy todos toed togo told
+toledo tomar tomo toned toner too took tool toon toot tora torah torch tore tori torn toro torre
+torso tort torts torus tory toto tour toure tours towed tower toyed transducer transducers
+transformers transgender transport transporter transporters transports transpose transposed trod
+troika tudor tumor tutor und undone undp uno unto waa wait walnut walt wan wand wane wang wani
+wank wanted wanton wants wap warn wart was wasn wasnt wasps wat watt wavelengths wean wechat
+went wha wham whats wheat whet whip whit whoa wide wie wien wife wile wimp wine wip wiped wiper
+wipers wipes wire wise wisp wnt wont wore workmen worn worse worsened worsens wpa wps wraps wren
+marammat durust shor short share shore kharabi kami kam ghata ghatao barha barhao mansookh alag nuqs door rabta raabta sahi kamzor nikaal muqarrar rukawat close closed launch start started stop stopped halt
+""".split())
+
+
+def _v3_fix_word(match):
+    word = match.group(0)
+    if word in _V3_SHORT_TYPOS:
+        return _V3_SHORT_TYPOS[word]
+    if len(word) < 3 or word in _V3_VOCAB or word in _V3_PROTECTED:
+        return word
+    close = _difflib.get_close_matches(
+        word, _V3_BY_LETTER.get(word[0], []), n=1, cutoff=0.75)
+    if close and abs(len(close[0]) - len(word)) <= 2:
+        return close[0]
+    return word
+
+
+def v3_normalize(text):
+    """Lower-case the command and correct misspelled command words."""
+    text = str(text or "").lower().replace('"', "").replace("'", "")
+    return re.sub(r"(?<![a-z0-9])[a-z]+(?![a-z0-9])", _v3_fix_word, text)
+
+
+def _has(pattern, text):
+    return bool(re.search(pattern, text))
+
+
+# Intent keyword patterns (matched on the normalized text, whole words).
+V3_PROVISION = (
+    r"\b(?:provision\w*|connect|connects|connecting|create|creates|establish\w*|build|"
+    r"set\s*up|setup|make|add|bring\s+up|mila\s+do|milao|link\s+up|hook\s+up|spin\s+up|turn\s+up|"
+    r"need|want|like|give\s+me|request\w*|allocate|reserve|configure|deploy|route|open|"
+    r"laga\s+do|lagao|chala\s+do|rabta|raabta|activate|assign|join|connection\s+kar\w*|start|launch|install|shuru|mila\w*|"
+    r"chahiye|chahie|chaiye|jod|jodo|jodna|jod\s+do|jodd|jor|joro|jordo|jor\s+do|"
+    r"bana|banao|bnao|banado|bana\s+do|banwa\w*|"
+    r"new\s+(?:\w+\s+){0,2}(?:path|lightpath|circuit|service|connection|link))\b"
+)
+V3_REMOVE = (
+    r"\b(?:withdraw|end|tear\s+(?:\S+\s+){1,4}down|(?:take|pull|get)\s+(?:\S+\s+){1,5}off|nahi\s+chahiye|remove\w*|delete\w*|disconnect\w*|clear|tear\s*down|teardown|take\s+down|"
+    r"drop|destroy|terminate|kill|release|deprovision|decommission|cancel|get\s+rid|"
+    r"wipe|purge|saaf|khatam|band|khali|hatao|hata|hata\s+do|hatwa\w*|mita|mitao|mita\s+do|"
+    r"nikal\w*|nikaal\w*|mansookh|scrap|retire|discontinue|close|evacuate|vacate|empty|free|stop|(?:out\s+of|from)\s+service|shut|uda\s+do|udao|clean\s+up|flush|erase|shut\s+down|offline|tod|tod\s+do|tor\s+do|todo|kaat|kaat\s+do)\b"
+)
+V3_CUT = (
+    r"\b(?:cut|cuts|sever\w*|break|breaks|broken|fail|fails|failure|snap|shut|disable|down|take\s+down|"
+    r"bring\s+down|tod|todo|tod\s+do|tor|tordo|tor\s+do|thod|kaat|kaato|kat|kat\s+do|"
+    r"pull\s+(?:\S+\s+){0,5}out|remove|delete|disconnect|hatao|drop|band|kill|unplug|pull\s+the\s+plug|knock\s+out|isolate|khatam|fault|offline|loss|deactivate|interrupt|outage|block|gira\w*|nikal\w*|nikaal\w*|hata\w*|close|stop|halt|switch\s+off|turn\s+off|alag|out\s+of\s+service)\b"
+)
+V3_REPAIR = (
+    r"\b(?:undo|reverse|repair\w*|fix\w*|mend\w*|restor\w*|recover\w*|reconnect\w*|revert|heal|reinstate|re-?enable|"
+    r"bring\s+(?:\S+\s+){0,5}back|working\s+again|back\s+up|back\s+online|up\s+again|up\s+kar\w*|splice\w*|(?:to|in|into)\s+service|theek|thik|marammat|durust|sahi|reactivate|activate|reopen|(?:running|healthy|alive|online)\s+again|bring\s+(?:\S+\s+){1,5}up|chala\w*|enable|switch\s+on|turn\s+on|"
+    r"jod|jodo|jod\s+do|jor|jor\s+do|bahaal|bahal|chalu|wapas|dobara)\b"
+)
+V3_IMP_NOUN = r"\b(?:degrad\w*|impair\w*|penalt\w*|noise|osnr|snr|signal|quality|kharabi|shor|nuqs)\b"
+V3_CLEAR_VERB = (
+    r"\b(?:clear|remove|khatam|hatao|hata|restore|normal|normalize|undo|wapas|recover|"
+    r"reset|revert|theek|thik|durust|sahi|heal|fix|repair|wipe|erase|delete|eliminate|mita|mitao|saaf|door|no\s+longer|lift|cancel|strip\w*)\b|"
+    r"\b(?:take|get|pull)\s+(?:\S+\s+){0,5}(?:off|away)\b|\bpehle\s+jais[aie]\b"
+)
+# v6: "remove the 10 dB penalty" takes a penalty off although it names a dB value.
+V6_TAKE_OFF = (
+    r"\b(?:drop\s+(?:the\s+)?(?:penalty|noise|impairment|degradation)|remove|clear|lift|cancel|undo|strip\w*|wipe|erase|delete|eliminate|hata\w*|khatam|mita\w*|door|"
+    r"(?:take|get|pull)\s+(?:\S+\s+){0,6}(?:off|away))\b"
+)
+V6_MAKE_WORSE = (
+    r"\b(?:degrade|impair|inject|apply|add|reduce|lower|worsen|decrease|introduce|put|gira\w*|laga|lagao|"
+    r"daal\w*|dalo|kam|kami|kamzor|ghata\w*|barha\w*|neeche|niche|by|knock|set|give)\b"
+)
+V3_CLEAR_STRONG = r"\b(?:theek|thik|durust)\s+(?:kar|ho)\w*|\bnormal\s+kar\w*|\bpehle\s+jais[aie]\b|\bnormali[sz]e\b"
+V3_DEGRADE_VERB = (
+    r"\b(?:degrade|impair|inject|apply|add|reduce|lower|kharab|worsen|decrease|introduce|put|"
+    r"gira|girao|gira\s+do|laga|lagao|laga\s+do|daal\w*|dalo|kam|neeche|niche|bigaa?d\w*|bigaa?r\w*|needs?|hit|simulate|kami|kamzor|ghata\w*|barha\w*|set|give|knock|bump|increase|raise|weaken)\b|\bpenalt\w*\b|"
+    r"\bby\s+\d+(?:\.\d+)?\s*db\b"
+)
+# Question markers that make a command a question (read-only).
+V3_QUESTION = (
+    r"^\s*(?:is|are|does|do|did|has|have|had|was|were|who|whose|when|where|why|which|what|how|predict|expected?|explain|describe|"
+    r"will|would|could|can|should|shall|may|might|if|suppose|"
+    r"assuming|imagine|agar)\b|"
+    r"\b(?:tarika|tareeka|tareeqa|tariqa|kya|kaya|kyun|kyon|kitna|kitni|kitne|konsa|"
+    r"kaunsa|kaun|kon|kaunse|konse|konsi|kaunsi|konsa|hoga|hogi|honge|padega|padegi|agar|suppose|hypothetical\w*|possible|posible|feasible|asar|kis|"
+    r"sakta|sakti|sakte|skta|skti|skte|saktay)\b|"
+    # negations: "don't remove LP-2", "LP-5 ko mat hatao"
+    r"\b(?:dont|do\s+not|must\s+not|should\s+not|shouldnt|mustnt|never|mat|mt)\b|"
+    r"\b(?:under|in)\s+no\s+(?:circumstances?|case|event)\b|\bon\s+no\s+account\b|\bby\s+no\s+means\b|"
+    r"\b(?:nahi|nahin|na)\s+(?:kar|karo|karna|karein|karen|hatana|hatao|kaatna|jodna|todna)\b|"
+    # planning only: "dry run", "simulate only", "estimate impact", "compare"
+    r"\b(?:dry\s*run|simulat\w+\s+only|only\s+simulat\w+|just\s+simulat\w+|(?:do\s+not|without)\s+apply\w*|confirm|verify|estimate|impact|effect|compare|preview|plan)\b|"
+    # indirect questions: "I want to know if ...", "wondering whether ..."
+    r"\bknow\s+(?:if|whether)\b|\bwonder\w*|\bwhether\b|\bcurious\b|"
+    # v6: waiting and leaving things alone
+    r"^\s*(?:wait|leave|avoid|keep|hold)\b|\bhold\s+off\b|\brehne\s+d\w+|\bbaghair\b|\bse\s+pehle\b"
+)
+
+
 def normalize_host_name(value):
+    """v3: only "h12", "host 12" or a bare number are hosts. ROADMs (r1),
+    transponders (tp1) and lightpaths (LP-001) are rejected (None)."""
     value = str(value or "").lower().strip()
-    value = value.replace("host", "").strip()
-
-    digits = "".join(
-        filter(str.isdigit, value)
-    )
-
-    if digits:
-        return f"h{int(digits)}"
-
-    return value
+    match = re.fullmatch(r"(?:h|host)?\s*[\-_]?\s*(\d+)", value)
+    if match:
+        return f"h{int(match.group(1))}"
+    return None
 
 
 def normalize_lp_id(value):
@@ -226,6 +458,13 @@ def extract_lp_id(text):
         r"\blp[\s\-_]?(\d+)\b",
         str(text or "").lower()
     )
+
+    if not match:
+        # v3: "lightpath 4", "lightpath number 4", "lightpath #4"
+        match = re.search(
+            r"\blight\s*path\s*(?:numbered|number|no\.?|num|#)?\s*[\-_]?(\d+)\b",
+            str(text or "").lower()
+        )
 
     if not match:
         return None
@@ -278,12 +517,13 @@ def extract_roadm_pair(text):
             "span",
             "link",
             "roadm",
-            "connection",
-            "connect"
+            "cable"
         ]
     ):
+        # v3: numbers of hosts, transponders and lightpaths are not ROADMs
+        # ("disconnect host 6 and host 14" is not a fiber cut r6-r14).
         cleaned = re.sub(
-            r"\blp[\s\-_]?\d+\b",
+            r"\b(?:lp|host|h|tp|transponder|light\s*path(?:\s*(?:number|no\.?|#))?)[\s\-_]*\d+\b",
             "",
             text
         )
@@ -385,7 +625,8 @@ def extract_osnr_penalty(text):
     if match:
         return float(match.group(1))
 
-    return 30.0
+    # v5: no hidden default. Without a dB value the command is incomplete.
+    return None
 
 
 # ──────────────────────────────────────────────
@@ -396,12 +637,17 @@ def is_question_or_inquiry(text, strong_only=False):
     """
     Questions and inquiries must never modify the dataplane.
     """
-    text = str(text or "").lower().strip()
+    text = v3_normalize(str(text or "").strip())
 
     if not text:
         return True
 
     if "?" in text:
+        return True
+
+    # v3: question words anywhere (kya, tarika, sakta, possible) or a question
+    # opening (is / can / should / if / agar ...).
+    if _has(V3_QUESTION, text):
         return True
 
     strong_question_phrases = [
@@ -531,8 +777,9 @@ def is_question_or_inquiry(text, strong_only=False):
         "impair"
     ]
 
+    # v3: whole words only ("what" must not match "whatever").
     has_inquiry = any(
-        word in text
+        re.search(r"\b" + re.escape(word) + r"(?:s|ing|ed)?\b", text)
         for word in inquiry_words
     )
 
@@ -570,98 +817,142 @@ _route_trace = threading.local()
 #   hybrid      rules first, LLM only when no rule matches (normal use)
 #   rules       rules only, the LLM is never called
 #   llm_qwen    LLM only, qwen2.5:3b, no rules
-#   llm_llama   LLM only, llama3.2:1b, no rules
-PARSER_MODES = ("hybrid", "rules", "llm_qwen", "llm_llama")
+#   llm_llama   LLM only, llama3.1:8b (v3; was llama3.2:1b), no rules
+#   llm_qwen7   LLM only, qwen2.5:7b (v4), no rules
+PARSER_MODES = ("hybrid", "rules", "llm_qwen", "llm_llama", "llm_qwen7")
 PARSER_MODE = os.environ.get("SDON_PARSER_MODE", "hybrid")
 if PARSER_MODE not in PARSER_MODES:
     PARSER_MODE = "hybrid"
-from llm_client import PRIMARY_MODEL as _PM, FALLBACK_MODEL as _FM
-LLM_ONLY_MODELS = {"llm_qwen": _PM, "llm_llama": _FM}
+from llm_client import PRIMARY_MODEL as _PM, FALLBACK_MODEL as _FM, QWEN_LARGE_MODEL as _QL
+LLM_ONLY_MODELS = {"llm_qwen": _PM, "llm_llama": _FM, "llm_qwen7": _QL}
 
 ROADM_RE = re.compile(r"^r\d+$")
 
 
-def _clean_roadm(value):
-    value = str(value or "").strip().lower().replace(" ", "")
-    value = re.sub(r"^(?:roadm|roadam|rodam)[-_]?", "r", value)
-    return value if ROADM_RE.match(value) else None
+def _sort_targets(llm_result):
+    """v6: sorts the model's "targets" list by device type, keeping the order."""
+    found = {"host": [], "roadm": [], "tp": [], "lp": []}
+    targets = llm_result.get("targets") or []
+    if isinstance(targets, str):
+        targets = [targets]
+    for kind, number in re.findall(
+        r"(?<![a-z])(lightpath|lp|transponder|tp|roadm|r|host|h)[\s\-_]*(\d+)",
+        " ".join(str(t) for t in targets).lower()
+    ):
+        number = int(number)
+        kind, name = {
+            "lightpath": ("lp", f"LP-{number:03d}"), "lp": ("lp", f"LP-{number:03d}"),
+            "transponder": ("tp", f"tp{number}"), "tp": ("tp", f"tp{number}"),
+            "roadm": ("roadm", f"r{number}"), "r": ("roadm", f"r{number}"),
+            "host": ("host", f"h{number}"), "h": ("host", f"h{number}"),
+        }[kind]
+        if name not in found[kind]:
+            found[kind].append(name)
+    return found
 
 
-def map_llm_extended(llm_result):
-    """Maps the fiber, impairment and telemetry intents the LLM can return."""
-    intent_type = str(llm_result.get("intent_type", "")).upper()
-
-    if intent_type in ("CUT_FIBER", "REPAIR_FIBER"):
-        r1 = _clean_roadm(llm_result.get("r1"))
-        r2 = _clean_roadm(llm_result.get("r2"))
-        if r1 and r2 and r1 != r2:
-            return {"action": intent_type, "r1": r1, "r2": r2}
-        return None
-
-    if intent_type in ("DEGRADE", "CLEAR_DEGRADATION"):
-        lp_id = normalize_lp_id(llm_result.get("lp_id"))
-        if not lp_id:
-            return None
-        if intent_type == "CLEAR_DEGRADATION":
-            return {"action": "CLEAR_DEGRADATION", "id": lp_id}
-        try:
-            penalty = float(llm_result.get("penalty_db"))
-        except (TypeError, ValueError):
-            penalty = 30.0
-        return {"action": "DEGRADE_LIGHTPATH", "id": lp_id, "penalty_db": penalty}
-
-    if intent_type == "TELEMETRY":
-        target = _clean_roadm(llm_result.get("target"))
-        return {
-            "action": "TELEMETRY_QUERY",
-            "roadm": target,
-            "lp_id": normalize_lp_id(llm_result.get("lp_id")),
-            "text": "",
-        }
-
-    return None
+def _llm_intent_is_grounded(intent, text):
+    """v5.1: every device, lightpath and dB value of a network change must be
+    written in the text. A model may never fill in a target the operator did
+    not name. The check can only block a change, never create or correct one."""
+    if intent.get("action") in ("VIEW", "TELEMETRY_QUERY"):
+        return True
+    said = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(text or ""))}
+    said |= {float(n) for n in re.findall(r"\d+", str(text or ""))}
+    for key in ("src", "dst", "id", "target", "r1", "r2", "penalty_db"):
+        value = intent.get(key)
+        if value is None:
+            continue
+        number = re.search(r"\d+(?:\.\d+)?", str(value))
+        if not number or float(number.group(0)) not in said:
+            return False
+    return True
 
 
 def map_llm_only(llm_result, text):
-    """LLM-only mode: turn the LLM output into an intent with no rule help."""
+    """LLM output -> intent, or a read-only VIEW if a target is missing or was
+    not named in the text. Used the same way for every model."""
+    intent = _map_llm_fields(llm_result, text)
+    if _llm_intent_is_grounded(intent, text):
+        return intent
+    return {"action": "VIEW", "text": text}
+
+
+def _map_llm_fields(llm_result, text):
+    """Turn the LLM output into an intent with no rule help.
+
+    v6: the action follows from the verb family the model chose (intent_type),
+    the object it named and the TYPE of the targets. Two ROADMs are always a
+    fiber, a lightpath id with a SIGNAL object is always an impairment. If the
+    targets do not fit the action, nothing is changed (VIEW)."""
+    view = {"action": "VIEW", "text": text}
     if (
         not str(llm_result.get("_source", "")).startswith("LLM")
         or "error" in llm_result
     ):
-        return {"action": "VIEW", "text": text}
+        return view
 
-    extended = map_llm_extended(llm_result)
-    if extended:
-        if extended["action"] == "TELEMETRY_QUERY":
-            extended["text"] = text
-        return extended
+    intent_type = str(llm_result.get("intent_type") or "").upper()
+    request_type = str(llm_result.get("request_type") or "").upper()
+    obj = str(llm_result.get("object") or "").upper()
+    found = _sort_targets(llm_result)
+    hosts, roadms, tps, lps = (found[k] for k in ("host", "roadm", "tp", "lp"))
 
-    intent_type = str(llm_result.get("intent_type", "")).upper()
+    if intent_type == "TELEMETRY":
+        return {"action": "TELEMETRY_QUERY", "roadm": roadms[0] if roadms else None,
+                "lp_id": lps[0] if lps else None, "text": text}
+
+    # v4: anything but a COMMAND is read-only, whatever intent it names.
+    if request_type != "COMMAND":
+        return view
+
+    span = len(roadms) == 2 and not (hosts or tps or lps)
+    one_lp = len(lps) == 1 and not (hosts or roadms or tps)
+
+    # The same verb means different actions on different objects: "disconnect"
+    # or "remove" a fiber is a cut, "join" a fiber is a repair, "remove" or
+    # "fix" the noise of a lightpath is clearing its impairment.
+    if intent_type == "REMOVE" and span and obj == "FIBER":
+        intent_type = "CUT_FIBER"
+    elif intent_type == "PROVISION" and span and obj == "FIBER":
+        intent_type = "REPAIR_FIBER"
+    elif intent_type in ("REMOVE", "REPAIR_FIBER") and one_lp and obj == "SIGNAL":
+        intent_type = "CLEAR_DEGRADATION"
+
+    if intent_type in ("CUT_FIBER", "REPAIR_FIBER"):
+        return {"action": intent_type, "r1": roadms[0], "r2": roadms[1]} if span else view
+
+    if intent_type == "DEGRADE":
+        try:
+            penalty = abs(float(llm_result.get("penalty_db")))
+        except (TypeError, ValueError):
+            penalty = 0.0
+        if one_lp and penalty:  # v5: no hidden default penalty
+            return {"action": "DEGRADE_LIGHTPATH", "id": lps[0], "penalty_db": penalty}
+        return view
+
+    if intent_type == "CLEAR_DEGRADATION":
+        return {"action": "CLEAR_DEGRADATION", "id": lps[0]} if one_lp else view
 
     if intent_type == "PROVISION":
-        src = normalize_host_name(llm_result.get("src"))
-        dst = normalize_host_name(llm_result.get("dst"))
-        if src and dst:
-            return {
-                "action": "PROVISION", "src": src, "dst": dst,
-                "sla": normalize_sla(llm_result.get("sla") or "SILVER"),
-            }
+        if len(hosts) == 2:
+            return {"action": "PROVISION", "src": hosts[0], "dst": hosts[1],
+                    "sla": normalize_sla(llm_result.get("sla") or "SILVER")}
+        return view
 
     if intent_type == "REMOVE":
-        lp_id = normalize_lp_id(llm_result.get("lp_id"))
-        target = str(llm_result.get("target") or "").lower().replace(" ", "")
-        src = normalize_host_name(llm_result.get("src"))
-        dst = normalize_host_name(llm_result.get("dst"))
-        if lp_id:
-            return {"action": "REMOVE_BY_ID", "id": lp_id}
-        if re.match(r"^tp\d+$", target):
-            return {"action": "REMOVE_BY_TP", "target": target}
-        if _clean_roadm(target):
-            return {"action": "REMOVE_BY_ROADM", "target": _clean_roadm(target)}
-        if src and dst:
-            return {"action": "REMOVE_BY_HOSTS", "src": src, "dst": dst}
+        if len(lps) == 1:
+            return {"action": "REMOVE_BY_ID", "id": lps[0]}
+        if lps:
+            return view
+        if len(tps) == 1:
+            return {"action": "REMOVE_BY_TP", "target": tps[0]}
+        if len(hosts) == 2:
+            return {"action": "REMOVE_BY_HOSTS", "src": hosts[0], "dst": hosts[1]}
+        if len(roadms) == 1 and not hosts and not tps:
+            return {"action": "REMOVE_BY_ROADM", "target": roadms[0]}
 
-    return {"action": "VIEW", "text": text}
+    return view
 
 
 def _traced_llm(text, only_model=None):
@@ -674,6 +965,8 @@ def _traced_llm(text, only_model=None):
     _route_trace.llm = {
         "source": result.get("_source"),
         "raw_response": result.get("_raw"),
+        "attempts": result.get("_attempts"),
+        "call_errors": result.get("_call_errors") or [],
         "parsed": {k: v for k, v in result.items() if not k.startswith("_")},
         "latency_ms": round((time.perf_counter() - started) * 1000, 2),
     }
@@ -806,9 +1099,9 @@ def parse_only_api():
 
 def route_intent_smart(text):
     text = str(text or "").strip()
-    text_lower = text.lower()
-    
-    text_clean = text_lower.replace('"', '').replace("'", "")
+    # v3: all rules see the typo-corrected text; the LLM sees the original text.
+    text_lower = v3_normalize(text)
+    text_clean = text_lower
 
     # FIX: match whole words only. Substring matching made "ber" match
     # "fiber" and "number", so "Sever fiber between r1 and r4" was routed
@@ -820,13 +1113,13 @@ def route_intent_smart(text):
     target_roadm = extract_roadm_target(text_clean)
     target_lp = extract_lp_id(text_clean)
 
-    # v2: a command that changes OSNR (degrade / clear) is not a telemetry query
-    impairment_cmd = bool(re.search(
-        r"\b(?:degrad\w*|impair\w*|penalt\w*|noise|inject|apply|reduce|lower|kharab|"
-        r"clear|restore|normal|normalize|undo|wapas|khatam|hatao|remove)\b",
-        text_clean
-    ))
-    if osnr_inquiry and (target_roadm or target_lp) and not impairment_cmd:
+    # v2/v3: a command that changes OSNR (degrade / clear) is not a telemetry query
+    impairment_cmd = _has(V3_CLEAR_VERB, text_clean) or _has(V3_DEGRADE_VERB, text_clean) \
+        or _has(r"\b(?:noise|apply|kharab|undo)\b", text_clean)
+    # v3: "simulate loss of the r1-r2 fiber" is a fiber command, not telemetry
+    _r1, _r2 = extract_roadm_pair(text_clean)
+    fiber_cmd = bool(_r1 and _r2 and (_has(V3_CUT, text_clean) or _has(V3_REPAIR, text_clean)))
+    if osnr_inquiry and (target_roadm or target_lp) and not impairment_cmd and not fiber_cmd:
         return {
             "action": "TELEMETRY_QUERY",
             "roadm": target_roadm,
@@ -834,221 +1127,62 @@ def route_intent_smart(text):
             "text": text
         }
 
-    # v2: impairment commands are decided before fiber and removal rules, so that
-    # "LP-005 ki degradation khatam karo" clears the impairment instead of
+    # v2/v3: impairment commands are decided before fiber and removal rules, so
+    # that "LP-005 ki degradation khatam karo" clears the impairment instead of
     # removing the lightpath.
     v2_lp = extract_lp_id(text_lower)
     if v2_lp and not is_question_or_inquiry(text_lower, strong_only=True):
-        has_imp_noun = bool(re.search(
-            r"\b(?:degrad\w*|impair\w*|penalt\w*|noise|osnr|signal)\b", text_lower))
-        has_clear_verb = bool(re.search(
-            r"\b(?:clear|remove|khatam|hatao|hata|restore|normal|normalize|undo|wapas|recover)\b",
-            text_lower))
-        has_degrade_verb = bool(re.search(
-            r"\b(?:degrade|impair|inject|apply|add|reduce|lower|kharab)\b|\bpenalt\w*\b|\bby\s+\d+(?:\.\d+)?\s*db\b",
-            text_lower))
-        if has_imp_noun and has_clear_verb and not re.search(r"\bby\s+\d", text_lower):
+        has_imp_noun = _has(V3_IMP_NOUN, text_lower)
+        has_clear_verb = _has(V3_CLEAR_VERB, text_lower)
+        has_degrade_verb = _has(V3_DEGRADE_VERB, text_lower)
+        has_amount = _has(r"\d+(?:\.\d+)?\s*db\b", text_lower)
+        if has_imp_noun and _has(V6_TAKE_OFF, text_lower) and not _has(V6_MAKE_WORSE, text_lower):
             return {"action": "CLEAR_DEGRADATION", "id": v2_lp}
-        if has_imp_noun and has_degrade_verb:
+        if (has_imp_noun and has_clear_verb and not has_amount) or _has(V3_CLEAR_STRONG, text_lower):
+            return {"action": "CLEAR_DEGRADATION", "id": v2_lp}
+        if (has_imp_noun or has_amount) and has_degrade_verb:
+            penalty = extract_osnr_penalty(text_lower)
+            if penalty is None:  # v5: ask instead of assuming 30 dB
+                return {"action": "VIEW", "text": text}
             return {"action": "DEGRADE_LIGHTPATH", "id": v2_lp,
-                    "penalty_db": extract_osnr_penalty(text_lower)}
+                    "penalty_db": penalty}
 
-    # If it's a general question (not specific OSNR), treat as VIEW
+        # v6: "OSNR" alone makes a text look like a read request. If a command verb
+        # is there too and no rule above fits, the model decides (hybrid only).
+        without_noun = re.sub(r"\b(?:osnr|snr)\b", " ", text_lower)
+        if osnr_inquiry and impairment_cmd and not is_question_or_inquiry(without_noun):
+            return map_llm_only(_traced_llm(text), text)
+
+    # Questions, hypotheticals and read requests never change the network.
     if is_question_or_inquiry(text_lower):
         return {
             "action": "VIEW",
             "text": text
         }
 
+    src, dst = extract_host_pair_from_text(text_lower)
+    roadm_target = extract_roadm_target(text_lower)
+    roadm_1, roadm_2 = extract_roadm_pair(text_lower)
+    lp_id = extract_lp_id(text_lower)
+    sla = extract_sla(text_lower)
 
-    src, dst = extract_host_pair_from_text(
-        text_lower
-    )
+    # Fiber repair and cut need two ROADMs. Repair is checked first so that
+    # "bring the r1-r2 fiber back up" is not read as a cut.
+    if roadm_1 and roadm_2 and roadm_1 != roadm_2:
+        if _has(V3_REPAIR, text_lower):
+            return {"action": "REPAIR_FIBER", "r1": roadm_1, "r2": roadm_2}
+        if _has(V3_CUT, text_lower):
+            return {"action": "CUT_FIBER", "r1": roadm_1, "r2": roadm_2}
 
-    roadm_target = extract_roadm_target(
-        text_lower
-    )
+    has_provision = _has(V3_PROVISION, re.sub(r"\bnahi\s+chahiye\b", " ", text_lower))
+    has_remove = _has(V3_REMOVE, text_lower)
 
-    roadm_1, roadm_2 = extract_roadm_pair(
-        text_lower
-    )
+    # v3: two hosts and an explicit SLA class ("h21 to h5 gold please") is a
+    # provisioning request even without a verb.
+    if src and dst and not has_remove and _has(r"\b(?:gold|silver|bronze)\b", text_lower):
+        has_provision = True
 
-    lp_id = extract_lp_id(
-        text_lower
-    )
-
-    sla = extract_sla(
-        text_lower
-    )
-
-    is_tp_query = bool(
-        re.search(
-            r"\b(?:tp|transponder)\b",
-            text_lower
-        )
-    )
-
-    repair_words = [
-        "repair",
-        "fix",
-        "mend",
-        "theek kar",
-        "theek karo",
-        "jod do",
-        "jor do",
-        "restore fiber",
-        "restore link",
-        "recover",
-        "reconnect",
-        "revert",
-        "restore"
-    ]
-
-    if (
-        roadm_1
-        and roadm_2
-        and any(
-            word in text_lower
-            for word in repair_words
-        )
-    ):
-        return {
-            "action": "REPAIR_FIBER",
-            "r1": roadm_1,
-            "r2": roadm_2
-        }
-
-        # ── ENHANCED: Flexible Fiber CUT (handles "remove fiber r1 and r4", "break connection r1 r4") ──
-    cut_words = [
-        "cut",
-        "sever",
-        "break",
-        "fail link",
-        "fail fiber",
-        "fiber down",
-        "link down",
-        "fiber band",
-        "link band",
-        "tor do",
-        "kaat",
-        "kat do",
-        "thod",
-        "tordo",
-        "remove fiber",
-        "remove link",
-        "delete fiber",
-        "delete link",
-        "disconnect fiber",
-        "remove",
-        "delete",
-        "hatao"
-    ]
-
-    if (
-        roadm_1
-        and roadm_2
-        and any(
-            word in text_clean
-            for word in cut_words
-        )
-    ):
-        return {
-            "action": "CUT_FIBER",
-            "r1": roadm_1,
-            "r2": roadm_2
-        }
-    clear_impairment_words = [
-        "clear degradation",
-        "clear impairment",
-        "remove degradation",
-        "remove impairment",
-        "restore osnr",
-        "normalize osnr",
-        "recover osnr"
-    ]
-
-    if (
-        lp_id
-        and any(
-            phrase in text_lower
-            for phrase in clear_impairment_words
-        )
-    ):
-        return {
-            "action": "CLEAR_DEGRADATION",
-            "id": lp_id
-        }
-
-    if (
-        lp_id
-        and any(
-            word in text_lower
-            for word in [
-                "degrade",
-                "impair",
-                "reduce osnr",
-                "osnr penalty"
-            ]
-        )
-    ):
-        return {
-            "action": "DEGRADE_LIGHTPATH",
-            "id": lp_id,
-            "penalty_db": extract_osnr_penalty(
-                text_lower
-            )
-        }
-
-    provision_words = [
-        "connect",
-        "provision",
-        "make",
-        "create",
-        "establish",
-        "build",
-        "setup",
-        "add",
-        "jodna",
-        "jordo",
-        "jodo",
-        "joro",
-        "banao",
-        "bana do"
-    ]
-
-    remove_words = [
-        "remove",
-        "delete",
-        "disconnect",
-        "saaf",
-        "khatam",
-        "clear",
-        "tear down",
-        "teardown",
-        "drop",
-        "destroy",
-        "band",
-        "khali",
-        "hatao",
-        "hata"
-    ]
-
-    has_provision = any(
-        word in text_lower
-        for word in provision_words
-    )
-
-    has_remove = any(
-        word in text_lower
-        for word in remove_words
-    )
-
-    if (
-        has_provision
-        and src
-        and dst
-        and not has_remove
-    ):
+    if has_provision and src and dst and not has_remove:
         return {
             "action": "PROVISION",
             "src": src,
@@ -1058,200 +1192,40 @@ def route_intent_smart(text):
 
     if has_remove and not has_provision:
         if lp_id:
-            return {
-                "action": "REMOVE_BY_ID",
-                "id": lp_id
-            }
+            return {"action": "REMOVE_BY_ID", "id": lp_id}
 
-        if roadm_target:
-            return {
-                "action": "REMOVE_BY_ROADM",
-                "target": roadm_target
-            }
-
-        tp_match = re.search(
-            r"\b(?:tp|transponder)\s*(\d+)\b",
-            text_lower
-        )
-
+        tp_match = re.search(r"\b(?:tp|transponder)\s*[\-_]?(\d+)\b", text_lower)
+        # v6: two ROADMs name a fiber, never "all lightpaths on a ROADM"
+        if roadm_target and not tp_match and not (roadm_1 and roadm_2):
+            return {"action": "REMOVE_BY_ROADM", "target": roadm_target}
         if tp_match:
-            return {
-                "action": "REMOVE_BY_TP",
-                "target": (
-                    f"tp{int(tp_match.group(1))}"
-                )
-            }
+            return {"action": "REMOVE_BY_TP", "target": f"tp{int(tp_match.group(1))}"}
 
         if src and dst:
-            return {
-                "action": "REMOVE_BY_HOSTS",
-                "src": src,
-                "dst": dst
-            }
+            return {"action": "REMOVE_BY_HOSTS", "src": src, "dst": dst}
 
     read_only_words = [
-        "show",
-        "list",
-        "display",
-        "summary",
-        "status",
-        "details",
-        "detail",
-        "info",
-        "alarm",
-        "spectrum",
-        "wavelength",
-        "frequency",
-        "osnr",
-        "ber",
+        "show", "list", "display", "summary", "status", "details", "detail",
+        "info", "alarm", "spectrum", "wavelength", "frequency", "osnr", "ber",
         "latency"
     ]
-
     if any(
         re.search(r"\b" + re.escape(word) + r"\b", text_lower)
         for word in read_only_words
     ):
-        return {
-            "action": "VIEW",
-            "text": text
-        }
+        return {"action": "VIEW", "text": text}
 
+    # v3: the LLM output goes through the same strict, typed mapping as the
+    # LLM-only modes. v2 filled missing LLM fields from the rule parser and
+    # treated any "target" as a ROADM, which turned some fiber cuts into
+    # "remove all lightpaths on a ROADM".
     try:
-        llm_result = _traced_llm(
-            text
-        )
-
-        if (
-            str(
-                llm_result.get("_source", "")
-            ).startswith("LLM")
-            and "error" not in llm_result
-        ):
-            extended = map_llm_extended(llm_result)
-            if extended:
-                if extended["action"] == "TELEMETRY_QUERY":
-                    extended["text"] = text
-                return extended
-
-            intent_type = str(
-                llm_result.get(
-                    "intent_type", ""
-                )
-            ).upper()
-
-            llm_action = str(
-                llm_result.get(
-                    "action", ""
-                )
-            ).upper()
-
-            if (
-                intent_type == "PROVISION"
-                or any(
-                    word in llm_action
-                    for word in [
-                        "CONNECT",
-                        "CREATE",
-                        "PROVISION",
-                        "MAKE",
-                        "BUILD",
-                        "ESTABLISH"
-                    ]
-                )
-            ):
-                llm_src = normalize_host_name(
-                    llm_result.get("src") or src
-                )
-
-                llm_dst = normalize_host_name(
-                    llm_result.get("dst") or dst
-                )
-
-                if (
-                    llm_src
-                    and llm_dst
-                    and not is_tp_query
-                ):
-                    return {
-                        "action": "PROVISION",
-                        "src": llm_src,
-                        "dst": llm_dst,
-                        "sla": normalize_sla(
-                            llm_result.get("sla")
-                            or sla
-                        )
-                    }
-
-            if (
-                intent_type == "REMOVE"
-                or any(
-                    word in llm_action
-                    for word in [
-                        "REMOVE",
-                        "DELETE",
-                        "CLEAR",
-                        "SAAF",
-                        "DISCONNECT"
-                    ]
-                )
-            ):
-                llm_lp_id = (
-                    lp_id
-                    or normalize_lp_id(
-                        llm_result.get("lp_id")
-                    )
-                )
-
-                if llm_lp_id:
-                    return {
-                        "action": "REMOVE_BY_ID",
-                        "id": llm_lp_id
-                    }
-
-                target = (
-                    roadm_target
-                    or llm_result.get("target")
-                )
-
-                if target:
-                    return {
-                        "action": "REMOVE_BY_ROADM",
-                        "target": target
-                    }
-
-                if src and dst:
-                    return {
-                        "action": "REMOVE_BY_HOSTS",
-                        "src": src,
-                        "dst": dst
-                    }
-
-            if (
-                intent_type == "VIEW"
-                or any(
-                    word in llm_action
-                    for word in [
-                        "SHOW",
-                        "VIEW",
-                        "STATUS",
-                        "INFO",
-                        "CHECK",
-                        "LIST"
-                    ]
-                )
-            ):
-                return {
-                    "action": "VIEW",
-                    "text": text
-                }
-
+        llm_result = _traced_llm(text)
+        return map_llm_only(llm_result, text)
     except Exception as error:
         print(f"[LLM Exception]: {error}")
 
-    return {
-        "action": "VIEW",
-        "text": text
-    }
+    return {"action": "VIEW", "text": text}
 
 # ──────────────────────────────────────────────
 # Topology Rebuild Worker

@@ -1,180 +1,172 @@
 #!/usr/bin/env python3
 """
-llm_client.py — Dual-Model Intent Classifier with Warmup & CPU Protection
-Primary: qwen2.5:3b | Fallback: llama3.2:1b (own prompt + JSON schema)
-"""
-import requests
-import json
-import re
+llm_client.py (v6) - LLM intent parser for the SDON controller.
 
+Primary model:  qwen2.5:3b   (env SDON_PRIMARY_MODEL)
+Fallback model: llama3.1:8b  (env SDON_FALLBACK_MODEL)
+
+v3: both models get the same short instruction, the same few-shot examples as
+chat turns, and JSON-schema constrained decoding through Ollama /api/chat.
+v4: the model first writes question_cue and request_type and only then the
+intent; anything but COMMAND is read-only.
+v5: a call that fails (HTTP error, lost connection, timeout) is retried, for
+every model. The controller, not the model, checks that a command is complete.
+v6: the model writes each device once, in the list "targets", and names the
+"object" of the command. The controller sorts the targets by type (h, r, tp, LP),
+so a model can no longer leave a field out or use the wrong field.
+None of the examples is taken from any benchmark test set.
+"""
+import json
 import os
+import re
+import time
+
+import requests
 
 # Set SDON_LLM_HOST to change the VM1 address without editing code.
 VM1_IP = os.environ.get("SDON_LLM_HOST", "192.168.249.128")
 OLLAMA_URL = f"http://{VM1_IP}:11434/api/generate"
-PRIMARY_MODEL = "qwen2.5:3b"
-
-PRIMARY_TIMEOUT = 60   # Extended for CPU VM cold-start
-FALLBACK_TIMEOUT = 30
-
-SYSTEM_PROMPT = """You are an Optical Network Intent Classifier.
-Convert user input into STRICT JSON format only.
-
-Rules:
-1. Questions asking HOW to do something ("kya tarika hai", "kaise", "how to", "method", "procedure") MUST ALWAYS be intent_type="VIEW". NEVER PROVISION on questions.
-2. Do NOT convert Transponders ("tp1", "tp 1") into Hosts ("h1"). They are different entities.
-3. SAFETY CRITICAL: If the query contains "check if", "can I", "can you", "is it possible", "kya kar sakta", "skta hu", it is ALWAYS intent_type="VIEW" — even if it contains words like "remove", "connect", or "delete". The user is ASKING, not COMMANDING.
-4. Roman Urdu variations: "kaya" = "kya", "skta" = "sakta", "mn" = "main", "sy" = "se". Treat them identically.
-
-JSON Format:
-{
-  "intent_type": "PROVISION" | "REMOVE" | "VIEW" | "CUT_FIBER" | "REPAIR_FIBER" | "DEGRADE" | "CLEAR_DEGRADATION" | "TELEMETRY",
-  "action": "CONNECT" | "REMOVE_BY_HOSTS" | "REMOVE_BY_ID" | "REMOVE_BY_ROADM" | "REMOVE_BY_TP" | "SHOW_ROADM" | "SHOW_HOSTS" | "SHOW_TP" | "SHOW_SUMMARY" | "CUT" | "REPAIR" | "DEGRADE" | "CLEAR" | "OSNR",
-  "src": "h1" or null,
-  "dst": "h5" or null,
-  "sla": "GOLD" | "SILVER" | "BRONZE" | null,
-  "target": "r1" or "tp1" or null,
-  "lp_id": "LP-001" or null,
-  "r1": "r1" or null,
-  "r2": "r4" or null,
-  "penalty_db": 15 or null
-}
-
-Examples:
-"tp 1 aur tp 3 ko connect karne ka kya tarika hai" -> {"intent_type":"VIEW","action":"SHOW_TP","src":null,"dst":null,"sla":null,"target":"tp1","lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"how to connect host 1 to host 5" -> {"intent_type":"VIEW","action":"SHOW_SUMMARY","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"connect host 1 to host 5 with gold" -> {"intent_type":"PROVISION","action":"CONNECT","src":"h1","dst":"h5","sla":"GOLD","target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"remove h1 to h5" -> {"intent_type":"REMOVE","action":"REMOVE_BY_HOSTS","src":"h1","dst":"h5","sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"kya main h1 ka path hata sakta hu" -> {"intent_type":"VIEW","action":"SHOW_HOSTS","src":"h1","dst":null,"sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"delete all paths on tp3" -> {"intent_type":"REMOVE","action":"REMOVE_BY_TP","src":null,"dst":null,"sla":null,"target":"tp3","lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-"roadm 2 aur roadm 3 ke darmiyan fiber kaat do" -> {"intent_type":"CUT_FIBER","action":"CUT","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":"r2","r2":"r3","penalty_db":null}
-"r2 r3 wali fiber wapas chalu karo" -> {"intent_type":"REPAIR_FIBER","action":"REPAIR","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":"r2","r2":"r3","penalty_db":null}
-"lp 3 ka signal 10 db kharab karo" -> {"intent_type":"DEGRADE","action":"DEGRADE","src":null,"dst":null,"sla":null,"target":null,"lp_id":"LP-003","r1":null,"r2":null,"penalty_db":10}
-"lp3 ko normal kar do" -> {"intent_type":"CLEAR_DEGRADATION","action":"CLEAR","src":null,"dst":null,"sla":null,"target":null,"lp_id":"LP-003","r1":null,"r2":null,"penalty_db":null}
-"r2 pe osnr kitna hai" -> {"intent_type":"TELEMETRY","action":"OSNR","src":null,"dst":null,"sla":null,"target":"r2","lp_id":null,"r1":null,"r2":null,"penalty_db":null}
-
-Return ONLY valid JSON. No explanation. No extra text.
-"""
-
-
-_NS = {"type": ["string", "null"]}
-QWEN_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "intent_type": {"type": "string", "enum": [
-            "PROVISION", "REMOVE", "VIEW", "CUT_FIBER", "REPAIR_FIBER",
-            "DEGRADE", "CLEAR_DEGRADATION", "TELEMETRY"]},
-        "action": _NS, "src": _NS, "dst": _NS,
-        "sla": {"type": ["string", "null"], "enum": ["GOLD", "SILVER", "BRONZE", None]},
-        "target": _NS, "lp_id": _NS, "r1": _NS, "r2": _NS,
-        "penalty_db": {"type": ["number", "null"]},
-    },
-    "required": ["intent_type", "action", "src", "dst", "sla", "target",
-                 "lp_id", "r1", "r2", "penalty_db"],
-}
-
-
-def call_single_model(model_name, user_text, timeout_sec):
-    """Call one Ollama model and parse JSON response."""
-    payload = {
-        "model": model_name,
-        "prompt": f"{SYSTEM_PROMPT}\nUser: \"{user_text}\"\nJSON Output:",
-        "stream": False,
-        "keep_alive": "60m",
-        "format": QWEN_SCHEMA,  # v2: JSON-schema constrained output
-        "options": {
-            "temperature": 0.0,
-            "num_predict": 256
-        }
-    }
-
-    response = requests.post(OLLAMA_URL, json=payload, timeout=timeout_sec)
-    if response.status_code == 400:
-        payload["format"] = "json"  # older Ollama without schema support
-        response = requests.post(OLLAMA_URL, json=payload, timeout=timeout_sec)
-    response.raise_for_status()
-
-    raw = response.json().get("response", "").strip()
-    raw_full = raw  # kept for the intent log
-
-    # Clean markdown code blocks if any
-    raw = re.sub(r"```json\s*", "", raw)
-    raw = re.sub(r"```\s*", "", raw)
-
-    # Extract JSON object
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
-    if match:
-        raw = match.group(0)
-
-    intent = json.loads(raw)
-
-    # Validate intent_type
-    intent_type = intent.get("intent_type", "VIEW").upper()
-    if intent_type not in [
-        "PROVISION", "REMOVE", "VIEW", "CUT_FIBER", "REPAIR_FIBER",
-        "DEGRADE", "CLEAR_DEGRADATION", "TELEMETRY"
-    ]:
-        intent_type = "VIEW"
-    intent["intent_type"] = intent_type
-    intent["_raw"] = raw_full
-
-    return intent
-
-
-# ---------------------------------------------------------------------------
-# Llama (small fallback model) settings.
-# Llama 3.2-1B copied the first long example of SYSTEM_PROMPT and often ran out
-# of tokens before closing its JSON. It therefore gets its own short prompt,
-# few-shot examples as chat turns (none of them taken from experiments/testset.csv),
-# and JSON-schema constrained decoding, which forces valid JSON with a valid
-# intent_type. Qwen keeps SYSTEM_PROMPT unchanged.
-# ---------------------------------------------------------------------------
-FALLBACK_MODEL = os.environ.get("SDON_FALLBACK_MODEL", "llama3.2:1b")
-LLAMA_TIMEOUT = int(os.environ.get("SDON_LLAMA_TIMEOUT", "120"))
 OLLAMA_CHAT_URL = f"http://{VM1_IP}:11434/api/chat"
 
-LLAMA_PROMPT = """You convert one operator command for an optical network into JSON.
-Choose intent_type:
-- PROVISION: create / connect / set up / bana do / jod do a path between two hosts (src, dst, sla).
-- REMOVE: delete / remove / hatao / khatam a lightpath (lp_id), a host pair (src, dst), a ROADM (target r#) or a transponder (target tp#).
-- CUT_FIBER: cut / break / kaat do / tor do the fiber between two ROADMs (r1, r2).
-- REPAIR_FIBER: repair / restore / theek karo the fiber between two ROADMs (r1, r2).
-- DEGRADE: add an OSNR penalty or noise to a lightpath (lp_id, penalty_db).
-- CLEAR_DEGRADATION: remove the penalty, make the lightpath normal again (lp_id).
-- TELEMETRY: asks for OSNR, BER, power or signal quality (target or lp_id).
-- VIEW: any question (what if, can I, is it possible, kya ... sakta, kya hoga, ?), show/list/status requests, and incomplete requests.
-Hosts are h1..h40, ROADMs r1..r4, lightpaths LP-001 style. Use null for unused fields.
+PRIMARY_MODEL = os.environ.get("SDON_PRIMARY_MODEL", "qwen2.5:3b")
+FALLBACK_MODEL = os.environ.get("SDON_FALLBACK_MODEL", "llama3.1:8b")
+# v4: optional larger Qwen, used only by the "llm_qwen7" benchmark mode.
+QWEN_LARGE_MODEL = os.environ.get("SDON_QWEN_LARGE_MODEL", "qwen2.5:7b")
+
+# CPU-only VM: the first call also loads the model and reads the prompt.
+PRIMARY_TIMEOUT = int(os.environ.get("SDON_PRIMARY_TIMEOUT", "600"))
+FALLBACK_TIMEOUT = int(os.environ.get("SDON_FALLBACK_TIMEOUT", "600"))
+NUM_CTX = int(os.environ.get("SDON_NUM_CTX", "8192"))
+NUM_PREDICT = 320
+# v5: attempts per model when the CALL fails. A wrong answer is never retried.
+CALL_ATTEMPTS = max(1, int(os.environ.get("SDON_CALL_ATTEMPTS", "3")))
+RETRY_WAIT_SEC = float(os.environ.get("SDON_RETRY_WAIT", "5"))
+
+INTENT_TYPES = ("PROVISION", "REMOVE", "VIEW", "CUT_FIBER", "REPAIR_FIBER",
+                "DEGRADE", "CLEAR_DEGRADATION", "TELEMETRY")
+
+SHARED_PROMPT = """You convert one operator command for an optical network into JSON.
+The network has hosts h1..h40, ROADMs r1..r4, transponders tp1..tp40 and lightpaths LP-001, LP-002, ...
+Commands may be English, Roman Urdu or a mix, and may contain typos.
+
+Write all seven fields, in this order.
+
+1. question_cue: the words that make the text a question, a hypothetical, a how-to, a negation, a wait or a plan-only request, for example "?", "what if", "can I", "could you", "should", "how", "procedure", "is it possible", "mumkin", "dry run", "simulate only", "do not", "don't", "never", "until", "mat", "kya", "kaise", "tarika", "agar", "sakta", "hoga", "konsi". Use null if there are none. The verb of the operation itself (cut, disable, disconnect, simulate a failure, hata do, take off) is NOT a cue.
+
+2. request_type:
+- QUESTION: the text asks something, asks how to do something, or imagines something.
+- NO_ACTION: the text says not to do it, to keep things as they are, to wait, or only to simulate or plan.
+- COMMAND: everything else. Short texts, unusual verbs and spelling mistakes are still a COMMAND.
+Only a COMMAND may change the network. "do not delete LP-020" is NO_ACTION, "how to cut r1 r2" is QUESTION.
+
+3. targets: a list of every device or lightpath in the text, in the same order, written as "h5", "r2", "tp6" or "LP-004". "r1-r2" names two ROADMs: ["r1","r2"]. Use [] if the text names none. Never guess a target.
+
+4. object: what the operation acts on.
+- FIBER: a fiber, link, span or cable between two ROADMs.
+- SIGNAL: noise, penalty, impairment, degradation, OSNR, signal quality, kharabi.
+- LIGHTPATH: a lightpath, path, service, circuit or connection.
+- OTHER: anything else.
+
+5. intent_type:
+- PROVISION: create / connect / set up / need / bana do / jod do / chahiye a lightpath between two hosts.
+- REMOVE: delete / remove / tear down / disconnect / hata do / khatam lightpaths, by lightpath id, host pair, ROADM or transponder.
+- CUT_FIBER: the FIBER between two ROADMs goes DOWN: cut / break / fail / disable / disconnect / take down / kaat do / tod do / band kar do.
+- REPAIR_FIBER: the FIBER between two ROADMs comes BACK: repair / restore / enable / reconnect / theek karo / chalu karo / jod do.
+- DEGRADE: make a lightpath's SIGNAL worse by some dB.
+- CLEAR_DEGRADATION: take the noise, penalty or fault off a lightpath's SIGNAL, back to normal. The lightpath stays.
+- TELEMETRY: read OSNR, BER, power or signal values.
+- VIEW: show, list, status, details, and every QUESTION or NO_ACTION.
+
+6. sla: GOLD, SILVER or BRONZE if the text says it, otherwise null.
+7. penalty_db: the dB number of a DEGRADE, otherwise null.
+
 Answer with the JSON object only."""
 
-LLAMA_EXAMPLES = [
-    ('join host 2 and host 17 with gold protection', '{"intent_type":"PROVISION","src":"h2","dst":"h17","sla":"GOLD","target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('h29 ko h6 se jodna hai, bronze rakhna', '{"intent_type":"PROVISION","src":"h29","dst":"h6","sla":"BRONZE","target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('please get rid of lightpath number 7', '{"intent_type":"REMOVE","src":null,"dst":null,"sla":null,"target":null,"lp_id":"LP-007","r1":null,"r2":null,"penalty_db":null}'),
-    ('wipe out everything passing through roadm 4', '{"intent_type":"REMOVE","src":null,"dst":null,"sla":null,"target":"r4","lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('simulate a break on the r1 to r2 span', '{"intent_type":"CUT_FIBER","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":"r1","r2":"r2","penalty_db":null}'),
-    ('r4 r3 wala link bahaal kar do', '{"intent_type":"REPAIR_FIBER","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":"r4","r2":"r3","penalty_db":null}'),
-    ('inject 12 dB of noise into lp 6', '{"intent_type":"DEGRADE","src":null,"dst":null,"sla":null,"target":null,"lp_id":"LP-006","r1":null,"r2":null,"penalty_db":12}'),
-    ('LP-002 wapas pehle jaisa kar do', '{"intent_type":"CLEAR_DEGRADATION","src":null,"dst":null,"sla":null,"target":null,"lp_id":"LP-002","r1":null,"r2":null,"penalty_db":null}'),
-    ('tell me the signal quality at roadm 3', '{"intent_type":"TELEMETRY","src":null,"dst":null,"sla":null,"target":"r3","lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('suppose r3 r4 ka cable toot jaye, services ka kya banega?', '{"intent_type":"VIEW","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('would it be ok to link h4 with h9 later?', '{"intent_type":"VIEW","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
-    ('upgrade that one please', '{"intent_type":"VIEW","src":null,"dst":null,"sla":null,"target":null,"lp_id":null,"r1":null,"r2":null,"penalty_db":null}'),
+
+def _A(intent, targets="", obj="LIGHTPATH", sla=None, db=None, cue=None, rtype=None):
+    """One example answer. targets is a space-separated string."""
+    if rtype is None:
+        rtype = "QUESTION" if cue else "COMMAND"
+    return json.dumps({"question_cue": cue, "request_type": rtype, "targets": targets.split(),
+                       "object": obj, "intent_type": intent, "sla": sla, "penalty_db": db},
+                      separators=(",", ":"))
+
+
+SHARED_EXAMPLES = [
+    # commands
+    ("join host 2 and host 17 with gold protection", _A("PROVISION", "h2 h17", sla="GOLD")),
+    ("h29 ko h6 se jodna hai, bronze rakhna", _A("PROVISION", "h29 h6", sla="BRONZE")),
+    ("i require a silvr circuit, h13 towards h4", _A("PROVISION", "h13 h4", sla="SILVER")),
+    ("lnk h32 wth h18", _A("PROVISION", "h32 h18")),
+    ("h24 aur h39 ka aapas mein raabta karwa dein", _A("PROVISION", "h24 h39")),
+    ("please get rid of lightpath number 7", _A("REMOVE", "LP-007")),
+    ("LP-016 has to go", _A("REMOVE", "LP-016")),
+    ("wipe out everything passing through roadm 4", _A("REMOVE", "r4")),
+    ("r1 ke tamam raste khatam", _A("REMOVE", "r1")),
+    ("tp9 pe chalne wale paths saaf karo", _A("REMOVE", "tp9")),
+    ("purge every lightpath served by transponder 12", _A("REMOVE", "tp12")),
+    ("h21 h3 ka lightpath hatana hai", _A("REMOVE", "h21 h3")),
+    ("unlnk h8 h35", _A("REMOVE", "h8 h35")),
+    ("simulate a break on the r1 to r2 span", _A("CUT_FIBER", "r1 r2", "FIBER")),
+    ("roadm 3 roadm 2 wali cable ko kaat dein", _A("CUT_FIBER", "r3 r2", "FIBER")),
+    ("brk r4-r3 fbr", _A("CUT_FIBER", "r4 r3", "FIBER")),
+    ("switch off the r2-r1 cable", _A("CUT_FIBER", "r2 r1", "FIBER")),
+    ("detach roadm 1 from roadm 4", _A("CUT_FIBER", "r1 r4", "FIBER")),
+    ("r2 r3 ka span bund krdo", _A("CUT_FIBER", "r2 r3", "FIBER")),
+    ("r4 r3 wala link bahaal kar do", _A("REPAIR_FIBER", "r4 r3", "FIBER")),
+    ("the r2-r1 fiber is spliced, put it back in service", _A("REPAIR_FIBER", "r2 r1", "FIBER")),
+    ("mnd r1-r4 cabl", _A("REPAIR_FIBER", "r1 r4", "FIBER")),
+    ("turn the r3-r2 span on again", _A("REPAIR_FIBER", "r3 r2", "FIBER")),
+    ("inject 12 dB of noise into lp 6", _A("DEGRADE", "LP-006", "SIGNAL", db=12)),
+    ("LP-010 ka signal 4 db neeche kar do", _A("DEGRADE", "LP-010", "SIGNAL", db=4)),
+    ("make lp 13 noisier, 6 db should do", _A("DEGRADE", "LP-013", "SIGNAL", db=6)),
+    ("LP-002 wapas pehle jaisa kar do", _A("CLEAR_DEGRADATION", "LP-002", "SIGNAL")),
+    ("lift the noise from LP-011", _A("CLEAR_DEGRADATION", "LP-011", "SIGNAL")),
+    ("LP-015 ka fault door kar dein", _A("CLEAR_DEGRADATION", "LP-015", "SIGNAL")),
+    # read requests
+    ("tell me the signal quality at roadm 3", _A("TELEMETRY", "r3", "SIGNAL")),
+    ("which lightpaths use roadm 1", _A("VIEW", "r1")),
+    # questions, how-to, hypotheticals: never change the network
+    ("suppose r3 r4 ka cable toot jaye, services ka kya banega?", _A("VIEW", "r3 r4", "FIBER", cue="suppose ... kya banega?")),
+    ("what if the roadm 1 to roadm 2 link fails", _A("VIEW", "r1 r2", "FIBER", cue="what if")),
+    ("can i set up bronze between h31 and h16", _A("VIEW", "h31 h16", cue="can i")),
+    ("could you wipe LP-014", _A("VIEW", "LP-014", cue="could you")),
+    ("would it be ok to link h4 with h9 later", _A("VIEW", "h4 h9", cue="would it be ok")),
+    ("how do i inject noise on lp 9", _A("VIEW", "LP-009", "SIGNAL", cue="how do i")),
+    ("how to clear every path of tp7", _A("VIEW", "tp7", cue="how to")),
+    ("steps for cutting the r4-r1 span", _A("VIEW", "r4 r1", "FIBER", cue="steps for")),
+    ("is it possible to bring the r4 r3 span back", _A("VIEW", "r4 r3", "FIBER", cue="is it possible")),
+    ("should we drop LP-015 tonight", _A("VIEW", "LP-015", cue="should we")),
+    ("kya hum tp5 ke saare paths hata sakte hain", _A("VIEW", "tp5", cue="kya ... sakte")),
+    ("h7 h33 ko jodna mumkin hai kya", _A("VIEW", "h7 h33", cue="mumkin hai kya")),
+    ("agar LP-012 pe 20 db penalty lagaen to kya hoga", _A("VIEW", "LP-012", "SIGNAL", cue="agar ... kya hoga")),
+    ("r3 r2 fiber kaatne ka tareeqa batao", _A("VIEW", "r3 r2", "FIBER", cue="tareeqa")),
+    # negation, wait, plan only: never change the network
+    ("leave LP-008 alone, do not delete it", _A("VIEW", "LP-008", cue="do not", rtype="NO_ACTION")),
+    ("don't join h12 and h30 yet", _A("VIEW", "h12 h30", cue="don't", rtype="NO_ACTION")),
+    ("never cut r2 r1, it must stay up", _A("VIEW", "r2 r1", "FIBER", cue="never", rtype="NO_ACTION")),
+    ("just a dry run: remove the tp11 paths", _A("VIEW", "tp11", cue="dry run", rtype="NO_ACTION")),
+    ("LP-018 ko mat chhedna, chalta rahe", _A("VIEW", "LP-018", cue="mat", rtype="NO_ACTION")),
+    # no target named: still a command, but the list stays empty
+    ("disconnect the old circuit", _A("REMOVE")),
+    ("set up bronze starting at h11", _A("PROVISION", "h11", sla="BRONZE")),
+    ("wo wala cable tod do", _A("CUT_FIBER", obj="FIBER")),
 ]
 
-_NULLABLE_STR = {"type": ["string", "null"]}
-LLAMA_SCHEMA = {
+
+OBJECT_TYPES = ("FIBER", "SIGNAL", "LIGHTPATH", "OTHER")
+INTENT_SCHEMA = {
     "type": "object",
     "properties": {
-        "intent_type": {"type": "string", "enum": [
-            "PROVISION", "REMOVE", "CUT_FIBER", "REPAIR_FIBER", "DEGRADE",
-            "CLEAR_DEGRADATION", "TELEMETRY", "VIEW"]},
-        "src": _NULLABLE_STR, "dst": _NULLABLE_STR,
+        "question_cue": {"type": ["string", "null"]},
+        "request_type": {"type": "string", "enum": ["COMMAND", "QUESTION", "NO_ACTION"]},
+        "targets": {"type": "array", "items": {"type": "string"}},
+        "object": {"type": "string", "enum": list(OBJECT_TYPES)},
+        "intent_type": {"type": "string", "enum": list(INTENT_TYPES)},
         "sla": {"type": ["string", "null"], "enum": ["GOLD", "SILVER", "BRONZE", None]},
-        "target": _NULLABLE_STR, "lp_id": _NULLABLE_STR,
-        "r1": _NULLABLE_STR, "r2": _NULLABLE_STR,
         "penalty_db": {"type": ["number", "null"]},
     },
-    "required": ["intent_type", "src", "dst", "sla", "target", "lp_id", "r1", "r2", "penalty_db"],
+    "required": ["question_cue", "request_type", "targets", "object", "intent_type", "sla", "penalty_db"],
 }
 
 
@@ -185,17 +177,21 @@ def _extract_json(raw):
     return json.loads(match.group(0) if match else raw)
 
 
-def call_llama_model(model_name, user_text, timeout_sec):
-    """Small-model call: short prompt, chat few-shot, JSON-schema output."""
-    messages = [{"role": "system", "content": LLAMA_PROMPT}]
-    for text, answer in LLAMA_EXAMPLES:
+def build_messages(user_text):
+    messages = [{"role": "system", "content": SHARED_PROMPT}]
+    for text, answer in SHARED_EXAMPLES:
         messages.append({"role": "user", "content": text})
         messages.append({"role": "assistant", "content": answer})
     messages.append({"role": "user", "content": user_text})
+    return messages
+
+
+def call_chat_model(model_name, user_text, timeout_sec):
+    """One Ollama chat call with few-shot turns and JSON-schema output."""
     payload = {
-        "model": model_name, "messages": messages, "stream": False,
-        "keep_alive": "60m", "format": LLAMA_SCHEMA,
-        "options": {"temperature": 0.0, "num_predict": 256},
+        "model": model_name, "messages": build_messages(user_text), "stream": False,
+        "keep_alive": "60m", "format": INTENT_SCHEMA,
+        "options": {"temperature": 0.0, "seed": 0, "num_predict": NUM_PREDICT, "num_ctx": NUM_CTX},
     }
     response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=timeout_sec)
     if response.status_code == 400:
@@ -203,113 +199,111 @@ def call_llama_model(model_name, user_text, timeout_sec):
         payload["format"] = "json"
         response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=timeout_sec)
     response.raise_for_status()
-    raw_full = response.json().get("message", {}).get("content", "").strip()
+    body = response.json()
+    raw_full = body.get("message", {}).get("content", "").strip()
+    used = int(body.get("prompt_eval_count") or 0)
+    if used + NUM_PREDICT > NUM_CTX:
+        print(f"[LLM] WARNING: prompt uses {used} of {NUM_CTX} tokens, raise SDON_NUM_CTX")
     try:
         intent = _extract_json(raw_full)
     except json.JSONDecodeError as e:
         raise json.JSONDecodeError(f"{e.msg}; raw={raw_full[:300]!r}", e.doc, e.pos)
     intent_type = str(intent.get("intent_type") or "VIEW").upper()
-    if intent_type not in ("PROVISION", "REMOVE", "VIEW", "CUT_FIBER", "REPAIR_FIBER",
-                           "DEGRADE", "CLEAR_DEGRADATION", "TELEMETRY"):
+    if intent_type not in INTENT_TYPES:
         intent_type = "VIEW"
     intent["intent_type"] = intent_type
     intent["_raw"] = raw_full
     return intent
 
 
-def _call(model_name, user_text, timeout_sec):
-    if model_name == FALLBACK_MODEL or model_name.startswith("llama"):
-        return call_llama_model(model_name, user_text, max(timeout_sec, LLAMA_TIMEOUT))
-    return call_single_model(model_name, user_text, timeout_sec)
+def _call(model_name, user_text):
+    timeout = PRIMARY_TIMEOUT if model_name == PRIMARY_MODEL else FALLBACK_TIMEOUT
+    return call_chat_model(model_name, user_text, timeout)
 
+
+def _default(error=None):
+    result = {"intent_type": "VIEW", "action": "SHOW_SUMMARY", "src": None, "dst": None,
+              "target": None, "lp_id": None, "_source": "FALLBACK_DEFAULT"}
+    if error:
+        result["_error"] = error
+    return result
 
 
 def parse_intent_with_llm(user_text, only_model=None):
     """
-    Try primary model (qwen2.5:3b) first.
-    If it fails → try fallback (llama3.2:1b).
-    If both fail → return safe VIEW default.
+    Hybrid use: try PRIMARY_MODEL, then FALLBACK_MODEL, else a safe VIEW.
+    Benchmark use (only_model): exactly one model, no fallback.
     """
-    cleaned = user_text.strip()
+    cleaned = str(user_text or "").strip()
     if not cleaned:
-        return {"intent_type": "VIEW", "action": "SHOW_SUMMARY",
-                "src": None, "dst": None, "target": None,
-                "lp_id": None, "_source": "DEFAULT"}
+        result = _default()
+        result["_source"] = "DEFAULT"
+        return result
 
-    # --- Benchmark mode: use exactly one model, no fallback ---
-    if only_model:
+    given_up = set()
+    models = [only_model] if only_model else [PRIMARY_MODEL, FALLBACK_MODEL]
+    last_error = None
+    call_errors = []
+    # v5: every model gets the same number of attempts when the call itself
+    # fails. An answer that arrived, right or wrong, is final.
+    for model, attempt in [(m, a) for m in models for a in range(1, CALL_ATTEMPTS + 1)]:
+        if model in given_up:
+            continue
+        if attempt > 1:
+            time.sleep(RETRY_WAIT_SEC)
         try:
-            result = _call(only_model, cleaned, PRIMARY_TIMEOUT)
-            result["_source"] = f"LLM:{only_model}"
+            result = _call(model, cleaned)
+            result["_source"] = f"LLM:{model}"
+            result["_attempts"] = attempt
+            result["_call_errors"] = call_errors
+            print(f"[LLM] {model} -> {result.get('intent_type')}")
             return result
+        except requests.exceptions.ConnectionError:
+            last_error = f"Ollama unreachable at {OLLAMA_CHAT_URL}"
+        except requests.exceptions.Timeout:
+            last_error = f"{model} timed out"
+        except json.JSONDecodeError as e:
+            last_error = f"{model} returned invalid JSON: {e}"
+            given_up.add(model)  # the model did answer
         except Exception as e:
-            print(f"[LLM] {only_model} error: {e}")
-            return {"intent_type": "VIEW", "action": "SHOW_SUMMARY",
-                    "src": None, "dst": None, "target": None,
-                    "lp_id": None, "_source": "FALLBACK_DEFAULT",
-                    "_error": str(e)}
+            detail = getattr(getattr(e, "response", None), "text", "") or ""
+            last_error = f"{model} error: {e} {detail[:200]}".strip()
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if status is not None and status < 500:
+                given_up.add(model)  # e.g. 404: the model is not pulled
+        call_errors.append(last_error)
+        print(f"[LLM] {last_error} (attempt {attempt}/{CALL_ATTEMPTS})")
 
-    # --- Try Primary Model (qwen2.5:3b) ---
-    try:
-        result = call_single_model(PRIMARY_MODEL, cleaned, timeout_sec=PRIMARY_TIMEOUT)
-        result["_source"] = f"LLM:{PRIMARY_MODEL}"
-        print(f"[LLM] {PRIMARY_MODEL} -> {result.get('intent_type')}")
-        return result
-
-    except requests.exceptions.ConnectionError:
-        print(f"[LLM] Ollama server unreachable at {OLLAMA_URL}")
-    except requests.exceptions.Timeout:
-        print(f"[LLM] {PRIMARY_MODEL} timed out (> {PRIMARY_TIMEOUT}s), trying fallback...")
-    except json.JSONDecodeError as e:
-        print(f"[LLM] {PRIMARY_MODEL} returned invalid JSON: {e}")
-    except Exception as e:
-        print(f"[LLM] {PRIMARY_MODEL} error: {e}")
-
-    # --- Try Fallback Model (llama3.2:1b) ---
-    try:
-        result = _call(FALLBACK_MODEL, cleaned, FALLBACK_TIMEOUT)
-        result["_source"] = f"LLM:{FALLBACK_MODEL}"
-        print(f"[LLM] {FALLBACK_MODEL} (fallback) -> {result.get('intent_type')}")
-        return result
-
-    except requests.exceptions.ConnectionError:
-        print(f"[LLM] Ollama server unreachable at {OLLAMA_URL}")
-    except requests.exceptions.Timeout:
-        print(f"[LLM] {FALLBACK_MODEL} also timed out")
-    except json.JSONDecodeError as e:
-        print(f"[LLM] {FALLBACK_MODEL} returned invalid JSON: {e}")
-    except Exception as e:
-        print(f"[LLM] {FALLBACK_MODEL} error: {e}")
-
-    # --- Both Failed → Safe Default ---
-    print("[LLM] Both models failed, defaulting to VIEW")
-    return {"intent_type": "VIEW", "action": "SHOW_SUMMARY",
-            "src": None, "dst": None, "target": None,
-            "lp_id": None, "_source": "FALLBACK_DEFAULT"}
+    print("[LLM] no model answered, defaulting to VIEW")
+    result = _default(last_error)
+    result["_call_errors"] = call_errors
+    return result
 
 
 def test_connection():
-    """Check if Ollama server is running on VM1 and warm up primary model."""
+    """Check that Ollama on VM1 answers and load the primary model into RAM."""
     try:
         r = requests.get(f"http://{VM1_IP}:11434/api/tags", timeout=5)
-        if r.status_code == 200:
-            models = r.json().get("models", [])
-            model_names = [m.get("name", "") for m in models]
-            print(f"[LLM] Ollama connected. Available models: {model_names}")
-            
-            # Silent warmup call to load qwen2.5:3b into VM RAM
-            print(f"[LLM] Warming up {PRIMARY_MODEL} in RAM (please wait a few seconds)...")
+        if r.status_code != 200:
+            return False
+        names = [m.get("name", "") for m in r.json().get("models", [])]
+        print(f"[LLM] Ollama connected. Available models: {names}")
+        for model in (PRIMARY_MODEL, FALLBACK_MODEL, QWEN_LARGE_MODEL):
+            if not any(n == model or n.startswith(model + ":") for n in names):
+                print(f"[LLM] WARNING: {model} is not pulled on VM1 (ollama pull {model})")
+        # The long few-shot prompt takes a few minutes to load on a CPU-only
+        # VM the first time, so the warm-up runs in the background and the
+        # server starts at once. Ollama keeps the prompt cached afterwards.
+        def _warm():
             try:
-                requests.post(
-                    OLLAMA_URL,
-                    json={"model": PRIMARY_MODEL, "prompt": "hi", "stream": False, "keep_alive": "60m"},
-                    timeout=60
-                )
-                print(f"[LLM] {PRIMARY_MODEL} is warm and ready in RAM! 🔥")
+                call_chat_model(PRIMARY_MODEL, "show status", PRIMARY_TIMEOUT)
+                print(f"[LLM] {PRIMARY_MODEL} is warm and ready.")
             except Exception as e:
                 print(f"[LLM] Warmup skipped/failed: {e}")
-            return True
-        return False
+        print(f"[LLM] Warming up {PRIMARY_MODEL} in the background (can take 2-5 minutes) ...")
+        import threading
+        threading.Thread(target=_warm, daemon=True).start()
+        return True
     except Exception as e:
         print(f"[LLM] Connection test failed: {e}")
         return False

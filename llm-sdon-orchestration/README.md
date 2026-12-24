@@ -6,7 +6,7 @@ R. M. Irshad and H. M. ur Rahman (Iqra University, Islamabad).
 
 An operator types a request in English or Roman Urdu. A deterministic rule parser
 and an inquiry guard handle it first; a local LLM (Qwen2.5-3B via Ollama, with
-Llama 3.2-1B as fallback) is used only when no rule matches, and it can only return
+Llama 3.1-8B as fallback) is used only when no rule matches, and it can only return
 a typed intent. The optical engine (routing, First-Fit wavelengths, OSNR/BER,
 SLA-based protection and restoration) runs on a Mininet-Optical ring.
 
@@ -17,7 +17,7 @@ SLA-based protection and restoration) runs on a Mininet-Optical ring.
 | `engine.py` | Optical engine: BFS routing, disjoint protection, First-Fit, QoT model, SLA policies, fiber cut/repair, impairment |
 | `topology.py` | Topology configuration |
 | `resource_discovery.py` | Read-only answers (lightpaths, spectrum, telemetry) |
-| `llm_client.py` | Ollama client (`qwen2.5:3b`, fallback `llama3.2:1b`) |
+| `llm_client.py` | Ollama client (`qwen2.5:3b`, fallback `llama3.1:8b`) |
 | `db_auth.py` | SQLite state store, user accounts, audit log |
 | `dashboard.py` | Browser dashboard (port 5001) |
 | `experiments/` | Benchmark (204 labelled commands), fiber/impairment test, and the raw results used in the paper |
@@ -29,7 +29,7 @@ SLA-based protection and restoration) runs on a Mininet-Optical ring.
   Mininet-Optical from source (commit `7ba048f`, 2023-07-06).
 
 ## How to run
-1. VM1: install Ollama, `ollama pull qwen2.5:3b` and `ollama pull llama3.2:1b`,
+1. VM1: install Ollama, `ollama pull qwen2.5:3b` and `ollama pull llama3.1:8b`,
    and serve on the network (`OLLAMA_HOST=0.0.0.0:11434`).
 2. VM2: install Mininet-Optical and `pip3 install -r requirements.txt`.
 3. Set the LLM address: `export SDON_LLM_HOST=<VM1 IP>`
