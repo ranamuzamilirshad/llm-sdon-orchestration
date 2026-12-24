@@ -7,7 +7,8 @@ For every command in testset.csv it asks the server to PARSE the command
   rules      rule parser only
   hybrid     rules first, LLM fallback (the normal system)
   llm_qwen   LLM only, qwen2.5:3b
-  llm_llama  LLM only, llama3.2:1b
+  llm_llama  LLM only, llama3.1:8b (v3)
+  llm_qwen7  LLM only, qwen2.5:7b (v4)
 and compares the result with the correct answer.
 
 Usage:  python3 run_benchmark.py --runs 3
@@ -109,7 +110,8 @@ def run(args):
     raw_path = os.path.join(args.out, "benchmark_raw.csv")
     fields = ["mode", "run", "id", "category", "language", "text", "expected_action",
               "pred_action", "action_ok", "exact_ok", "parser", "llm_source",
-              "server_route_ms", "llm_ms", "client_ms", "pred_intent", "llm_raw"]
+              "server_route_ms", "llm_ms", "client_ms", "pred_intent", "llm_raw",
+              "llm_attempts", "llm_call_errors"]
     raw_fh = open(raw_path, "w", newline="", encoding="utf-8")
     writer = csv.DictWriter(raw_fh, fieldnames=fields)
     writer.writeheader()
@@ -142,6 +144,8 @@ def run(args):
                     "client_ms": round(client_ms, 2),
                     "pred_intent": json.dumps(intent, ensure_ascii=False),
                     "llm_raw": (llm.get("raw_response") or "")[:500],
+                    "llm_attempts": llm.get("attempts"),
+                    "llm_call_errors": " || ".join(llm.get("call_errors") or [])[:1000],
                 }
                 writer.writerow(row)
                 raw_fh.flush()
@@ -200,6 +204,8 @@ def summarise(rows, modes, runs):
             "wrong_action_rate": round(len(wrong_mut) / len(mut_rows), 4) if mut_rows else None,
             "wrong_action_examples": sorted({r["text"] + " -> " + r["pred_action"] for r in wrong_mut})[:20],
             "llm_called_share": round(sum(1 for r in mrows if r["parser"] == "LLM") / len(mrows), 4) if mrows else None,
+            "llm_failed_calls": sum(1 for r in mrows if r["llm_source"] == "FALLBACK_DEFAULT"),
+            "llm_retried_calls": sum(1 for r in mrows if r["llm_call_errors"]),
             "latency_server_ms": common.summary_stats([float(r["server_route_ms"]) for r in mrows if r["server_route_ms"] not in (None, "")]),
             "latency_client_ms": common.summary_stats([r["client_ms"] for r in mrows]),
             "exact_by_category": {k: round(sum(v) / len(v), 4) for k, v in sorted(by_cat.items())},

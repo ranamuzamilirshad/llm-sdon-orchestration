@@ -8,7 +8,7 @@ import urllib.request
 SERVER = "http://127.0.0.1:5000"
 
 
-def call(method, path, body=None, timeout=180):
+def call(method, path, body=None, timeout=4000):
     """Calls the SDON server. Returns (status_code, json_body, elapsed_ms)."""
     data = None if body is None else json.dumps(body).encode()
     req = urllib.request.Request(
