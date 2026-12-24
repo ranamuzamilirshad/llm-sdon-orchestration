@@ -24,6 +24,7 @@ def main(paths, out="results_final"):
                 for key in ("run", "action_ok", "exact_ok"):
                     r[key] = int(r[key])
                 r["client_ms"] = float(r["client_ms"])
+                r.setdefault("llm_call_errors", "")  # column added in v5
                 r["_file"] = path
                 rows.append(r)
     n_tests = len({r["id"] for r in rows})
@@ -39,7 +40,7 @@ def main(paths, out="results_final"):
         for r in rr:  # renumber runs per mode across files
             r["run"] = per_mode_runs[mode]
         kept += rr
-    modes = [m for m in ("rules", "hybrid", "llm_qwen", "llm_llama") if per_mode_runs.get(m)]
+    modes = [m for m in ("rules", "hybrid", "llm_qwen", "llm_qwen7", "llm_llama") if per_mode_runs.get(m)]
     summary = rb.summarise(kept, modes, max(per_mode_runs.values()))
     summary["runs_per_mode"] = dict(per_mode_runs)
     os.makedirs(out, exist_ok=True)
