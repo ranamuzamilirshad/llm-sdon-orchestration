@@ -1,8 +1,0 @@
-# Mininet and Mininet-Optical must be installed separately (from source).
-flask
-flask-cors
-flask-jwt-extended
-flask-sqlalchemy
-passlib
-networkx
-requests

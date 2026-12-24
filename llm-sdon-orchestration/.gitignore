@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-*.db
-instance/
-intent_log.jsonl
-.venv/
