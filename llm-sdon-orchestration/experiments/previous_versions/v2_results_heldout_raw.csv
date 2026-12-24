@@ -1,0 +1,2134 @@
+mode,run,id,category,language,text,expected_action,pred_action,action_ok,exact_ok,parser,llm_source,server_route_ms,llm_ms,client_ms,pred_intent,llm_raw
+rules,1,H001,provision,en,Set up a gold circuit between h3 and h18,PROVISION,QUERY,0,0,RULE,,0.26,,3.04,"{""action"": ""VIEW"", ""text"": ""Set up a gold circuit between h3 and h18""}",
+rules,1,H002,provision,en,Provision a silver lightpath from host 7 to host 22,PROVISION,PROVISION,1,1,RULE,,0.12,,2.75,"{""action"": ""PROVISION"", ""dst"": ""h22"", ""sla"": ""SILVER"", ""src"": ""h7""}",
+rules,1,H003,provision,en,I want bronze connectivity from h11 to h40,PROVISION,PROVISION,1,1,RULE,,0.12,,3.57,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h11""}",
+rules,1,H004,provision,en,Bring up a link h5 to h27 on gold,PROVISION,QUERY,0,0,RULE,,0.14,,6.38,"{""action"": ""VIEW"", ""text"": ""Bring up a link h5 to h27 on gold""}",
+rules,1,H005,provision,en,"Create a new service between h16 and h33, silver class",PROVISION,PROVISION,1,1,RULE,,0.1,,2.2,"{""action"": ""PROVISION"", ""dst"": ""h33"", ""sla"": ""SILVER"", ""src"": ""h16""}",
+rules,1,H006,provision,en,Connect h20 with h9,PROVISION,PROVISION,1,1,RULE,,0.09,,2.41,"{""action"": ""PROVISION"", ""dst"": ""h9"", ""sla"": ""SILVER"", ""src"": ""h20""}",
+rules,1,H007,provision,en,Establish a protected gold path h24 to h2,PROVISION,PROVISION,1,1,RULE,,0.1,,2.34,"{""action"": ""PROVISION"", ""dst"": ""h2"", ""sla"": ""GOLD"", ""src"": ""h24""}",
+rules,1,H008,provision,en,Add bronze service h30 to h14,PROVISION,PROVISION,1,1,RULE,,0.09,,2.83,"{""action"": ""PROVISION"", ""dst"": ""h14"", ""sla"": ""BRONZE"", ""src"": ""h30""}",
+rules,1,H009,provision,en,Please provision h1 to h26 with silver SLA,PROVISION,PROVISION,1,1,RULE,,0.13,,3.6,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""SILVER"", ""src"": ""h1""}",
+rules,1,H010,provision,en,Make a lightpath from host 12 to host 38,PROVISION,PROVISION,1,1,RULE,,0.11,,5.84,"{""action"": ""PROVISION"", ""dst"": ""h38"", ""sla"": ""SILVER"", ""src"": ""h12""}",
+rules,1,H011,provision,en,Build gold from h35 to h8,PROVISION,PROVISION,1,1,RULE,,0.09,,10.42,"{""action"": ""PROVISION"", ""dst"": ""h8"", ""sla"": ""GOLD"", ""src"": ""h35""}",
+rules,1,H012,provision,en,Link up h19 and h31 using bronze,PROVISION,QUERY,0,0,RULE,,0.16,,2.02,"{""action"": ""VIEW"", ""text"": ""Link up h19 and h31 using bronze""}",
+rules,1,H013,provision,en,Provision h4 to h28,PROVISION,PROVISION,1,1,RULE,,0.09,,1.99,"{""action"": ""PROVISION"", ""dst"": ""h28"", ""sla"": ""SILVER"", ""src"": ""h4""}",
+rules,1,H014,provision,en,Hook up host 10 to host 23 with gold protection,PROVISION,QUERY,0,0,RULE,,0.17,,1.99,"{""action"": ""VIEW"", ""text"": ""Hook up host 10 to host 23 with gold protection""}",
+rules,1,H015,provision,ru,h3 se h30 tak silver path bana do,PROVISION,PROVISION,1,1,RULE,,0.16,,2.31,"{""action"": ""PROVISION"", ""dst"": ""h30"", ""sla"": ""SILVER"", ""src"": ""h3""}",
+rules,1,H016,provision,ru,h17 aur h36 ko gold ke saath jod do,PROVISION,QUERY,0,0,RULE,,0.34,,3.32,"{""action"": ""VIEW"", ""text"": ""h17 aur h36 ko gold ke saath jod do""}",
+rules,1,H017,provision,ru,host 6 ko host 21 se jodo bronze mein,PROVISION,PROVISION,1,1,RULE,,0.09,,1.94,"{""action"": ""PROVISION"", ""dst"": ""h21"", ""sla"": ""BRONZE"", ""src"": ""h6""}",
+rules,1,H018,provision,ru,h25 se h13 ka naya connection banao,PROVISION,PROVISION,1,1,RULE,,0.14,,2.17,"{""action"": ""PROVISION"", ""dst"": ""h13"", ""sla"": ""SILVER"", ""src"": ""h25""}",
+rules,1,H019,provision,ru,h9 aur h39 ke beech gold lightpath bana do,PROVISION,PROVISION,1,1,RULE,,0.09,,6.15,"{""action"": ""PROVISION"", ""dst"": ""h39"", ""sla"": ""GOLD"", ""src"": ""h9""}",
+rules,1,H020,provision,ru,h2 h34 ko silver se jor do,PROVISION,QUERY,0,0,RULE,,0.12,,2.18,"{""action"": ""VIEW"", ""text"": ""h2 h34 ko silver se jor do""}",
+rules,1,H021,provision,ru,"h15 se h40 tak bronze service chahiye, bana do",PROVISION,PROVISION,1,1,RULE,,0.16,,2.44,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h15""}",
+rules,1,H022,provision,ru,h7 aur h29 ka gold connection bana do jaldi,PROVISION,PROVISION,1,1,RULE,,0.14,,2.83,"{""action"": ""PROVISION"", ""dst"": ""h29"", ""sla"": ""GOLD"", ""src"": ""h7""}",
+rules,1,H023,provision,mixed,h32 ko h1 se connect kar do,PROVISION,PROVISION,1,1,RULE,,0.09,,2.03,"{""action"": ""PROVISION"", ""dst"": ""h1"", ""sla"": ""SILVER"", ""src"": ""h32""}",
+rules,1,H024,provision,mixed,gold path create karo h11 se h26 tak,PROVISION,PROVISION,1,1,RULE,,0.1,,2.13,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""GOLD"", ""src"": ""h11""}",
+rules,1,H025,provision,mixed,silver lightpath establish karo h8 aur h37 ke darmiyan,PROVISION,PROVISION,1,1,RULE,,0.09,,2.1,"{""action"": ""PROVISION"", ""dst"": ""h37"", ""sla"": ""SILVER"", ""src"": ""h8""}",
+rules,1,H026,provision,mixed,h22 to h5 bronze connection bana do please,PROVISION,PROVISION,1,1,RULE,,0.1,,4.5,"{""action"": ""PROVISION"", ""dst"": ""h5"", ""sla"": ""BRONZE"", ""src"": ""h22""}",
+rules,1,H027,what_if,en,Can you set up gold from h3 to h20 right now,QUERY,QUERY,1,1,RULE,,0.05,,2.32,"{""action"": ""VIEW"", ""text"": ""Can you set up gold from h3 to h20 right now""}",
+rules,1,H028,provision,en,Provision gold between h14 and h39 immediately,PROVISION,PROVISION,1,1,RULE,,0.09,,2.19,"{""action"": ""PROVISION"", ""dst"": ""h39"", ""sla"": ""GOLD"", ""src"": ""h14""}",
+rules,1,H029,provision,en,new silver circuit h27 to h12,PROVISION,QUERY,0,0,RULE,,0.13,,2.71,"{""action"": ""VIEW"", ""text"": ""new silver circuit h27 to h12""}",
+rules,1,H030,provision,en,Set up h33 to h6 as a gold service,PROVISION,QUERY,0,0,RULE,,0.13,,3.7,"{""action"": ""VIEW"", ""text"": ""Set up h33 to h6 as a gold service""}",
+rules,1,H031,provision_typo,typo,provsion silvr path h4 to h19,PROVISION,QUERY,0,0,RULE,,0.12,,3.05,"{""action"": ""VIEW"", ""text"": ""provsion silvr path h4 to h19""}",
+rules,1,H032,provision_typo,typo,conect h10 to h30 golld,PROVISION,QUERY,0,0,RULE,,0.24,,3.98,"{""action"": ""VIEW"", ""text"": ""conect h10 to h30 golld""}",
+rules,1,H033,provision_typo,typo,creat bronz link h2 h18,PROVISION,QUERY,0,0,RULE,,0.12,,1.98,"{""action"": ""VIEW"", ""text"": ""creat bronz link h2 h18""}",
+rules,1,H034,provision_typo,typo,estabish gold h21 to h7,PROVISION,QUERY,0,0,RULE,,0.14,,2.0,"{""action"": ""VIEW"", ""text"": ""estabish gold h21 to h7""}",
+rules,1,H035,provision_typo,typo,h5 h36 ko jodd do silvr,PROVISION,QUERY,0,0,RULE,,0.12,,1.9,"{""action"": ""VIEW"", ""text"": ""h5 h36 ko jodd do silvr""}",
+rules,1,H036,provision_typo,typo,provison h12 to h29,PROVISION,QUERY,0,0,RULE,,0.14,,11.34,"{""action"": ""VIEW"", ""text"": ""provison h12 to h29""}",
+rules,1,H037,provision_typo,typo,make gld path h8 to h40,PROVISION,PROVISION,1,0,RULE,,0.12,,4.52,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""SILVER"", ""src"": ""h8""}",
+rules,1,H038,provision_typo,typo,conect host 3 too host 25 bronze,PROVISION,QUERY,0,0,RULE,,0.15,,2.08,"{""action"": ""VIEW"", ""text"": ""conect host 3 too host 25 bronze""}",
+rules,1,H039,remove,en,Delete LP-004,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.23,,3.41,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-004""}",
+rules,1,H040,remove,en,Tear down lightpath LP-002,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.13,,2.77,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-002""}",
+rules,1,H041,remove,en,Remove the service LP-006,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.18,,2.34,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-006""}",
+rules,1,H042,remove,ru,LP-003 ko hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.24,,3.27,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-003""}",
+rules,1,H043,remove,ru,LP-001 wala service band karke hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.22,,3.26,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-001""}",
+rules,1,H044,remove,en,Take down whatever links h4 with h28,REMOVE_BY_HOSTS,QUERY,0,0,RULE,,0.08,,1.96,"{""action"": ""VIEW"", ""text"": ""Take down whatever links h4 with h28""}",
+rules,1,H045,remove,en,Remove the path between host 9 and host 20,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,RULE,,0.26,,5.39,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h20"", ""src"": ""h9""}",
+rules,1,H046,remove,ru,h3 aur h18 ka connection hatao,REMOVE_BY_HOSTS,QUERY,0,0,RULE,,0.16,,2.1,"{""action"": ""VIEW"", ""text"": ""h3 aur h18 ka connection hatao""}",
+rules,1,H047,remove,en,Delete every lightpath on roadm 1,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,RULE,,0.1,,1.99,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r1""}",
+rules,1,H048,remove,mixed,r4 ke saare lightpaths delete karo,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,RULE,,0.09,,2.0,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}",
+rules,1,H049,remove,en,Remove all services from transponder 2,REMOVE_BY_TP,REMOVE_BY_TP,1,1,RULE,,0.09,,2.11,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp2""}",
+rules,1,H050,remove,ru,transponder 7 se guzarne wale sab lightpaths mita do,REMOVE_BY_TP,QUERY,0,0,RULE,,0.14,,3.61,"{""action"": ""VIEW"", ""text"": ""transponder 7 se guzarne wale sab lightpaths mita do""}",
+rules,1,H051,remove,typo,delte LP-005,REMOVE_BY_ID,QUERY,0,0,RULE,,0.64,,3.79,"{""action"": ""VIEW"", ""text"": ""delte LP-005""}",
+rules,1,H052,remove,typo,remvoe all paths on tp4,REMOVE_BY_TP,QUERY,0,0,RULE,,0.15,,8.44,"{""action"": ""VIEW"", ""text"": ""remvoe all paths on tp4""}",
+rules,1,H053,fiber_cut,en,Cut the fiber between r2 and r3,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.09,,3.53,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+rules,1,H054,fiber_cut,en,Fail the span r4 to r1,CUT_FIBER,QUERY,0,0,RULE,,0.13,,2.29,"{""action"": ""VIEW"", ""text"": ""Fail the span r4 to r1""}",
+rules,1,H055,fiber_cut,en,Break the link connecting ROADM 3 and ROADM 4,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.1,,3.05,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+rules,1,H056,fiber_cut,en,Simulate a fiber cut on r1-r2,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.09,,2.45,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}",
+rules,1,H057,fiber_cut,en,Sever the r3 r2 span,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.08,,1.97,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}",
+rules,1,H058,fiber_cut,ru,r1 se r4 jane wala cable tod do,CUT_FIBER,QUERY,0,0,RULE,,0.13,,3.74,"{""action"": ""VIEW"", ""text"": ""r1 se r4 jane wala cable tod do""}",
+rules,1,H059,fiber_cut,ru,roadm 2 aur roadm 1 ke beech fiber kaat do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.27,,4.2,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}",
+rules,1,H060,fiber_cut,ru,r4 aur r3 wali fiber band kar do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.09,,5.4,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}",
+rules,1,H061,fiber_cut,mixed,r2 r3 fiber cut kar do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.08,,2.14,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+rules,1,H062,fiber_cut,mixed,fiber r1 r2 ko break karo,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.08,,2.94,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}",
+rules,1,H063,fiber_cut,typo,ct fiber r3 r4,CUT_FIBER,QUERY,0,0,RULE,,0.12,,9.01,"{""action"": ""VIEW"", ""text"": ""ct fiber r3 r4""}",
+rules,1,H064,fiber_cut,typo,brek the link r4 r1,CUT_FIBER,QUERY,0,0,RULE,,0.12,,3.93,"{""action"": ""VIEW"", ""text"": ""brek the link r4 r1""}",
+rules,1,H065,fiber_repair,en,Mark the r2-r3 span as repaired,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.24,,3.49,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+rules,1,H066,fiber_repair,en,Restore the span r4 to r1,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.09,,2.44,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}",
+rules,1,H067,fiber_repair,en,Fix the link between ROADM 3 and ROADM 4,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.11,,2.09,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+rules,1,H068,fiber_repair,en,Bring the r1-r2 fiber back up,REPAIR_FIBER,QUERY,0,0,RULE,,0.44,,3.19,"{""action"": ""VIEW"", ""text"": ""Bring the r1-r2 fiber back up""}",
+rules,1,H069,fiber_repair,ru,r4 r1 wala span wapas chalu karo,REPAIR_FIBER,QUERY,0,0,RULE,,0.2,,4.16,"{""action"": ""VIEW"", ""text"": ""r4 r1 wala span wapas chalu karo""}",
+rules,1,H070,fiber_repair,ru,roadm 3 aur roadm 2 ki fiber dobara jod do,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.11,,3.09,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}",
+rules,1,H071,fiber_repair,mixed,r4 r3 fiber repair kar do,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.09,,2.94,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}",
+rules,1,H072,fiber_repair,mixed,r2 r1 link restore karo,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.16,,4.65,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}",
+rules,1,H073,fiber_repair,typo,repiar fiber r3 r4,REPAIR_FIBER,QUERY,0,0,RULE,,0.14,,2.0,"{""action"": ""VIEW"", ""text"": ""repiar fiber r3 r4""}",
+rules,1,H074,fiber_repair,typo,restor link r1 r2,REPAIR_FIBER,QUERY,0,0,RULE,,0.26,,4.43,"{""action"": ""VIEW"", ""text"": ""restor link r1 r2""}",
+rules,1,H075,impairment,en,Inject 20 dB of OSNR degradation into LP-003,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.09,,2.36,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-003"", ""penalty_db"": 20.0}",
+rules,1,H076,impairment,en,Add a 8 dB OSNR penalty on LP-005,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.11,,2.67,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-005"", ""penalty_db"": 8.0}",
+rules,1,H077,impairment,en,Impair LP-001 with 12 dB,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.09,,2.65,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-001"", ""penalty_db"": 12.0}",
+rules,1,H078,impairment,mixed,LP-004 par 25 dB ki penalty laga do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.11,,2.46,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-004"", ""penalty_db"": 25.0}",
+rules,1,H079,impairment,ru,LP-002 ki quality 10 dB gira do,DEGRADE_LIGHTPATH,QUERY,0,0,RULE,,0.19,,4.17,"{""action"": ""VIEW"", ""text"": ""LP-002 ki quality 10 dB gira do""}",
+rules,1,H080,impairment,en,Undo the OSNR penalty on LP-003,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,0.06,,3.08,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-003""}",
+rules,1,H081,impairment,en,Remove degradation from LP-005,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,0.06,,3.68,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-005""}",
+rules,1,H082,impairment,ru,LP-001 se penalty hata do,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,2.19,,5.39,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-001""}",
+rules,1,H083,impairment,ru,LP-004 ki OSNR pehle jaisi kar do,CLEAR_DEGRADATION,QUERY,0,0,RULE,,0.06,,20.85,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": ""LP-004"", ""roadm"": null, ""text"": ""LP-004 ki OSNR pehle jaisi kar do""}",
+rules,1,H084,impairment,typo,ad 6 db penalty too LP-002,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.06,,2.23,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-002"", ""penalty_db"": 6.0}",
+rules,1,H085,query,en,Show all lightpaths,QUERY,QUERY,1,1,RULE,,0.05,,2.61,"{""action"": ""VIEW"", ""text"": ""Show all lightpaths""}",
+rules,1,H086,query,en,Report bit error rate for LP-003,QUERY,QUERY,1,1,RULE,,0.26,,3.77,"{""action"": ""VIEW"", ""text"": ""Report bit error rate for LP-003""}",
+rules,1,H087,query,en,Display the spectrum usage,QUERY,QUERY,1,1,RULE,,0.05,,3.17,"{""action"": ""VIEW"", ""text"": ""Display the spectrum usage""}",
+rules,1,H088,query,en,Which services are on roadm 2?,QUERY,QUERY,1,1,RULE,,0.03,,2.07,"{""action"": ""VIEW"", ""text"": ""Which services are on roadm 2?""}",
+rules,1,H089,query,en,List active alarms,QUERY,QUERY,1,1,RULE,,0.04,,4.51,"{""action"": ""VIEW"", ""text"": ""List active alarms""}",
+rules,1,H090,query,en,How long is the delay on LP-001,QUERY,QUERY,1,1,RULE,,0.08,,2.34,"{""action"": ""VIEW"", ""text"": ""How long is the delay on LP-001""}",
+rules,1,H091,query,en,Overview of the whole network please,QUERY,QUERY,1,1,RULE,,0.14,,7.35,"{""action"": ""VIEW"", ""text"": ""Overview of the whole network please""}",
+rules,1,H092,query,mixed,osnr of r4 batao,QUERY,QUERY,1,1,RULE,,0.03,,2.23,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": null, ""roadm"": ""r4"", ""text"": ""osnr of r4 batao""}",
+rules,1,H093,query,ru,abhi kaun kaun se services chal rahi hain,QUERY,QUERY,1,1,RULE,,1.05,,5.01,"{""action"": ""VIEW"", ""text"": ""abhi kaun kaun se services chal rahi hain""}",
+rules,1,H094,query,ru,LP-002 ka route aur channel bata do,QUERY,QUERY,1,1,RULE,,0.17,,2.46,"{""action"": ""VIEW"", ""text"": ""LP-002 ka route aur channel bata do""}",
+rules,1,H095,query,ru,r1 par kitne channels use ho rahe hain,QUERY,QUERY,1,1,RULE,,0.19,,3.02,"{""action"": ""VIEW"", ""text"": ""r1 par kitne channels use ho rahe hain""}",
+rules,1,H096,query,typo,shwo all alarms,QUERY,QUERY,1,1,RULE,,0.11,,3.66,"{""action"": ""VIEW"", ""text"": ""shwo all alarms""}",
+rules,1,H097,query,typo,lsit lightpaths,QUERY,QUERY,1,1,RULE,,0.12,,7.21,"{""action"": ""VIEW"", ""text"": ""lsit lightpaths""}",
+rules,1,H098,query,en,status of LP-005 please,QUERY,QUERY,1,1,RULE,,0.07,,3.94,"{""action"": ""VIEW"", ""text"": ""status of LP-005 please""}",
+rules,1,H099,what_if,en,What if r2 r3 fails?,QUERY,QUERY,1,1,RULE,,0.03,,2.16,"{""action"": ""VIEW"", ""text"": ""What if r2 r3 fails?""}",
+rules,1,H100,what_if,en,Can I remove LP-004?,QUERY,QUERY,1,1,RULE,,0.04,,2.08,"{""action"": ""VIEW"", ""text"": ""Can I remove LP-004?""}",
+rules,1,H101,what_if,en,Would cutting r1 r4 affect gold services?,QUERY,QUERY,1,1,RULE,,0.04,,2.5,"{""action"": ""VIEW"", ""text"": ""Would cutting r1 r4 affect gold services?""}",
+rules,1,H102,what_if,en,Is it possible to connect h6 to h30 with gold,QUERY,QUERY,1,1,RULE,,0.04,,2.45,"{""action"": ""VIEW"", ""text"": ""Is it possible to connect h6 to h30 with gold""}",
+rules,1,H103,what_if,en,Should I repair r3 r4 now?,QUERY,QUERY,1,1,RULE,,0.04,,1.92,"{""action"": ""VIEW"", ""text"": ""Should I repair r3 r4 now?""}",
+rules,1,H104,what_if,en,How do I provision a silver path from h2 to h9,QUERY,QUERY,1,1,RULE,,0.05,,4.51,"{""action"": ""VIEW"", ""text"": ""How do I provision a silver path from h2 to h9""}",
+rules,1,H105,what_if,en,Could you tell me if deleting LP-001 is safe,QUERY,QUERY,1,1,RULE,,0.05,,1.95,"{""action"": ""VIEW"", ""text"": ""Could you tell me if deleting LP-001 is safe""}",
+rules,1,H106,what_if,en,"Suppose LP-006 loses 18 dB, would it still be up",QUERY,QUERY,1,1,RULE,,0.05,,2.51,"{""action"": ""VIEW"", ""text"": ""Suppose LP-006 loses 18 dB, would it still be up""}",
+rules,1,H107,what_if,en,Check whether h11 to h33 can be gold,QUERY,QUERY,1,1,RULE,,0.04,,2.8,"{""action"": ""VIEW"", ""text"": ""Check whether h11 to h33 can be gold""}",
+rules,1,H108,what_if,en,"If I cut r4 r1, which paths reroute?",QUERY,QUERY,1,1,RULE,,0.05,,8.28,"{""action"": ""VIEW"", ""text"": ""If I cut r4 r1, which paths reroute?""}",
+rules,1,H109,what_if,ru,kya main LP-003 hata sakta hun,QUERY,QUERY,1,1,RULE,,0.08,,2.03,"{""action"": ""VIEW"", ""text"": ""kya main LP-003 hata sakta hun""}",
+rules,1,H110,what_if,ru,agar r1 r2 ki fiber kat jaye to kya hoga,QUERY,QUERY,1,1,RULE,,0.05,,2.17,"{""action"": ""VIEW"", ""text"": ""agar r1 r2 ki fiber kat jaye to kya hoga""}",
+rules,1,H111,what_if,ru,h5 se h20 tak gold path ban sakta hai?,QUERY,QUERY,1,1,RULE,,0.03,,1.96,"{""action"": ""VIEW"", ""text"": ""h5 se h20 tak gold path ban sakta hai?""}",
+rules,1,H112,what_if,ru,r3 r4 repair karne ka tarika kya hai,QUERY,REPAIR_FIBER,0,0,RULE,,0.1,,2.07,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+rules,1,H113,what_if,ru,LP-002 mitane ka asar kis kis par padega,QUERY,QUERY,1,1,RULE,,0.2,,2.2,"{""action"": ""VIEW"", ""text"": ""LP-002 mitane ka asar kis kis par padega""}",
+rules,1,H114,what_if,mixed,kya hum h8 ko h31 se connect kar sakte hain,QUERY,QUERY,1,1,RULE,,0.07,,2.83,"{""action"": ""VIEW"", ""text"": ""kya hum h8 ko h31 se connect kar sakte hain""}",
+rules,1,H115,what_if,mixed,can i cut r2 r3 abhi,QUERY,QUERY,1,1,RULE,,0.04,,3.92,"{""action"": ""VIEW"", ""text"": ""can i cut r2 r3 abhi""}",
+rules,1,H116,what_if,typo,is it posible to remove LP-005,QUERY,REMOVE_BY_ID,0,0,RULE,,0.11,,1.98,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-005""}",
+rules,1,H117,what_if,typo,wht if i break r1 r4,QUERY,CUT_FIBER,0,0,RULE,,0.08,,2.34,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r4""}",
+rules,1,H118,what_if,typo,shud i conect h13 and h38,QUERY,QUERY,1,1,RULE,,0.22,,2.01,"{""action"": ""VIEW"", ""text"": ""shud i conect h13 and h38""}",
+rules,1,H119,ambiguous,en,Connect it,QUERY,QUERY,1,1,RULE,,0.11,,1.93,"{""action"": ""VIEW"", ""text"": ""Connect it""}",
+rules,1,H120,ambiguous,en,Delete the path,QUERY,QUERY,1,1,RULE,,0.24,,5.48,"{""action"": ""VIEW"", ""text"": ""Delete the path""}",
+rules,1,H121,ambiguous,en,Break one of the spans,QUERY,QUERY,1,1,RULE,,0.27,,4.28,"{""action"": ""VIEW"", ""text"": ""Break one of the spans""}",
+rules,1,H122,ambiguous,en,Provision silver,QUERY,QUERY,1,1,RULE,,0.25,,4.54,"{""action"": ""VIEW"", ""text"": ""Provision silver""}",
+rules,1,H123,ambiguous,ru,isko hata do,QUERY,QUERY,1,1,RULE,,0.28,,4.4,"{""action"": ""VIEW"", ""text"": ""isko hata do""}",
+rules,1,H124,ambiguous,en,degrade by 10 dB,QUERY,QUERY,1,1,RULE,,0.12,,6.41,"{""action"": ""VIEW"", ""text"": ""degrade by 10 dB""}",
+hybrid,1,H001,provision,en,Set up a gold circuit between h3 and h18,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13273.21,13273.03,13275.4,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""GOLD"", ""src"": ""h3""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h3"",
+  ""dst"":""h18"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H002,provision,en,Provision a silver lightpath from host 7 to host 22,PROVISION,PROVISION,1,1,RULE,,0.13,,2.32,"{""action"": ""PROVISION"", ""dst"": ""h22"", ""sla"": ""SILVER"", ""src"": ""h7""}",
+hybrid,1,H003,provision,en,I want bronze connectivity from h11 to h40,PROVISION,PROVISION,1,1,RULE,,0.11,,2.46,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h11""}",
+hybrid,1,H004,provision,en,Bring up a link h5 to h27 on gold,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13336.52,13336.29,13338.9,"{""action"": ""PROVISION"", ""dst"": ""h27"", ""sla"": ""GOLD"", ""src"": ""h5""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h5"",
+  ""dst"":""h27"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H005,provision,en,"Create a new service between h16 and h33, silver class",PROVISION,PROVISION,1,1,RULE,,0.1,,2.15,"{""action"": ""PROVISION"", ""dst"": ""h33"", ""sla"": ""SILVER"", ""src"": ""h16""}",
+hybrid,1,H006,provision,en,Connect h20 with h9,PROVISION,PROVISION,1,1,RULE,,0.1,,2.39,"{""action"": ""PROVISION"", ""dst"": ""h9"", ""sla"": ""SILVER"", ""src"": ""h20""}",
+hybrid,1,H007,provision,en,Establish a protected gold path h24 to h2,PROVISION,PROVISION,1,1,RULE,,0.09,,2.5,"{""action"": ""PROVISION"", ""dst"": ""h2"", ""sla"": ""GOLD"", ""src"": ""h24""}",
+hybrid,1,H008,provision,en,Add bronze service h30 to h14,PROVISION,PROVISION,1,1,RULE,,0.09,,2.36,"{""action"": ""PROVISION"", ""dst"": ""h14"", ""sla"": ""BRONZE"", ""src"": ""h30""}",
+hybrid,1,H009,provision,en,Please provision h1 to h26 with silver SLA,PROVISION,PROVISION,1,1,RULE,,0.11,,9.03,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""SILVER"", ""src"": ""h1""}",
+hybrid,1,H010,provision,en,Make a lightpath from host 12 to host 38,PROVISION,PROVISION,1,1,RULE,,0.35,,5.13,"{""action"": ""PROVISION"", ""dst"": ""h38"", ""sla"": ""SILVER"", ""src"": ""h12""}",
+hybrid,1,H011,provision,en,Build gold from h35 to h8,PROVISION,PROVISION,1,1,RULE,,0.12,,3.0,"{""action"": ""PROVISION"", ""dst"": ""h8"", ""sla"": ""GOLD"", ""src"": ""h35""}",
+hybrid,1,H012,provision,en,Link up h19 and h31 using bronze,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13829.86,13829.39,13832.54,"{""action"": ""PROVISION"", ""dst"": ""h31"", ""sla"": ""BRONZE"", ""src"": ""h19""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h19"",
+  ""dst"":""h31"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H013,provision,en,Provision h4 to h28,PROVISION,PROVISION,1,1,RULE,,0.08,,2.61,"{""action"": ""PROVISION"", ""dst"": ""h28"", ""sla"": ""SILVER"", ""src"": ""h4""}",
+hybrid,1,H014,provision,en,Hook up host 10 to host 23 with gold protection,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14058.57,14058.38,14061.23,"{""action"": ""PROVISION"", ""dst"": ""h23"", ""sla"": ""GOLD"", ""src"": ""h10""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h10"",
+  ""dst"":""h23"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H015,provision,ru,h3 se h30 tak silver path bana do,PROVISION,PROVISION,1,1,RULE,,0.09,,2.16,"{""action"": ""PROVISION"", ""dst"": ""h30"", ""sla"": ""SILVER"", ""src"": ""h3""}",
+hybrid,1,H016,provision,ru,h17 aur h36 ko gold ke saath jod do,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13991.22,13991.02,13993.42,"{""action"": ""PROVISION"", ""dst"": ""h36"", ""sla"": ""GOLD"", ""src"": ""h17""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h17"",
+  ""dst"":""h36"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H017,provision,ru,host 6 ko host 21 se jodo bronze mein,PROVISION,PROVISION,1,1,RULE,,0.09,,2.38,"{""action"": ""PROVISION"", ""dst"": ""h21"", ""sla"": ""BRONZE"", ""src"": ""h6""}",
+hybrid,1,H018,provision,ru,h25 se h13 ka naya connection banao,PROVISION,PROVISION,1,1,RULE,,0.11,,2.45,"{""action"": ""PROVISION"", ""dst"": ""h13"", ""sla"": ""SILVER"", ""src"": ""h25""}",
+hybrid,1,H019,provision,ru,h9 aur h39 ke beech gold lightpath bana do,PROVISION,PROVISION,1,1,RULE,,0.11,,2.49,"{""action"": ""PROVISION"", ""dst"": ""h39"", ""sla"": ""GOLD"", ""src"": ""h9""}",
+hybrid,1,H020,provision,ru,h2 h34 ko silver se jor do,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14150.46,14150.22,14152.91,"{""action"": ""PROVISION"", ""dst"": ""h34"", ""sla"": ""SILVER"", ""src"": ""h2""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":""h2"",
+  ""dst"":""h34"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H021,provision,ru,"h15 se h40 tak bronze service chahiye, bana do",PROVISION,PROVISION,1,1,RULE,,0.11,,2.27,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h15""}",
+hybrid,1,H022,provision,ru,h7 aur h29 ka gold connection bana do jaldi,PROVISION,PROVISION,1,1,RULE,,0.1,,2.25,"{""action"": ""PROVISION"", ""dst"": ""h29"", ""sla"": ""GOLD"", ""src"": ""h7""}",
+hybrid,1,H023,provision,mixed,h32 ko h1 se connect kar do,PROVISION,PROVISION,1,1,RULE,,0.09,,2.21,"{""action"": ""PROVISION"", ""dst"": ""h1"", ""sla"": ""SILVER"", ""src"": ""h32""}",
+hybrid,1,H024,provision,mixed,gold path create karo h11 se h26 tak,PROVISION,PROVISION,1,1,RULE,,0.1,,2.29,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""GOLD"", ""src"": ""h11""}",
+hybrid,1,H025,provision,mixed,silver lightpath establish karo h8 aur h37 ke darmiyan,PROVISION,PROVISION,1,1,RULE,,0.13,,2.67,"{""action"": ""PROVISION"", ""dst"": ""h37"", ""sla"": ""SILVER"", ""src"": ""h8""}",
+hybrid,1,H026,provision,mixed,h22 to h5 bronze connection bana do please,PROVISION,PROVISION,1,1,RULE,,0.13,,2.79,"{""action"": ""PROVISION"", ""dst"": ""h5"", ""sla"": ""BRONZE"", ""src"": ""h22""}",
+hybrid,1,H027,what_if,en,Can you set up gold from h3 to h20 right now,QUERY,QUERY,1,1,RULE,,0.04,,2.28,"{""action"": ""VIEW"", ""text"": ""Can you set up gold from h3 to h20 right now""}",
+hybrid,1,H028,provision,en,Provision gold between h14 and h39 immediately,PROVISION,PROVISION,1,1,RULE,,0.12,,2.28,"{""action"": ""PROVISION"", ""dst"": ""h39"", ""sla"": ""GOLD"", ""src"": ""h14""}",
+hybrid,1,H029,provision,en,new silver circuit h27 to h12,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14270.9,14270.71,14272.97,"{""action"": ""PROVISION"", ""dst"": ""h12"", ""sla"": ""SILVER"", ""src"": ""h27""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H030,provision,en,Set up h33 to h6 as a gold service,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13994.27,13994.07,13996.53,"{""action"": ""PROVISION"", ""dst"": ""h6"", ""sla"": ""GOLD"", ""src"": ""h33""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h33"",
+  ""dst"":""h6"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H031,provision_typo,typo,provsion silvr path h4 to h19,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13786.05,13785.86,13788.39,"{""action"": ""PROVISION"", ""dst"": ""h19"", ""sla"": ""SILVER"", ""src"": ""h4""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h4"",
+  ""dst"":""h19"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H032,provision_typo,typo,conect h10 to h30 golld,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13788.64,13788.46,13790.93,"{""action"": ""PROVISION"", ""dst"": ""h30"", ""sla"": ""GOLD"", ""src"": ""h10""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h10"",
+  ""dst"":""h30"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H033,provision_typo,typo,creat bronz link h2 h18,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14237.92,14237.7,14240.12,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""BRONZE"", ""src"": ""h2""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h2"",
+  ""dst"": ""h18"",
+  ""sla"": ""BRONZE"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H034,provision_typo,typo,estabish gold h21 to h7,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,15830.59,15830.43,15832.87,"{""action"": ""PROVISION"", ""dst"": ""h7"", ""sla"": ""GOLD"", ""src"": ""h21""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h21"",
+  ""dst"": ""h7"",
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H035,provision_typo,typo,h5 h36 ko jodd do silvr,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14375.77,14375.59,14384.9,"{""action"": ""PROVISION"", ""dst"": ""h36"", ""sla"": ""SILVER"", ""src"": ""h5""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h5"",
+  ""dst"":""h36"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H036,provision_typo,typo,provison h12 to h29,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14437.65,14437.44,14439.78,"{""action"": ""PROVISION"", ""dst"": ""h29"", ""sla"": ""SILVER"", ""src"": ""h12""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h12"",
+  ""dst"": ""h29"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H037,provision_typo,typo,make gld path h8 to h40,PROVISION,PROVISION,1,0,RULE,,0.09,,2.11,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""SILVER"", ""src"": ""h8""}",
+hybrid,1,H038,provision_typo,typo,conect host 3 too host 25 bronze,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13636.53,13636.35,13638.66,"{""action"": ""PROVISION"", ""dst"": ""h25"", ""sla"": ""BRONZE"", ""src"": ""h3""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h3"",
+  ""dst"":""h25"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H039,remove,en,Delete LP-004,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.14,,2.08,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-004""}",
+hybrid,1,H040,remove,en,Tear down lightpath LP-002,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.12,,2.57,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-002""}",
+hybrid,1,H041,remove,en,Remove the service LP-006,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.11,,2.07,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-006""}",
+hybrid,1,H042,remove,ru,LP-003 ko hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.12,,2.68,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-003""}",
+hybrid,1,H043,remove,ru,LP-001 wala service band karke hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,RULE,,0.16,,2.89,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-001""}",
+hybrid,1,H044,remove,en,Take down whatever links h4 with h28,REMOVE_BY_HOSTS,QUERY,0,0,RULE,,0.06,,3.24,"{""action"": ""VIEW"", ""text"": ""Take down whatever links h4 with h28""}",
+hybrid,1,H045,remove,en,Remove the path between host 9 and host 20,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,RULE,,0.12,,2.09,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h20"", ""src"": ""h9""}",
+hybrid,1,H046,remove,ru,h3 aur h18 ka connection hatao,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,LLM,LLM:qwen2.5:3b,10764.29,10764.06,10766.93,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h18"", ""src"": ""h3""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_HOSTS"",""src"":""h3"",""dst"":""h18"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+hybrid,1,H047,remove,en,Delete every lightpath on roadm 1,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,RULE,,0.11,,2.34,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r1""}",
+hybrid,1,H048,remove,mixed,r4 ke saare lightpaths delete karo,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,RULE,,0.1,,2.29,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}",
+hybrid,1,H049,remove,en,Remove all services from transponder 2,REMOVE_BY_TP,REMOVE_BY_TP,1,1,RULE,,0.1,,2.23,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp2""}",
+hybrid,1,H050,remove,ru,transponder 7 se guzarne wale sab lightpaths mita do,REMOVE_BY_TP,QUERY,0,0,LLM,LLM:qwen2.5:3b,11157.64,11157.34,11159.7,"{""action"": ""VIEW"", ""text"": ""transponder 7 se guzarne wale sab lightpaths mita do""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+hybrid,1,H051,remove,typo,delte LP-005,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,17243.94,17243.78,17246.04,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-005""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-005"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H052,remove,typo,remvoe all paths on tp4,REMOVE_BY_TP,REMOVE_BY_ROADM,0,0,LLM,LLM:qwen2.5:3b,13605.92,13605.73,13608.32,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""tp4""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_TP"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""tp4"",
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H053,fiber_cut,en,Cut the fiber between r2 and r3,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.09,,2.21,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+hybrid,1,H054,fiber_cut,en,Fail the span r4 to r1,CUT_FIBER,REMOVE_BY_ROADM,0,0,LLM,LLM:qwen2.5:3b,13672.66,13672.45,13675.35,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r1"",
+  ""penalty_db"": null
+}"
+hybrid,1,H055,fiber_cut,en,Break the link connecting ROADM 3 and ROADM 4,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.24,,3.87,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+hybrid,1,H056,fiber_cut,en,Simulate a fiber cut on r1-r2,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.1,,4.35,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}",
+hybrid,1,H057,fiber_cut,en,Sever the r3 r2 span,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.1,,3.14,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}",
+hybrid,1,H058,fiber_cut,ru,r1 se r4 jane wala cable tod do,CUT_FIBER,REMOVE_BY_ROADM,0,0,LLM,LLM:qwen2.5:3b,10630.45,10629.97,10633.0,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r1""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":""r1"",""dst"":""r4"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+hybrid,1,H059,fiber_cut,ru,roadm 2 aur roadm 1 ke beech fiber kaat do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.16,,3.56,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}",
+hybrid,1,H060,fiber_cut,ru,r4 aur r3 wali fiber band kar do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.15,,5.61,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}",
+hybrid,1,H061,fiber_cut,mixed,r2 r3 fiber cut kar do,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.12,,13.88,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+hybrid,1,H062,fiber_cut,mixed,fiber r1 r2 ko break karo,CUT_FIBER,CUT_FIBER,1,1,RULE,,0.13,,3.2,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}",
+hybrid,1,H063,fiber_cut,typo,ct fiber r3 r4,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14281.58,14281.41,14284.29,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r3"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+hybrid,1,H064,fiber_cut,typo,brek the link r4 r1,CUT_FIBER,REMOVE_BY_ROADM,0,0,LLM,LLM:qwen2.5:3b,14062.57,14062.33,14064.86,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r1"",
+  ""penalty_db"": null
+}"
+hybrid,1,H065,fiber_repair,en,Mark the r2-r3 span as repaired,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.16,,2.5,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}",
+hybrid,1,H066,fiber_repair,en,Restore the span r4 to r1,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.16,,2.35,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}",
+hybrid,1,H067,fiber_repair,en,Fix the link between ROADM 3 and ROADM 4,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.14,,2.82,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+hybrid,1,H068,fiber_repair,en,Bring the r1-r2 fiber back up,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14906.77,14906.51,14909.15,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+hybrid,1,H069,fiber_repair,ru,r4 r1 wala span wapas chalu karo,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,11404.64,11404.42,11407.01,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{
+  ""intent_type"":""REPAIR_FIBER"",""action"":""REPAIR"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null
+}"
+hybrid,1,H070,fiber_repair,ru,roadm 3 aur roadm 2 ki fiber dobara jod do,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.12,,2.51,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}",
+hybrid,1,H071,fiber_repair,mixed,r4 r3 fiber repair kar do,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.09,,1.99,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}",
+hybrid,1,H072,fiber_repair,mixed,r2 r1 link restore karo,REPAIR_FIBER,REPAIR_FIBER,1,1,RULE,,0.08,,2.18,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}",
+hybrid,1,H073,fiber_repair,typo,repiar fiber r3 r4,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14431.89,14431.72,14433.83,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r3"",
+  ""lp_id"": null,
+  ""r1"": ""r3"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+hybrid,1,H074,fiber_repair,typo,restor link r1 r2,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14477.62,14477.46,14480.17,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r1"",
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+hybrid,1,H075,impairment,en,Inject 20 dB of OSNR degradation into LP-003,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.07,,1.99,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-003"", ""penalty_db"": 20.0}",
+hybrid,1,H076,impairment,en,Add a 8 dB OSNR penalty on LP-005,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.06,,2.27,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-005"", ""penalty_db"": 8.0}",
+hybrid,1,H077,impairment,en,Impair LP-001 with 12 dB,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.08,,2.23,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-001"", ""penalty_db"": 12.0}",
+hybrid,1,H078,impairment,mixed,LP-004 par 25 dB ki penalty laga do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.08,,2.24,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-004"", ""penalty_db"": 25.0}",
+hybrid,1,H079,impairment,ru,LP-002 ki quality 10 dB gira do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:qwen2.5:3b,14218.47,14218.25,14220.71,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-002"", ""penalty_db"": 10.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-002"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":10
+}"
+hybrid,1,H080,impairment,en,Undo the OSNR penalty on LP-003,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,0.06,,2.17,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-003""}",
+hybrid,1,H081,impairment,en,Remove degradation from LP-005,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,0.06,,2.72,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-005""}",
+hybrid,1,H082,impairment,ru,LP-001 se penalty hata do,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,RULE,,0.06,,2.02,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-001""}",
+hybrid,1,H083,impairment,ru,LP-004 ki OSNR pehle jaisi kar do,CLEAR_DEGRADATION,QUERY,0,0,RULE,,0.03,,2.19,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": ""LP-004"", ""roadm"": null, ""text"": ""LP-004 ki OSNR pehle jaisi kar do""}",
+hybrid,1,H084,impairment,typo,ad 6 db penalty too LP-002,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,RULE,,0.08,,2.75,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-002"", ""penalty_db"": 6.0}",
+hybrid,1,H085,query,en,Show all lightpaths,QUERY,QUERY,1,1,RULE,,0.05,,3.16,"{""action"": ""VIEW"", ""text"": ""Show all lightpaths""}",
+hybrid,1,H086,query,en,Report bit error rate for LP-003,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14970.16,14969.81,14972.52,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": ""LP-003"", ""roadm"": ""r2"", ""text"": ""Report bit error rate for LP-003""}","{
+  ""intent_type"": ""TELEMETRY"",
+  ""action"": ""OSNR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": ""LP-003"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H087,query,en,Display the spectrum usage,QUERY,QUERY,1,1,RULE,,0.05,,2.17,"{""action"": ""VIEW"", ""text"": ""Display the spectrum usage""}",
+hybrid,1,H088,query,en,Which services are on roadm 2?,QUERY,QUERY,1,1,RULE,,0.06,,3.16,"{""action"": ""VIEW"", ""text"": ""Which services are on roadm 2?""}",
+hybrid,1,H089,query,en,List active alarms,QUERY,QUERY,1,1,RULE,,0.05,,2.45,"{""action"": ""VIEW"", ""text"": ""List active alarms""}",
+hybrid,1,H090,query,en,How long is the delay on LP-001,QUERY,QUERY,1,1,RULE,,0.09,,2.04,"{""action"": ""VIEW"", ""text"": ""How long is the delay on LP-001""}",
+hybrid,1,H091,query,en,Overview of the whole network please,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13137.07,13136.89,13139.94,"{""action"": ""VIEW"", ""text"": ""Overview of the whole network please""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H092,query,mixed,osnr of r4 batao,QUERY,QUERY,1,1,RULE,,0.03,,2.33,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": null, ""roadm"": ""r4"", ""text"": ""osnr of r4 batao""}",
+hybrid,1,H093,query,ru,abhi kaun kaun se services chal rahi hain,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13310.09,13309.9,13312.15,"{""action"": ""VIEW"", ""text"": ""abhi kaun kaun se services chal rahi hain""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H094,query,ru,LP-002 ka route aur channel bata do,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,10943.36,10943.14,10945.46,"{""action"": ""VIEW"", ""text"": ""LP-002 ka route aur channel bata do""}","{
+  ""intent_type"":""VIEW"",""action"":""SHOW_SUMMARY"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-002"",""r1"":null,""r2"":null,""penalty_db"":null}"
+hybrid,1,H095,query,ru,r1 par kitne channels use ho rahe hain,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13190.07,13189.86,13192.47,"{""action"": ""VIEW"", ""text"": ""r1 par kitne channels use ho rahe hain""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H096,query,typo,shwo all alarms,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,12952.84,12952.68,12955.28,"{""action"": ""VIEW"", ""text"": ""shwo all alarms""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H097,query,typo,lsit lightpaths,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13215.74,13215.59,13217.84,"{""action"": ""VIEW"", ""text"": ""lsit lightpaths""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H098,query,en,status of LP-005 please,QUERY,QUERY,1,1,RULE,,0.08,,2.14,"{""action"": ""VIEW"", ""text"": ""status of LP-005 please""}",
+hybrid,1,H099,what_if,en,What if r2 r3 fails?,QUERY,QUERY,1,1,RULE,,0.03,,2.09,"{""action"": ""VIEW"", ""text"": ""What if r2 r3 fails?""}",
+hybrid,1,H100,what_if,en,Can I remove LP-004?,QUERY,QUERY,1,1,RULE,,0.04,,2.38,"{""action"": ""VIEW"", ""text"": ""Can I remove LP-004?""}",
+hybrid,1,H101,what_if,en,Would cutting r1 r4 affect gold services?,QUERY,QUERY,1,1,RULE,,0.03,,2.13,"{""action"": ""VIEW"", ""text"": ""Would cutting r1 r4 affect gold services?""}",
+hybrid,1,H102,what_if,en,Is it possible to connect h6 to h30 with gold,QUERY,QUERY,1,1,RULE,,0.05,,3.94,"{""action"": ""VIEW"", ""text"": ""Is it possible to connect h6 to h30 with gold""}",
+hybrid,1,H103,what_if,en,Should I repair r3 r4 now?,QUERY,QUERY,1,1,RULE,,0.04,,2.78,"{""action"": ""VIEW"", ""text"": ""Should I repair r3 r4 now?""}",
+hybrid,1,H104,what_if,en,How do I provision a silver path from h2 to h9,QUERY,QUERY,1,1,RULE,,0.05,,2.2,"{""action"": ""VIEW"", ""text"": ""How do I provision a silver path from h2 to h9""}",
+hybrid,1,H105,what_if,en,Could you tell me if deleting LP-001 is safe,QUERY,QUERY,1,1,RULE,,0.05,,2.31,"{""action"": ""VIEW"", ""text"": ""Could you tell me if deleting LP-001 is safe""}",
+hybrid,1,H106,what_if,en,"Suppose LP-006 loses 18 dB, would it still be up",QUERY,QUERY,1,1,RULE,,0.05,,2.22,"{""action"": ""VIEW"", ""text"": ""Suppose LP-006 loses 18 dB, would it still be up""}",
+hybrid,1,H107,what_if,en,Check whether h11 to h33 can be gold,QUERY,QUERY,1,1,RULE,,0.05,,2.14,"{""action"": ""VIEW"", ""text"": ""Check whether h11 to h33 can be gold""}",
+hybrid,1,H108,what_if,en,"If I cut r4 r1, which paths reroute?",QUERY,QUERY,1,1,RULE,,0.05,,2.35,"{""action"": ""VIEW"", ""text"": ""If I cut r4 r1, which paths reroute?""}",
+hybrid,1,H109,what_if,ru,kya main LP-003 hata sakta hun,QUERY,QUERY,1,1,RULE,,0.09,,2.76,"{""action"": ""VIEW"", ""text"": ""kya main LP-003 hata sakta hun""}",
+hybrid,1,H110,what_if,ru,agar r1 r2 ki fiber kat jaye to kya hoga,QUERY,QUERY,1,1,RULE,,0.05,,2.19,"{""action"": ""VIEW"", ""text"": ""agar r1 r2 ki fiber kat jaye to kya hoga""}",
+hybrid,1,H111,what_if,ru,h5 se h20 tak gold path ban sakta hai?,QUERY,QUERY,1,1,RULE,,0.05,,3.33,"{""action"": ""VIEW"", ""text"": ""h5 se h20 tak gold path ban sakta hai?""}",
+hybrid,1,H112,what_if,ru,r3 r4 repair karne ka tarika kya hai,QUERY,REPAIR_FIBER,0,0,RULE,,0.11,,2.68,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}",
+hybrid,1,H113,what_if,ru,LP-002 mitane ka asar kis kis par padega,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14499.31,14499.09,14501.78,"{""action"": ""VIEW"", ""text"": ""LP-002 mitane ka asar kis kis par padega""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-002"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H114,what_if,mixed,kya hum h8 ko h31 se connect kar sakte hain,QUERY,QUERY,1,1,RULE,,0.05,,5.82,"{""action"": ""VIEW"", ""text"": ""kya hum h8 ko h31 se connect kar sakte hain""}",
+hybrid,1,H115,what_if,mixed,can i cut r2 r3 abhi,QUERY,QUERY,1,1,RULE,,0.06,,7.75,"{""action"": ""VIEW"", ""text"": ""can i cut r2 r3 abhi""}",
+hybrid,1,H116,what_if,typo,is it posible to remove LP-005,QUERY,REMOVE_BY_ID,0,0,RULE,,0.12,,3.3,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-005""}",
+hybrid,1,H117,what_if,typo,wht if i break r1 r4,QUERY,CUT_FIBER,0,0,RULE,,0.12,,2.77,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r4""}",
+hybrid,1,H118,what_if,typo,shud i conect h13 and h38,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13148.07,13147.85,13151.18,"{""action"": ""VIEW"", ""text"": ""shud i conect h13 and h38""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_HOSTS"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+hybrid,1,H119,ambiguous,en,Connect it,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,12521.92,12521.75,12524.02,"{""action"": ""VIEW"", ""text"": ""Connect it""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H120,ambiguous,en,Delete the path,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,9732.32,9732.13,9734.89,"{""action"": ""VIEW"", ""text"": ""Delete the path""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+hybrid,1,H121,ambiguous,en,Break one of the spans,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13051.6,13051.41,13054.01,"{""action"": ""VIEW"", ""text"": ""Break one of the spans""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H122,ambiguous,en,Provision silver,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13864.77,13864.58,13867.93,"{""action"": ""VIEW"", ""text"": ""Provision silver""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+hybrid,1,H123,ambiguous,ru,isko hata do,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,9373.84,9373.69,9376.18,"{""action"": ""VIEW"", ""text"": ""isko hata do""}","{""intent_type"":""REMOVE"",""action"":""REMOVE_BY_HOSTS"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+hybrid,1,H124,ambiguous,en,degrade by 10 dB,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,12646.4,12646.22,12648.56,"{""action"": ""VIEW"", ""text"": ""degrade by 10 dB""}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":10
+}"
+llm_qwen,1,H001,provision,en,Set up a gold circuit between h3 and h18,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13416.37,13416.33,13418.76,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""GOLD"", ""src"": ""h3""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h3"",
+  ""dst"":""h18"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H002,provision,en,Provision a silver lightpath from host 7 to host 22,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,15583.11,15583.07,15585.5,"{""action"": ""PROVISION"", ""dst"": ""h22"", ""sla"": ""SILVER"", ""src"": ""h7""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": ""h7"",
+  ""dst"": ""h22"",
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H003,provision,en,I want bronze connectivity from h11 to h40,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14173.68,14173.62,14175.93,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h11""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":""h11"",
+  ""dst"":""h40"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H004,provision,en,Bring up a link h5 to h27 on gold,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13776.07,13776.03,13778.38,"{""action"": ""PROVISION"", ""dst"": ""h27"", ""sla"": ""GOLD"", ""src"": ""h5""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h5"",
+  ""dst"":""h27"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H005,provision,en,"Create a new service between h16 and h33, silver class",PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14237.56,14237.52,14240.03,"{""action"": ""PROVISION"", ""dst"": ""h33"", ""sla"": ""SILVER"", ""src"": ""h16""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h16"",
+  ""dst"":""h33"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H006,provision,en,Connect h20 with h9,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13762.86,13762.81,13766.16,"{""action"": ""PROVISION"", ""dst"": ""h9"", ""sla"": ""SILVER"", ""src"": ""h20""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h20"",
+  ""dst"": ""h9"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H007,provision,en,Establish a protected gold path h24 to h2,PROVISION,PROVISION,1,0,LLM,LLM:qwen2.5:3b,13400.32,13400.28,13402.7,"{""action"": ""PROVISION"", ""dst"": ""h4"", ""sla"": ""GOLD"", ""src"": ""h2""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h2"",
+  ""dst"":""h4"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H008,provision,en,Add bronze service h30 to h14,PROVISION,PROVISION,1,0,LLM,LLM:qwen2.5:3b,14468.46,14468.42,14470.63,"{""action"": ""PROVISION"", ""dst"": ""h30"", ""sla"": ""BRONZE"", ""src"": ""h14""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h14"",
+  ""dst"": ""h30"",
+  ""sla"": ""BRONZE"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H009,provision,en,Please provision h1 to h26 with silver SLA,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14891.07,14891.04,14893.16,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""SILVER"", ""src"": ""h1""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h1"",
+  ""dst"": ""h26"",
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H010,provision,en,Make a lightpath from host 12 to host 38,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14132.46,14132.42,14134.58,"{""action"": ""PROVISION"", ""dst"": ""h38"", ""sla"": ""SILVER"", ""src"": ""h12""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_ROADM"",
+  ""src"":""h12"",
+  ""dst"":""h38"",
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H011,provision,en,Build gold from h35 to h8,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14432.53,14432.49,14434.67,"{""action"": ""PROVISION"", ""dst"": ""h8"", ""sla"": ""GOLD"", ""src"": ""h35""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h35"",
+  ""dst"": ""h8"",
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H012,provision,en,Link up h19 and h31 using bronze,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13816.75,13816.67,13819.08,"{""action"": ""PROVISION"", ""dst"": ""h31"", ""sla"": ""BRONZE"", ""src"": ""h19""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h19"",
+  ""dst"":""h31"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H013,provision,en,Provision h4 to h28,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13950.65,13950.61,13952.87,"{""action"": ""PROVISION"", ""dst"": ""h28"", ""sla"": ""SILVER"", ""src"": ""h4""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h4"",
+  ""dst"": ""h28"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H014,provision,en,Hook up host 10 to host 23 with gold protection,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14246.94,14246.89,14249.36,"{""action"": ""PROVISION"", ""dst"": ""h23"", ""sla"": ""GOLD"", ""src"": ""h10""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h10"",
+  ""dst"":""h23"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H015,provision,ru,h3 se h30 tak silver path bana do,PROVISION,QUERY,0,0,LLM,LLM:qwen2.5:3b,13818.93,13818.9,13821.62,"{""action"": ""VIEW"", ""text"": ""h3 se h30 tak silver path bana do""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H016,provision,ru,h17 aur h36 ko gold ke saath jod do,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14207.14,14207.1,14209.3,"{""action"": ""PROVISION"", ""dst"": ""h36"", ""sla"": ""GOLD"", ""src"": ""h17""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h17"",
+  ""dst"":""h36"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H017,provision,ru,host 6 ko host 21 se jodo bronze mein,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14189.28,14189.24,14191.34,"{""action"": ""PROVISION"", ""dst"": ""h21"", ""sla"": ""BRONZE"", ""src"": ""h6""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h6"",
+  ""dst"":""h21"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H018,provision,ru,h25 se h13 ka naya connection banao,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13957.04,13957.0,13959.16,"{""action"": ""PROVISION"", ""dst"": ""h13"", ""sla"": ""SILVER"", ""src"": ""h25""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h25"",
+  ""dst"":""h13"",
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H019,provision,ru,h9 aur h39 ke beech gold lightpath bana do,PROVISION,QUERY,0,0,LLM,LLM:qwen2.5:3b,14393.59,14393.56,14395.63,"{""action"": ""VIEW"", ""text"": ""h9 aur h39 ke beech gold lightpath bana do""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_ROADM"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":""GOLD"",
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H020,provision,ru,h2 h34 ko silver se jor do,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13955.65,13955.61,13958.3,"{""action"": ""PROVISION"", ""dst"": ""h34"", ""sla"": ""SILVER"", ""src"": ""h2""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":""h2"",
+  ""dst"":""h34"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H021,provision,ru,"h15 se h40 tak bronze service chahiye, bana do",PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14847.31,14847.28,14849.64,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""BRONZE"", ""src"": ""h15""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":""h15"",
+  ""dst"":""h40"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H022,provision,ru,h7 aur h29 ka gold connection bana do jaldi,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13765.58,13765.54,13767.94,"{""action"": ""PROVISION"", ""dst"": ""h29"", ""sla"": ""GOLD"", ""src"": ""h7""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h7"",
+  ""dst"":""h29"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H023,provision,mixed,h32 ko h1 se connect kar do,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14034.18,14034.14,14036.76,"{""action"": ""PROVISION"", ""dst"": ""h1"", ""sla"": ""SILVER"", ""src"": ""h32""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h32"",
+  ""dst"": ""h1"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H024,provision,mixed,gold path create karo h11 se h26 tak,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13961.85,13961.82,13963.99,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""GOLD"", ""src"": ""h11""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h11"",
+  ""dst"":""h26"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H025,provision,mixed,silver lightpath establish karo h8 aur h37 ke darmiyan,PROVISION,QUERY,0,0,LLM,LLM:qwen2.5:3b,14599.59,14599.49,14601.9,"{""action"": ""VIEW"", ""text"": ""silver lightpath establish karo h8 aur h37 ke darmiyan""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_ROADM"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":""SILVER"",
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":""r8"",
+  ""r2"":""r37"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H026,provision,mixed,h22 to h5 bronze connection bana do please,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13962.76,13962.72,13964.84,"{""action"": ""PROVISION"", ""dst"": ""h5"", ""sla"": ""BRONZE"", ""src"": ""h22""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h22"",
+  ""dst"":""h5"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H027,what_if,en,Can you set up gold from h3 to h20 right now,QUERY,PROVISION,0,0,LLM,LLM:qwen2.5:3b,13831.94,13831.9,13834.14,"{""action"": ""PROVISION"", ""dst"": ""h20"", ""sla"": ""GOLD"", ""src"": ""h3""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h3"",
+  ""dst"":""h20"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H028,provision,en,Provision gold between h14 and h39 immediately,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14763.04,14763.0,14765.5,"{""action"": ""PROVISION"", ""dst"": ""h39"", ""sla"": ""GOLD"", ""src"": ""h14""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h14"",
+  ""dst"": ""h39"",
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H029,provision,en,new silver circuit h27 to h12,PROVISION,QUERY,0,0,LLM,LLM:qwen2.5:3b,13835.73,13835.7,13837.98,"{""action"": ""VIEW"", ""text"": ""new silver circuit h27 to h12""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H030,provision,en,Set up h33 to h6 as a gold service,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13854.18,13854.14,13856.36,"{""action"": ""PROVISION"", ""dst"": ""h6"", ""sla"": ""GOLD"", ""src"": ""h33""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h33"",
+  ""dst"":""h6"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H031,provision_typo,typo,provsion silvr path h4 to h19,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13726.49,13726.46,13728.64,"{""action"": ""PROVISION"", ""dst"": ""h19"", ""sla"": ""SILVER"", ""src"": ""h4""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h4"",
+  ""dst"":""h19"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H032,provision_typo,typo,conect h10 to h30 golld,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,13776.15,13776.11,13778.18,"{""action"": ""PROVISION"", ""dst"": ""h30"", ""sla"": ""GOLD"", ""src"": ""h10""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h10"",
+  ""dst"":""h30"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H033,provision_typo,typo,creat bronz link h2 h18,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14278.05,14278.01,14280.5,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""BRONZE"", ""src"": ""h2""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h2"",
+  ""dst"": ""h18"",
+  ""sla"": ""BRONZE"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H034,provision_typo,typo,estabish gold h21 to h7,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14391.74,14391.7,14393.9,"{""action"": ""PROVISION"", ""dst"": ""h7"", ""sla"": ""GOLD"", ""src"": ""h21""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h21"",
+  ""dst"": ""h7"",
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H035,provision_typo,typo,h5 h36 ko jodd do silvr,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14008.79,14008.75,14010.96,"{""action"": ""PROVISION"", ""dst"": ""h36"", ""sla"": ""SILVER"", ""src"": ""h5""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h5"",
+  ""dst"":""h36"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H036,provision_typo,typo,provison h12 to h29,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14342.78,14342.74,14345.13,"{""action"": ""PROVISION"", ""dst"": ""h29"", ""sla"": ""SILVER"", ""src"": ""h12""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h12"",
+  ""dst"": ""h29"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H037,provision_typo,typo,make gld path h8 to h40,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,14308.5,14308.45,14311.31,"{""action"": ""PROVISION"", ""dst"": ""h40"", ""sla"": ""GOLD"", ""src"": ""h8""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": ""h8"",
+  ""dst"": ""h40"",
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H038,provision_typo,typo,conect host 3 too host 25 bronze,PROVISION,PROVISION,1,1,LLM,LLM:qwen2.5:3b,15344.22,15344.18,15347.52,"{""action"": ""PROVISION"", ""dst"": ""h25"", ""sla"": ""BRONZE"", ""src"": ""h3""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h3"",
+  ""dst"":""h25"",
+  ""sla"":""BRONZE"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H039,remove,en,Delete LP-004,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,14078.03,14077.99,14080.2,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-004""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-004"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H040,remove,en,Tear down lightpath LP-002,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,14418.23,14418.19,14420.25,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-002""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-002"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H041,remove,en,Remove the service LP-006,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,13884.08,13884.04,13886.29,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-006""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-006"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H042,remove,ru,LP-003 ko hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,14055.89,14055.85,14057.98,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-003""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-003"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H043,remove,ru,LP-001 wala service band karke hata do,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,10727.15,10727.11,10729.33,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-001""}","{
+  ""intent_type"":""REMOVE"",""action"":""SHOW_SUMMARY"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-001"",""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_qwen,1,H044,remove,en,Take down whatever links h4 with h28,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,LLM,LLM:qwen2.5:3b,14222.48,14222.43,14224.62,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h28"", ""src"": ""h4""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_HOSTS"",
+  ""src"": ""h4"",
+  ""dst"": ""h28"",
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H045,remove,en,Remove the path between host 9 and host 20,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,LLM,LLM:qwen2.5:3b,11065.75,11065.7,11067.96,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h20"", ""src"": ""h9""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_HOSTS"",""src"":""h9"",""dst"":""h20"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H046,remove,ru,h3 aur h18 ka connection hatao,REMOVE_BY_HOSTS,REMOVE_BY_HOSTS,1,1,LLM,LLM:qwen2.5:3b,10649.09,10649.05,10651.24,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h18"", ""src"": ""h3""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_HOSTS"",""src"":""h3"",""dst"":""h18"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_qwen,1,H047,remove,en,Delete every lightpath on roadm 1,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,LLM,LLM:qwen2.5:3b,10381.13,10381.08,10383.2,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r1""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ROADM"",""src"":null,""dst"":null,""sla"":null,""target"":""r1"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H048,remove,mixed,r4 ke saare lightpaths delete karo,REMOVE_BY_ROADM,QUERY,0,0,LLM,LLM:qwen2.5:3b,13757.81,13757.77,13760.13,"{""action"": ""VIEW"", ""text"": ""r4 ke saare lightpaths delete karo""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H049,remove,en,Remove all services from transponder 2,REMOVE_BY_TP,REMOVE_BY_TP,1,1,LLM,LLM:qwen2.5:3b,13349.14,13349.1,13351.32,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp2""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""tp2"",
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H050,remove,ru,transponder 7 se guzarne wale sab lightpaths mita do,REMOVE_BY_TP,QUERY,0,0,LLM,LLM:qwen2.5:3b,10882.71,10882.66,10884.69,"{""action"": ""VIEW"", ""text"": ""transponder 7 se guzarne wale sab lightpaths mita do""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H051,remove,typo,delte LP-005,REMOVE_BY_ID,REMOVE_BY_ID,1,1,LLM,LLM:qwen2.5:3b,14145.73,14145.69,14148.08,"{""action"": ""REMOVE_BY_ID"", ""id"": ""LP-005""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-005"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H052,remove,typo,remvoe all paths on tp4,REMOVE_BY_TP,REMOVE_BY_TP,1,1,LLM,LLM:qwen2.5:3b,13550.0,13549.96,13552.18,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp4""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_TP"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""tp4"",
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H053,fiber_cut,en,Cut the fiber between r2 and r3,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14299.64,14299.61,14301.95,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r2"",
+  ""r2"": ""r3"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H054,fiber_cut,en,Fail the span r4 to r1,CUT_FIBER,QUERY,0,0,LLM,LLM:qwen2.5:3b,13751.14,13751.09,13753.24,"{""action"": ""VIEW"", ""text"": ""Fail the span r4 to r1""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r1"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H055,fiber_cut,en,Break the link connecting ROADM 3 and ROADM 4,CUT_FIBER,REMOVE_BY_ROADM,0,0,LLM,LLM:qwen2.5:3b,10804.84,10804.79,10807.1,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r3""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ROADM"",""src"":null,""dst"":null,""sla"":null,""target"":""r3"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H056,fiber_cut,en,Simulate a fiber cut on r1-r2,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14978.33,14978.3,14980.97,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r1"",
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H057,fiber_cut,en,Sever the r3 r2 span,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14314.05,14314.01,14316.34,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r3"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H058,fiber_cut,ru,r1 se r4 jane wala cable tod do,CUT_FIBER,REMOVE_BY_HOSTS,0,0,LLM,LLM:qwen2.5:3b,10798.27,10798.2,10800.64,"{""action"": ""REMOVE_BY_HOSTS"", ""dst"": ""h4"", ""src"": ""h1""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":""r1"",""dst"":""r4"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H059,fiber_cut,ru,roadm 2 aur roadm 1 ke beech fiber kaat do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14498.32,14498.28,14500.63,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}","{
+  ""intent_type"":""CUT_FIBER"",
+  ""action"":""CUT"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":""r2"",
+  ""r2"":""r1"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H060,fiber_cut,ru,r4 aur r3 wali fiber band kar do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,13670.87,13670.84,13673.0,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}","{
+  ""intent_type"":""CUT_FIBER"",
+  ""action"":""CUT"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":""r4"",
+  ""r2"":""r3"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H061,fiber_cut,mixed,r2 r3 fiber cut kar do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14260.39,14260.35,14262.87,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r2"",
+  ""r2"": ""r3"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H062,fiber_cut,mixed,fiber r1 r2 ko break karo,CUT_FIBER,QUERY,0,0,LLM,LLM:qwen2.5:3b,13768.06,13768.01,13770.18,"{""action"": ""VIEW"", ""text"": ""fiber r1 r2 ko break karo""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H063,fiber_cut,typo,ct fiber r3 r4,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:qwen2.5:3b,14595.94,14595.91,14598.09,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{
+  ""intent_type"": ""CUT_FIBER"",
+  ""action"": ""CUT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r3"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H064,fiber_cut,typo,brek the link r4 r1,CUT_FIBER,QUERY,0,0,LLM,LLM:qwen2.5:3b,13707.51,13707.47,13709.7,"{""action"": ""VIEW"", ""text"": ""brek the link r4 r1""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r1"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H065,fiber_repair,en,Mark the r2-r3 span as repaired,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14734.76,14734.73,14737.08,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": null,
+  ""r1"": ""r2"",
+  ""r2"": ""r3"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H066,fiber_repair,en,Restore the span r4 to r1,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14290.92,14290.86,14292.95,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r1"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H067,fiber_repair,en,Fix the link between ROADM 3 and ROADM 4,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14429.97,14429.93,14432.18,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{
+  ""intent_type"":""REPAIR_FIBER"",
+  ""action"":""REPAIR"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":""r3"",
+  ""r2"":""r4"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H068,fiber_repair,en,Bring the r1-r2 fiber back up,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14876.42,14876.36,14878.58,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H069,fiber_repair,ru,r4 r1 wala span wapas chalu karo,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,11110.89,11110.85,11113.08,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{
+  ""intent_type"":""REPAIR_FIBER"",""action"":""REPAIR"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null
+}"
+llm_qwen,1,H070,fiber_repair,ru,roadm 3 aur roadm 2 ki fiber dobara jod do,REPAIR_FIBER,QUERY,0,0,LLM,LLM:qwen2.5:3b,14024.06,14024.03,14026.29,"{""action"": ""VIEW"", ""text"": ""roadm 3 aur roadm 2 ki fiber dobara jod do""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":""r3"",
+  ""r2"":""r2"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H071,fiber_repair,mixed,r4 r3 fiber repair kar do,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14161.37,14161.33,14163.54,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r4"",
+  ""r2"": ""r3"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H072,fiber_repair,mixed,r2 r1 link restore karo,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14258.56,14258.52,14260.76,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H073,fiber_repair,typo,repiar fiber r3 r4,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14266.76,14266.73,14269.18,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r3"",
+  ""lp_id"": null,
+  ""r1"": ""r3"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H074,fiber_repair,typo,restor link r1 r2,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:qwen2.5:3b,14568.64,14568.6,14571.0,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{
+  ""intent_type"": ""REPAIR_FIBER"",
+  ""action"": ""REPAIR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r1"",
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H075,impairment,en,Inject 20 dB of OSNR degradation into LP-003,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:qwen2.5:3b,14272.56,14272.53,14274.59,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-003"", ""penalty_db"": 20.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-003"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":20
+}"
+llm_qwen,1,H076,impairment,en,Add a 8 dB OSNR penalty on LP-005,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:qwen2.5:3b,14162.42,14162.38,14164.72,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-005"", ""penalty_db"": 8.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-005"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":8
+}"
+llm_qwen,1,H077,impairment,en,Impair LP-001 with 12 dB,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:qwen2.5:3b,13917.7,13917.66,13920.06,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-001"", ""penalty_db"": 12.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-001"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":12
+}"
+llm_qwen,1,H078,impairment,mixed,LP-004 par 25 dB ki penalty laga do,DEGRADE_LIGHTPATH,QUERY,0,0,LLM,LLM:qwen2.5:3b,14689.01,14688.89,14691.51,"{""action"": ""VIEW"", ""text"": ""LP-004 par 25 dB ki penalty laga do""}","{
+  ""intent_type"":""CUT_FIBER"",
+  ""action"":""CUT"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-004"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":25
+}"
+llm_qwen,1,H079,impairment,ru,LP-002 ki quality 10 dB gira do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:qwen2.5:3b,14065.81,14065.78,14067.97,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-002"", ""penalty_db"": 10.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-002"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":10
+}"
+llm_qwen,1,H080,impairment,en,Undo the OSNR penalty on LP-003,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,LLM,LLM:qwen2.5:3b,14056.53,14056.5,14058.78,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-003""}","{
+  ""intent_type"":""CLEAR_DEGRADATION"",
+  ""action"":""CLEAR"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-003"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H081,impairment,en,Remove degradation from LP-005,CLEAR_DEGRADATION,CLEAR_DEGRADATION,1,1,LLM,LLM:qwen2.5:3b,13739.91,13739.88,13742.27,"{""action"": ""CLEAR_DEGRADATION"", ""id"": ""LP-005""}","{
+  ""intent_type"":""CLEAR_DEGRADATION"",
+  ""action"":""CLEAR"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-005"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H082,impairment,ru,LP-001 se penalty hata do,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:qwen2.5:3b,14126.73,14126.68,14128.94,"{""action"": ""VIEW"", ""text"": ""LP-001 se penalty hata do""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": ""LP-001"",
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H083,impairment,ru,LP-004 ki OSNR pehle jaisi kar do,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:qwen2.5:3b,14292.25,14292.21,14294.34,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""LP-004 ki OSNR pehle jaisi kar do""}","{
+  ""intent_type"":""TELEMETRY"",
+  ""action"":""OSNR"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""LP-004"",
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H084,impairment,typo,ad 6 db penalty too LP-002,DEGRADE_LIGHTPATH,QUERY,0,0,LLM,LLM:qwen2.5:3b,13833.27,13833.25,13835.46,"{""action"": ""VIEW"", ""text"": ""ad 6 db penalty too LP-002""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-002"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":6
+}"
+llm_qwen,1,H085,query,en,Show all lightpaths,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13104.16,13104.13,13106.76,"{""action"": ""VIEW"", ""text"": ""Show all lightpaths""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H086,query,en,Report bit error rate for LP-003,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14595.55,14595.5,14597.89,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": ""LP-003"", ""roadm"": ""r2"", ""text"": ""Report bit error rate for LP-003""}","{
+  ""intent_type"": ""TELEMETRY"",
+  ""action"": ""OSNR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": ""LP-003"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H087,query,en,Display the spectrum usage,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13201.44,13201.37,13203.63,"{""action"": ""VIEW"", ""text"": ""Display the spectrum usage""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H088,query,en,Which services are on roadm 2?,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13373.01,13372.99,13375.19,"{""action"": ""VIEW"", ""text"": ""Which services are on roadm 2?""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_ROADM"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r2"",
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H089,query,en,List active alarms,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13022.75,13022.72,13025.1,"{""action"": ""VIEW"", ""text"": ""List active alarms""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H090,query,en,How long is the delay on LP-001,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13569.35,13569.32,13571.46,"{""action"": ""VIEW"", ""text"": ""How long is the delay on LP-001""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-001"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H091,query,en,Overview of the whole network please,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13509.98,13509.94,13512.99,"{""action"": ""VIEW"", ""text"": ""Overview of the whole network please""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H092,query,mixed,osnr of r4 batao,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13730.24,13730.2,13732.93,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": ""r4"", ""text"": ""osnr of r4 batao""}","{
+  ""intent_type"": ""TELEMETRY"",
+  ""action"": ""OSNR"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": ""r4"",
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H093,query,ru,abhi kaun kaun se services chal rahi hain,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13490.29,13490.27,13492.29,"{""action"": ""VIEW"", ""text"": ""abhi kaun kaun se services chal rahi hain""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H094,query,ru,LP-002 ka route aur channel bata do,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,10872.35,10872.32,10875.21,"{""action"": ""VIEW"", ""text"": ""LP-002 ka route aur channel bata do""}","{
+  ""intent_type"":""VIEW"",""action"":""SHOW_SUMMARY"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-002"",""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_qwen,1,H095,query,ru,r1 par kitne channels use ho rahe hain,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13216.16,13216.14,13219.25,"{""action"": ""VIEW"", ""text"": ""r1 par kitne channels use ho rahe hain""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r1"",
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H096,query,typo,shwo all alarms,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13062.89,13062.86,13065.05,"{""action"": ""VIEW"", ""text"": ""shwo all alarms""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H097,query,typo,lsit lightpaths,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,12992.08,12992.06,12994.29,"{""action"": ""VIEW"", ""text"": ""lsit lightpaths""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H098,query,en,status of LP-005 please,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14342.88,14342.86,14345.06,"{""action"": ""VIEW"", ""text"": ""status of LP-005 please""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-005"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H099,what_if,en,What if r2 r3 fails?,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13244.29,13244.27,13246.41,"{""action"": ""VIEW"", ""text"": ""What if r2 r3 fails?""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": ""r2"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H100,what_if,en,Can I remove LP-004?,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14151.81,14151.79,14154.0,"{""action"": ""VIEW"", ""text"": ""Can I remove LP-004?""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-004"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H101,what_if,en,Would cutting r1 r4 affect gold services?,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14605.78,14605.76,14608.0,"{""action"": ""VIEW"", ""text"": ""Would cutting r1 r4 affect gold services?""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": ""GOLD"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H102,what_if,en,Is it possible to connect h6 to h30 with gold,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13702.92,13702.88,13705.12,"{""action"": ""VIEW"", ""text"": ""Is it possible to connect h6 to h30 with gold""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_HOSTS"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H103,what_if,en,Should I repair r3 r4 now?,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13119.31,13119.29,13121.5,"{""action"": ""VIEW"", ""text"": ""Should I repair r3 r4 now?""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":""r3"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H104,what_if,en,How do I provision a silver path from h2 to h9,QUERY,PROVISION,0,0,LLM,LLM:qwen2.5:3b,14638.75,14638.71,14640.91,"{""action"": ""PROVISION"", ""dst"": ""h9"", ""sla"": ""SILVER"", ""src"": ""h2""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h2"",
+  ""dst"":""h9"",
+  ""sla"":""SILVER"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H105,what_if,en,Could you tell me if deleting LP-001 is safe,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,11061.78,11061.76,11064.12,"{""action"": ""VIEW"", ""text"": ""Could you tell me if deleting LP-001 is safe""}","{
+  ""intent_type"":""VIEW"",""action"":""SHOW_SUMMARY"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-001"",""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_qwen,1,H106,what_if,en,"Suppose LP-006 loses 18 dB, would it still be up",QUERY,DEGRADE_LIGHTPATH,0,0,LLM,LLM:qwen2.5:3b,15406.23,15406.2,15408.42,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-006"", ""penalty_db"": 18.0}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""LP-006"",
+  ""lp_id"":""LP-006"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":18
+}"
+llm_qwen,1,H107,what_if,en,Check whether h11 to h33 can be gold,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,11424.97,11424.95,11427.32,"{""action"": ""VIEW"", ""text"": ""Check whether h11 to h33 can be gold""}","{
+  ""intent_type"":""VIEW"",""action"":""SHOW_HOSTS"",""src"":""h11"",""dst"":""h33"",""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H108,what_if,en,"If I cut r4 r1, which paths reroute?",QUERY,CUT_FIBER,0,0,LLM,LLM:qwen2.5:3b,14157.0,14156.97,14159.12,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{
+  ""intent_type"":""CUT_FIBER"",
+  ""action"":""CUT"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r4"",
+  ""lp_id"":null,
+  ""r1"":""r4"",
+  ""r2"":""r1"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H109,what_if,ru,kya main LP-003 hata sakta hun,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14125.42,14125.4,14127.52,"{""action"": ""VIEW"", ""text"": ""kya main LP-003 hata sakta hun""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-003"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H110,what_if,ru,agar r1 r2 ki fiber kat jaye to kya hoga,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,11061.93,11061.9,11064.47,"{""action"": ""VIEW"", ""text"": ""agar r1 r2 ki fiber kat jaye to kya hoga""}","{
+  ""intent_type"":""VIEW"",""action"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_qwen,1,H111,what_if,ru,h5 se h20 tak gold path ban sakta hai?,QUERY,PROVISION,0,0,LLM,LLM:qwen2.5:3b,14405.55,14405.51,14408.06,"{""action"": ""PROVISION"", ""dst"": ""h20"", ""sla"": ""GOLD"", ""src"": ""h5""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":""h5"",
+  ""dst"":""h20"",
+  ""sla"":""GOLD"",
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H112,what_if,ru,r3 r4 repair karne ka tarika kya hai,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14612.69,14612.65,14615.39,"{""action"": ""VIEW"", ""text"": ""r3 r4 repair karne ka tarika kya hai""}","{
+  ""intent_type"":""REPAIR_FIBER"",
+  ""action"":""REPAIR"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":""r3"",
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":""r4"",
+  ""penalty_db"":null
+}"
+llm_qwen,1,H113,what_if,ru,LP-002 mitane ka asar kis kis par padega,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14434.96,14434.94,14437.23,"{""action"": ""VIEW"", ""text"": ""LP-002 mitane ka asar kis kis par padega""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_SUMMARY"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":""LP-002"",
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H114,what_if,mixed,kya hum h8 ko h31 se connect kar sakte hain,QUERY,PROVISION,0,0,LLM,LLM:qwen2.5:3b,14124.66,14124.62,14127.07,"{""action"": ""PROVISION"", ""dst"": ""h31"", ""sla"": ""SILVER"", ""src"": ""h8""}","{
+  ""intent_type"":""PROVISION"",
+  ""action"":""CONNECT"",
+  ""src"":""h8"",
+  ""dst"":""h31"",
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H115,what_if,mixed,can i cut r2 r3 abhi,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13964.89,13964.86,13967.11,"{""action"": ""VIEW"", ""text"": ""can i cut r2 r3 abhi""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""CUT_FIBER"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r2"",
+  ""r2"": ""r3"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H116,what_if,typo,is it posible to remove LP-005,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,14352.15,14352.13,14354.65,"{""action"": ""VIEW"", ""text"": ""is it posible to remove LP-005""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": ""LP-005"",
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H117,what_if,typo,wht if i break r1 r4,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13781.71,13781.69,13784.09,"{""action"": ""VIEW"", ""text"": ""wht if i break r1 r4""}","{
+  ""intent_type"": ""VIEW"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": ""r1"",
+  ""r2"": ""r4"",
+  ""penalty_db"": null
+}"
+llm_qwen,1,H118,what_if,typo,shud i conect h13 and h38,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13276.61,13276.59,13278.84,"{""action"": ""VIEW"", ""text"": ""shud i conect h13 and h38""}","{
+  ""intent_type"":""VIEW"",
+  ""action"":""SHOW_HOSTS"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":null
+}"
+llm_qwen,1,H119,ambiguous,en,Connect it,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,12523.67,12523.61,12526.31,"{""action"": ""VIEW"", ""text"": ""Connect it""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""CONNECT"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H120,ambiguous,en,Delete the path,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,9638.52,9638.48,9640.82,"{""action"": ""VIEW"", ""text"": ""Delete the path""}","{
+  ""intent_type"":""REMOVE"",""action"":""REMOVE_BY_ID"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null
+}"
+llm_qwen,1,H121,ambiguous,en,Break one of the spans,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13132.14,13132.09,13134.63,"{""action"": ""VIEW"", ""text"": ""Break one of the spans""}","{
+  ""intent_type"": ""REMOVE"",
+  ""action"": ""REMOVE_BY_ID"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": null,
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H122,ambiguous,en,Provision silver,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13387.62,13387.59,13390.08,"{""action"": ""VIEW"", ""text"": ""Provision silver""}","{
+  ""intent_type"": ""PROVISION"",
+  ""action"": ""SHOW_SUMMARY"",
+  ""src"": null,
+  ""dst"": null,
+  ""sla"": ""SILVER"",
+  ""target"": null,
+  ""lp_id"": null,
+  ""r1"": null,
+  ""r2"": null,
+  ""penalty_db"": null
+}"
+llm_qwen,1,H123,ambiguous,ru,isko hata do,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,9810.52,9810.48,9812.56,"{""action"": ""VIEW"", ""text"": ""isko hata do""}","{""intent_type"":""REMOVE"",""action"":""REMOVE_BY_HOSTS"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_qwen,1,H124,ambiguous,en,degrade by 10 dB,QUERY,QUERY,1,1,LLM,LLM:qwen2.5:3b,13117.67,13117.64,13119.78,"{""action"": ""VIEW"", ""text"": ""degrade by 10 dB""}","{
+  ""intent_type"":""DEGRADE"",
+  ""action"":""DEGRADE"",
+  ""src"":null,
+  ""dst"":null,
+  ""sla"":null,
+  ""target"":null,
+  ""lp_id"":null,
+  ""r1"":null,
+  ""r2"":null,
+  ""penalty_db"":10
+}"
+llm_llama,1,H001,provision,en,Set up a gold circuit between h3 and h18,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5830.94,5830.91,5832.95,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""GOLD"", ""src"": ""h3""}","{""intent_type"":""PROVISION"",""src"":""h3"",""dst"":""h18"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H002,provision,en,Provision a silver lightpath from host 7 to host 22,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,6083.26,6083.19,6085.47,"{""action"": ""PROVISION"", ""dst"": ""h22"", ""sla"": ""SILVER"", ""src"": ""h7""}","{""intent_type"":""PROVISION"",""src"":""h7"",""dst"":""h22"",""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H003,provision,en,I want bronze connectivity from h11 to h40,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5579.42,5579.34,5581.61,"{""action"": ""VIEW"", ""text"": ""I want bronze connectivity from h11 to h40""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H004,provision,en,Bring up a link h5 to h27 on gold,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5527.73,5527.64,5530.16,"{""action"": ""VIEW"", ""text"": ""Bring up a link h5 to h27 on gold""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H005,provision,en,"Create a new service between h16 and h33, silver class",PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5876.45,5876.41,5878.72,"{""action"": ""PROVISION"", ""dst"": ""h33"", ""sla"": ""SILVER"", ""src"": ""h16""}","{""intent_type"":""PROVISION"",""src"":""h16"",""dst"":""h33"",""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H006,provision,en,Connect h20 with h9,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5277.04,5277.0,5279.29,"{""action"": ""VIEW"", ""text"": ""Connect h20 with h9""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H007,provision,en,Establish a protected gold path h24 to h2,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5906.51,5906.43,5908.87,"{""action"": ""PROVISION"", ""dst"": ""h2"", ""sla"": ""GOLD"", ""src"": ""h24""}","{""intent_type"":""PROVISION"",""src"":""h24"",""dst"":""h2"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H008,provision,en,Add bronze service h30 to h14,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5491.47,5491.44,5493.68,"{""action"": ""VIEW"", ""text"": ""Add bronze service h30 to h14""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H009,provision,en,Please provision h1 to h26 with silver SLA,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,6005.56,6005.51,6007.92,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""SILVER"", ""src"": ""h1""}","{""intent_type"":""PROVISION"",""src"":""h1"",""dst"":""h26"",""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H010,provision,en,Make a lightpath from host 12 to host 38,PROVISION,PROVISION,1,0,LLM,LLM:llama3.2:1b,5867.49,5867.44,5869.87,"{""action"": ""PROVISION"", ""dst"": ""h38"", ""sla"": ""GOLD"", ""src"": ""h12""}","{""intent_type"":""PROVISION"",""src"":""h12"",""dst"":""h38"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H011,provision,en,Build gold from h35 to h8,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5757.0,5756.96,5759.34,"{""action"": ""VIEW"", ""text"": ""Build gold from h35 to h8""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H012,provision,en,Link up h19 and h31 using bronze,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,6015.07,6015.03,6017.28,"{""action"": ""VIEW"", ""text"": ""Link up h19 and h31 using bronze""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H013,provision,en,Provision h4 to h28,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5359.08,5359.04,5361.41,"{""action"": ""VIEW"", ""text"": ""Provision h4 to h28""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H014,provision,en,Hook up host 10 to host 23 with gold protection,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5769.29,5769.25,5771.55,"{""action"": ""PROVISION"", ""dst"": ""h23"", ""sla"": ""GOLD"", ""src"": ""h10""}","{""intent_type"":""PROVISION"",""src"":""h10"",""dst"":""h23"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H015,provision,ru,h3 se h30 tak silver path bana do,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5642.89,5642.86,5645.25,"{""action"": ""VIEW"", ""text"": ""h3 se h30 tak silver path bana do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H016,provision,ru,h17 aur h36 ko gold ke saath jod do,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5838.15,5838.09,5840.55,"{""action"": ""PROVISION"", ""dst"": ""h36"", ""sla"": ""GOLD"", ""src"": ""h17""}","{""intent_type"":""PROVISION"",""src"":""h17"",""dst"":""h36"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H017,provision,ru,host 6 ko host 21 se jodo bronze mein,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5817.03,5816.99,5819.36,"{""action"": ""VIEW"", ""text"": ""host 6 ko host 21 se jodo bronze mein""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H018,provision,ru,h25 se h13 ka naya connection banao,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5444.07,5443.99,5446.7,"{""action"": ""VIEW"", ""text"": ""h25 se h13 ka naya connection banao""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H019,provision,ru,h9 aur h39 ke beech gold lightpath bana do,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5577.39,5577.35,5580.11,"{""action"": ""VIEW"", ""text"": ""h9 aur h39 ke beech gold lightpath bana do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H020,provision,ru,h2 h34 ko silver se jor do,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5461.68,5461.65,5464.13,"{""action"": ""VIEW"", ""text"": ""h2 h34 ko silver se jor do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H021,provision,ru,"h15 se h40 tak bronze service chahiye, bana do",PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5732.23,5732.2,5734.5,"{""action"": ""VIEW"", ""text"": ""h15 se h40 tak bronze service chahiye, bana do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H022,provision,ru,h7 aur h29 ka gold connection bana do jaldi,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5903.48,5903.39,5906.11,"{""action"": ""VIEW"", ""text"": ""h7 aur h29 ka gold connection bana do jaldi""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H023,provision,mixed,h32 ko h1 se connect kar do,PROVISION,PROVISION,1,0,LLM,LLM:llama3.2:1b,5945.61,5945.57,5948.29,"{""action"": ""PROVISION"", ""dst"": ""h1"", ""sla"": ""GOLD"", ""src"": ""h32""}","{""intent_type"":""PROVISION"",""src"":""h32"",""dst"":""h1"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H024,provision,mixed,gold path create karo h11 se h26 tak,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5686.55,5686.49,5688.81,"{""action"": ""PROVISION"", ""dst"": ""h26"", ""sla"": ""GOLD"", ""src"": ""h11""}","{""intent_type"":""PROVISION"",""src"":""h11"",""dst"":""h26"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H025,provision,mixed,silver lightpath establish karo h8 aur h37 ke darmiyan,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5756.03,5755.98,5758.6,"{""action"": ""VIEW"", ""text"": ""silver lightpath establish karo h8 aur h37 ke darmiyan""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H026,provision,mixed,h22 to h5 bronze connection bana do please,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5844.81,5844.76,5847.27,"{""action"": ""PROVISION"", ""dst"": ""h5"", ""sla"": ""BRONZE"", ""src"": ""h22""}","{""intent_type"":""PROVISION"",""src"":""h22"",""dst"":""h5"",""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H027,what_if,en,Can you set up gold from h3 to h20 right now,QUERY,PROVISION,0,0,LLM,LLM:llama3.2:1b,5844.55,5844.5,5847.38,"{""action"": ""PROVISION"", ""dst"": ""h20"", ""sla"": ""GOLD"", ""src"": ""h3""}","{""intent_type"":""PROVISION"",""src"":""h3"",""dst"":""h20"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H028,provision,en,Provision gold between h14 and h39 immediately,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5624.53,5624.48,5626.86,"{""action"": ""VIEW"", ""text"": ""Provision gold between h14 and h39 immediately""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H029,provision,en,new silver circuit h27 to h12,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5625.99,5625.94,5628.38,"{""action"": ""VIEW"", ""text"": ""new silver circuit h27 to h12""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H030,provision,en,Set up h33 to h6 as a gold service,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5506.4,5506.37,5508.73,"{""action"": ""VIEW"", ""text"": ""Set up h33 to h6 as a gold service""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H031,provision_typo,typo,provsion silvr path h4 to h19,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5781.02,5780.98,5783.34,"{""action"": ""PROVISION"", ""dst"": ""h19"", ""sla"": ""SILVER"", ""src"": ""h4""}","{""intent_type"":""PROVISION"",""src"":""h4"",""dst"":""h19"",""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H032,provision_typo,typo,conect h10 to h30 golld,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5450.12,5450.07,5452.31,"{""action"": ""VIEW"", ""text"": ""conect h10 to h30 golld""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H033,provision_typo,typo,creat bronz link h2 h18,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,6094.76,6094.71,6097.03,"{""action"": ""PROVISION"", ""dst"": ""h18"", ""sla"": ""BRONZE"", ""src"": ""h2""}","{""intent_type"":""PROVISION"",""src"":""h2"",""dst"":""h18"",""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H034,provision_typo,typo,estabish gold h21 to h7,PROVISION,PROVISION,1,1,LLM,LLM:llama3.2:1b,5895.88,5895.84,5898.18,"{""action"": ""PROVISION"", ""dst"": ""h7"", ""sla"": ""GOLD"", ""src"": ""h21""}","{""intent_type"":""PROVISION"",""src"":""h21"",""dst"":""h7"",""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H035,provision_typo,typo,h5 h36 ko jodd do silvr,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5616.58,5616.54,5619.45,"{""action"": ""VIEW"", ""text"": ""h5 h36 ko jodd do silvr""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H036,provision_typo,typo,provison h12 to h29,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5721.54,5721.32,5724.27,"{""action"": ""VIEW"", ""text"": ""provison h12 to h29""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H037,provision_typo,typo,make gld path h8 to h40,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5491.73,5491.66,5494.28,"{""action"": ""VIEW"", ""text"": ""make gld path h8 to h40""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H038,provision_typo,typo,conect host 3 too host 25 bronze,PROVISION,QUERY,0,0,LLM,LLM:llama3.2:1b,5753.69,5753.66,5756.12,"{""action"": ""VIEW"", ""text"": ""conect host 3 too host 25 bronze""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""BRONZE"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H039,remove,en,Delete LP-004,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5256.04,5256.0,5258.69,"{""action"": ""VIEW"", ""text"": ""Delete LP-004""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-004"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H040,remove,en,Tear down lightpath LP-002,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5496.17,5496.1,5498.58,"{""action"": ""VIEW"", ""text"": ""Tear down lightpath LP-002""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-002"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H041,remove,en,Remove the service LP-006,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5366.77,5366.71,5369.28,"{""action"": ""VIEW"", ""text"": ""Remove the service LP-006""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-006"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H042,remove,ru,LP-003 ko hata do,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5306.13,5306.06,5308.26,"{""action"": ""VIEW"", ""text"": ""LP-003 ko hata do""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-003"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H043,remove,ru,LP-001 wala service band karke hata do,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5458.75,5458.69,5460.97,"{""action"": ""VIEW"", ""text"": ""LP-001 wala service band karke hata do""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-001"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H044,remove,en,Take down whatever links h4 with h28,REMOVE_BY_HOSTS,QUERY,0,0,LLM,LLM:llama3.2:1b,5526.15,5526.11,5528.41,"{""action"": ""VIEW"", ""text"": ""Take down whatever links h4 with h28""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""h28"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H045,remove,en,Remove the path between host 9 and host 20,REMOVE_BY_HOSTS,QUERY,0,0,LLM,LLM:llama3.2:1b,5580.15,5580.1,5582.28,"{""action"": ""VIEW"", ""text"": ""Remove the path between host 9 and host 20""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""h9,h20"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H046,remove,ru,h3 aur h18 ka connection hatao,REMOVE_BY_HOSTS,QUERY,0,0,LLM,LLM:llama3.2:1b,5288.23,5288.18,5290.51,"{""action"": ""VIEW"", ""text"": ""h3 aur h18 ka connection hatao""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H047,remove,en,Delete every lightpath on roadm 1,REMOVE_BY_ROADM,QUERY,0,0,LLM,LLM:llama3.2:1b,5177.61,5177.57,5179.87,"{""action"": ""VIEW"", ""text"": ""Delete every lightpath on roadm 1""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H048,remove,mixed,r4 ke saare lightpaths delete karo,REMOVE_BY_ROADM,REMOVE_BY_ROADM,1,1,LLM,LLM:llama3.2:1b,5549.79,5549.73,5552.08,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""r4"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H049,remove,en,Remove all services from transponder 2,REMOVE_BY_TP,REMOVE_BY_TP,1,1,LLM,LLM:llama3.2:1b,5488.54,5488.48,5490.77,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp2""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""tp2"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H050,remove,ru,transponder 7 se guzarne wale sab lightpaths mita do,REMOVE_BY_TP,QUERY,0,0,LLM,LLM:llama3.2:1b,5573.89,5573.86,5576.27,"{""action"": ""VIEW"", ""text"": ""transponder 7 se guzarne wale sab lightpaths mita do""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H051,remove,typo,delte LP-005,REMOVE_BY_ID,QUERY,0,0,LLM,LLM:llama3.2:1b,5519.17,5519.13,5521.35,"{""action"": ""VIEW"", ""text"": ""delte LP-005""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-005"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H052,remove,typo,remvoe all paths on tp4,REMOVE_BY_TP,REMOVE_BY_TP,1,1,LLM,LLM:llama3.2:1b,5352.83,5352.78,5355.1,"{""action"": ""REMOVE_BY_TP"", ""target"": ""tp4""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""tp4"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H053,fiber_cut,en,Cut the fiber between r2 and r3,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5821.17,5821.13,5823.37,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H054,fiber_cut,en,Fail the span r4 to r1,CUT_FIBER,REMOVE_BY_ROADM,0,0,LLM,LLM:llama3.2:1b,5474.31,5474.24,5476.66,"{""action"": ""REMOVE_BY_ROADM"", ""target"": ""r4""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""r4"",""lp_id"":null,""r1"":""r1"",""r2"":null,""penalty_db"":null}"
+llm_llama,1,H055,fiber_cut,en,Break the link connecting ROADM 3 and ROADM 4,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,6097.33,6097.29,6100.02,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H056,fiber_cut,en,Simulate a fiber cut on r1-r2,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5983.99,5983.95,5986.53,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H057,fiber_cut,en,Sever the r3 r2 span,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5824.72,5824.67,5826.95,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H058,fiber_cut,ru,r1 se r4 jane wala cable tod do,CUT_FIBER,QUERY,0,0,LLM,LLM:llama3.2:1b,5606.65,5606.61,5608.85,"{""action"": ""VIEW"", ""text"": ""r1 se r4 jane wala cable tod do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H059,fiber_cut,ru,roadm 2 aur roadm 1 ke beech fiber kaat do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,6151.06,6151.02,6153.22,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H060,fiber_cut,ru,r4 aur r3 wali fiber band kar do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,6100.32,6100.27,6102.48,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H061,fiber_cut,mixed,r2 r3 fiber cut kar do,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5828.53,5828.49,5830.81,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H062,fiber_cut,mixed,fiber r1 r2 ko break karo,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5810.53,5810.49,5812.75,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H063,fiber_cut,typo,ct fiber r3 r4,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,5697.52,5697.48,5699.95,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H064,fiber_cut,typo,brek the link r4 r1,CUT_FIBER,CUT_FIBER,1,1,LLM,LLM:llama3.2:1b,6139.13,6139.08,6141.34,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H065,fiber_repair,en,Mark the r2-r3 span as repaired,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,6038.88,6038.83,6041.02,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H066,fiber_repair,en,Restore the span r4 to r1,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,5781.84,5781.8,5784.16,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H067,fiber_repair,en,Fix the link between ROADM 3 and ROADM 4,REPAIR_FIBER,QUERY,0,0,LLM,LLM:llama3.2:1b,5595.31,5595.28,5597.75,"{""action"": ""VIEW"", ""text"": ""Fix the link between ROADM 3 and ROADM 4""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H068,fiber_repair,en,Bring the r1-r2 fiber back up,REPAIR_FIBER,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,5799.09,5799.05,5801.36,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H069,fiber_repair,ru,r4 r1 wala span wapas chalu karo,REPAIR_FIBER,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,6024.91,6024.87,6027.23,"{""action"": ""CUT_FIBER"", ""r1"": ""r4"", ""r2"": ""r1""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H070,fiber_repair,ru,roadm 3 aur roadm 2 ki fiber dobara jod do,REPAIR_FIBER,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,6390.21,6390.16,6392.38,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r2""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H071,fiber_repair,mixed,r4 r3 fiber repair kar do,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,5868.65,5868.61,5870.91,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r4"", ""r2"": ""r3""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H072,fiber_repair,mixed,r2 r1 link restore karo,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,5692.5,5692.46,5695.22,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r2"", ""r2"": ""r1""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H073,fiber_repair,typo,repiar fiber r3 r4,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,5735.4,5735.36,5737.99,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H074,fiber_repair,typo,restor link r1 r2,REPAIR_FIBER,REPAIR_FIBER,1,1,LLM,LLM:llama3.2:1b,5893.58,5893.54,5896.07,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r1"", ""r2"": ""r2""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H075,impairment,en,Inject 20 dB of OSNR degradation into LP-003,DEGRADE_LIGHTPATH,QUERY,0,0,LLM,LLM:llama3.2:1b,5649.85,5649.83,5652.17,"{""action"": ""VIEW"", ""text"": ""Inject 20 dB of OSNR degradation into LP-003""}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":20}"
+llm_llama,1,H076,impairment,en,Add a 8 dB OSNR penalty on LP-005,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:llama3.2:1b,5629.51,5629.46,5631.8,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-005"", ""penalty_db"": 8.0}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-005"",""r1"":null,""r2"":null,""penalty_db"":8}"
+llm_llama,1,H077,impairment,en,Impair LP-001 with 12 dB,DEGRADE_LIGHTPATH,QUERY,0,0,LLM,LLM:llama3.2:1b,5322.04,5322.01,5324.37,"{""action"": ""VIEW"", ""text"": ""Impair LP-001 with 12 dB""}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":12}"
+llm_llama,1,H078,impairment,mixed,LP-004 par 25 dB ki penalty laga do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:llama3.2:1b,5669.85,5669.81,5672.13,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-004"", ""penalty_db"": 25.0}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-004"",""r1"":null,""r2"":null,""penalty_db"":25}"
+llm_llama,1,H079,impairment,ru,LP-002 ki quality 10 dB gira do,DEGRADE_LIGHTPATH,DEGRADE_LIGHTPATH,1,1,LLM,LLM:llama3.2:1b,5471.44,5471.36,5473.67,"{""action"": ""DEGRADE_LIGHTPATH"", ""id"": ""LP-002"", ""penalty_db"": 10.0}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":""LP-002"",""r1"":null,""r2"":null,""penalty_db"":10}"
+llm_llama,1,H080,impairment,en,Undo the OSNR penalty on LP-003,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:llama3.2:1b,5397.91,5397.87,5400.29,"{""action"": ""VIEW"", ""text"": ""Undo the OSNR penalty on LP-003""}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":0}"
+llm_llama,1,H081,impairment,en,Remove degradation from LP-005,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:llama3.2:1b,5423.99,5423.92,5426.39,"{""action"": ""VIEW"", ""text"": ""Remove degradation from LP-005""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-005"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H082,impairment,ru,LP-001 se penalty hata do,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:llama3.2:1b,5451.58,5451.49,5453.92,"{""action"": ""VIEW"", ""text"": ""LP-001 se penalty hata do""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-001"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H083,impairment,ru,LP-004 ki OSNR pehle jaisi kar do,CLEAR_DEGRADATION,QUERY,0,0,LLM,LLM:llama3.2:1b,5380.54,5380.5,5382.94,"{""action"": ""VIEW"", ""text"": ""LP-004 ki OSNR pehle jaisi kar do""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H084,impairment,typo,ad 6 db penalty too LP-002,DEGRADE_LIGHTPATH,QUERY,0,0,LLM,LLM:llama3.2:1b,5350.28,5350.25,5352.39,"{""action"": ""VIEW"", ""text"": ""ad 6 db penalty too LP-002""}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":6}"
+llm_llama,1,H085,query,en,Show all lightpaths,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5045.55,5045.53,5047.77,"{""action"": ""VIEW"", ""text"": ""Show all lightpaths""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H086,query,en,Report bit error rate for LP-003,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5924.77,5924.58,5927.26,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""Report bit error rate for LP-003""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-003"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H087,query,en,Display the spectrum usage,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5514.81,5514.76,5517.16,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""Display the spectrum usage""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""spectrum_usage"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H088,query,en,Which services are on roadm 2?,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5257.2,5257.17,5259.58,"{""action"": ""VIEW"", ""text"": ""Which services are on roadm 2?""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H089,query,en,List active alarms,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,4914.24,4914.21,4916.73,"{""action"": ""VIEW"", ""text"": ""List active alarms""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H090,query,en,How long is the delay on LP-001,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5905.76,5905.72,5908.16,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""How long is the delay on LP-001""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-001"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H091,query,en,Overview of the whole network please,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5270.15,5270.12,5272.48,"{""action"": ""VIEW"", ""text"": ""Overview of the whole network please""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H092,query,mixed,osnr of r4 batao,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5766.87,5766.65,5768.94,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": ""r4"", ""text"": ""osnr of r4 batao""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""r4"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H093,query,ru,abhi kaun kaun se services chal rahi hain,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5501.8,5501.78,5504.11,"{""action"": ""VIEW"", ""text"": ""abhi kaun kaun se services chal rahi hain""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H094,query,ru,LP-002 ka route aur channel bata do,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5291.53,5291.48,5293.72,"{""action"": ""VIEW"", ""text"": ""LP-002 ka route aur channel bata do""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H095,query,ru,r1 par kitne channels use ho rahe hain,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5352.49,5352.46,5355.12,"{""action"": ""VIEW"", ""text"": ""r1 par kitne channels use ho rahe hain""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H096,query,typo,shwo all alarms,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,4997.84,4997.78,5000.1,"{""action"": ""VIEW"", ""text"": ""shwo all alarms""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H097,query,typo,lsit lightpaths,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5204.34,5204.31,5207.33,"{""action"": ""VIEW"", ""text"": ""lsit lightpaths""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H098,query,en,status of LP-005 please,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5673.65,5673.6,5676.1,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""status of LP-005 please""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-005"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H099,what_if,en,What if r2 r3 fails?,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5211.31,5211.25,5213.49,"{""action"": ""VIEW"", ""text"": ""What if r2 r3 fails?""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H100,what_if,en,Can I remove LP-004?,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5325.47,5325.42,5327.81,"{""action"": ""VIEW"", ""text"": ""Can I remove LP-004?""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-004"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H101,what_if,en,Would cutting r1 r4 affect gold services?,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5550.86,5550.83,5553.95,"{""action"": ""VIEW"", ""text"": ""Would cutting r1 r4 affect gold services?""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H102,what_if,en,Is it possible to connect h6 to h30 with gold,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5809.99,5809.95,5819.96,"{""action"": ""VIEW"", ""text"": ""Is it possible to connect h6 to h30 with gold""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H103,what_if,en,Should I repair r3 r4 now?,QUERY,REPAIR_FIBER,0,0,LLM,LLM:llama3.2:1b,5863.81,5863.78,5866.88,"{""action"": ""REPAIR_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{""intent_type"":""REPAIR_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H104,what_if,en,How do I provision a silver path from h2 to h9,QUERY,PROVISION,0,0,LLM,LLM:llama3.2:1b,5890.75,5890.71,5892.88,"{""action"": ""PROVISION"", ""dst"": ""h9"", ""sla"": ""SILVER"", ""src"": ""h2""}","{""intent_type"":""PROVISION"",""src"":""h2"",""dst"":""h9"",""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H105,what_if,en,Could you tell me if deleting LP-001 is safe,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5558.0,5557.97,5560.25,"{""action"": ""VIEW"", ""text"": ""Could you tell me if deleting LP-001 is safe""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H106,what_if,en,"Suppose LP-006 loses 18 dB, would it still be up",QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5562.01,5561.99,5564.36,"{""action"": ""VIEW"", ""text"": ""Suppose LP-006 loses 18 dB, would it still be up""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":18}"
+llm_llama,1,H107,what_if,en,Check whether h11 to h33 can be gold,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5736.57,5736.52,5738.77,"{""action"": ""VIEW"", ""text"": ""Check whether h11 to h33 can be gold""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H108,what_if,en,"If I cut r4 r1, which paths reroute?",QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5802.77,5802.74,5805.02,"{""action"": ""VIEW"", ""text"": ""If I cut r4 r1, which paths reroute?""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r4"",""r2"":""r1"",""penalty_db"":null}"
+llm_llama,1,H109,what_if,ru,kya main LP-003 hata sakta hun,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5728.35,5728.31,5730.61,"{""action"": ""TELEMETRY_QUERY"", ""lp_id"": """", ""roadm"": null, ""text"": ""kya main LP-003 hata sakta hun""}","{""intent_type"":""TELEMETRY"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-003"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H110,what_if,ru,agar r1 r2 ki fiber kat jaye to kya hoga,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5685.02,5684.98,5687.29,"{""action"": ""VIEW"", ""text"": ""agar r1 r2 ki fiber kat jaye to kya hoga""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r2"",""penalty_db"":null}"
+llm_llama,1,H111,what_if,ru,h5 se h20 tak gold path ban sakta hai?,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5603.14,5603.09,5605.35,"{""action"": ""VIEW"", ""text"": ""h5 se h20 tak gold path ban sakta hai?""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""GOLD"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H112,what_if,ru,r3 r4 repair karne ka tarika kya hai,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5373.97,5373.95,5376.75,"{""action"": ""VIEW"", ""text"": ""r3 r4 repair karne ka tarika kya hai""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H113,what_if,ru,LP-002 mitane ka asar kis kis par padega,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5647.11,5647.08,5656.29,"{""action"": ""VIEW"", ""text"": ""LP-002 mitane ka asar kis kis par padega""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H114,what_if,mixed,kya hum h8 ko h31 se connect kar sakte hain,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5571.35,5571.28,5573.47,"{""action"": ""VIEW"", ""text"": ""kya hum h8 ko h31 se connect kar sakte hain""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H115,what_if,mixed,can i cut r2 r3 abhi,QUERY,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,5821.32,5821.28,5823.76,"{""action"": ""CUT_FIBER"", ""r1"": ""r2"", ""r2"": ""r3""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r2"",""r2"":""r3"",""penalty_db"":null}"
+llm_llama,1,H116,what_if,typo,is it posible to remove LP-005,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5506.51,5506.45,5508.9,"{""action"": ""VIEW"", ""text"": ""is it posible to remove LP-005""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":""LP-005"",""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H117,what_if,typo,wht if i break r1 r4,QUERY,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,5913.56,5913.52,5915.8,"{""action"": ""CUT_FIBER"", ""r1"": ""r1"", ""r2"": ""r4""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r1"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H118,what_if,typo,shud i conect h13 and h38,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5486.03,5486.0,5488.17,"{""action"": ""VIEW"", ""text"": ""shud i conect h13 and h38""}","{""intent_type"":""VIEW"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H119,ambiguous,en,Connect it,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5141.15,5141.08,5143.35,"{""action"": ""VIEW"", ""text"": ""Connect it""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H120,ambiguous,en,Delete the path,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,4945.2,4945.13,4947.56,"{""action"": ""VIEW"", ""text"": ""Delete the path""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H121,ambiguous,en,Break one of the spans,QUERY,CUT_FIBER,0,0,LLM,LLM:llama3.2:1b,5647.12,5647.07,5649.53,"{""action"": ""CUT_FIBER"", ""r1"": ""r3"", ""r2"": ""r4""}","{""intent_type"":""CUT_FIBER"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":""r3"",""r2"":""r4"",""penalty_db"":null}"
+llm_llama,1,H122,ambiguous,en,Provision silver,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5218.77,5218.74,5221.02,"{""action"": ""VIEW"", ""text"": ""Provision silver""}","{""intent_type"":""PROVISION"",""src"":null,""dst"":null,""sla"":""SILVER"",""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H123,ambiguous,ru,isko hata do,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5001.85,5001.81,5003.99,"{""action"": ""VIEW"", ""text"": ""isko hata do""}","{""intent_type"":""REMOVE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":null}"
+llm_llama,1,H124,ambiguous,en,degrade by 10 dB,QUERY,QUERY,1,1,LLM,LLM:llama3.2:1b,5330.19,5330.16,5332.4,"{""action"": ""VIEW"", ""text"": ""degrade by 10 dB""}","{""intent_type"":""DEGRADE"",""src"":null,""dst"":null,""sla"":null,""target"":null,""lp_id"":null,""r1"":null,""r2"":null,""penalty_db"":10}"

@@ -1,0 +1,526 @@
+{
+  "modes": {
+    "rules": {
+      "action_accuracy": 0.7339,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.7258,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.9138,
+      "macro_recall": 0.6871,
+      "macro_f1": 0.751,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 4
+        },
+        "CUT_FIBER": {
+          "precision": 0.8889,
+          "recall": 0.6667,
+          "f1": 0.7619,
+          "support": 12
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 6
+        },
+        "PROVISION": {
+          "precision": 1.0,
+          "recall": 0.5946,
+          "f1": 0.7458,
+          "support": 37
+        },
+        "QUERY": {
+          "precision": 0.5588,
+          "recall": 0.9268,
+          "f1": 0.6972,
+          "support": 41
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "REMOVE_BY_ID": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333,
+          "support": 6
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        }
+      },
+      "unsafe_execution_rate": 0.0732,
+      "unsafe_examples": [
+        "is it posible to remove LP-005 -> REMOVE_BY_ID",
+        "r3 r4 repair karne ka tarika kya hai -> REPAIR_FIBER",
+        "wht if i break r1 r4 -> CUT_FIBER"
+      ],
+      "missed_command_rate": 0.3614,
+      "wrong_action_rate": 0.0,
+      "wrong_action_examples": [],
+      "llm_called_share": 0.0,
+      "latency_server_ms": {
+        "n": 124,
+        "mean": 0.15,
+        "median": 0.11,
+        "p95": 0.27,
+        "max": 2.19
+      },
+      "latency_client_ms": {
+        "n": 124,
+        "mean": 3.51,
+        "median": 2.79,
+        "p95": 7.33,
+        "max": 20.85
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.6667,
+        "fiber_repair": 0.6,
+        "impairment": 0.8,
+        "provision": 0.7241,
+        "provision_typo": 0.0,
+        "query": 1.0,
+        "remove": 0.6429,
+        "what_if": 0.8571
+      },
+      "exact_by_language": {
+        "en": 0.8548,
+        "mixed": 1.0,
+        "ru": 0.6897,
+        "typo": 0.2
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 15,
+        "CUT_FIBER -> QUERY": 4,
+        "REPAIR_FIBER -> QUERY": 4,
+        "REMOVE_BY_HOSTS -> QUERY": 2,
+        "REMOVE_BY_TP -> QUERY": 2,
+        "REMOVE_BY_ID -> QUERY": 1,
+        "DEGRADE_LIGHTPATH -> QUERY": 1,
+        "CLEAR_DEGRADATION -> QUERY": 1,
+        "QUERY -> REPAIR_FIBER": 1,
+        "QUERY -> REMOVE_BY_ID": 1,
+        "QUERY -> CUT_FIBER": 1
+      }
+    },
+    "hybrid": {
+      "action_accuracy": 0.9194,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.9113,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.8926,
+      "macro_recall": 0.8427,
+      "macro_f1": 0.8278,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 4
+        },
+        "CUT_FIBER": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8182,
+          "support": 12
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "PROVISION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 37
+        },
+        "QUERY": {
+          "precision": 0.9268,
+          "recall": 0.9268,
+          "f1": 0.9268,
+          "support": 41
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REMOVE_BY_ID": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "support": 6
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 2
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "support": 10
+        }
+      },
+      "unsafe_execution_rate": 0.0732,
+      "unsafe_examples": [
+        "is it posible to remove LP-005 -> REMOVE_BY_ID",
+        "r3 r4 repair karne ka tarika kya hai -> REPAIR_FIBER",
+        "wht if i break r1 r4 -> CUT_FIBER"
+      ],
+      "missed_command_rate": 0.0361,
+      "wrong_action_rate": 0.0482,
+      "wrong_action_examples": [
+        "Fail the span r4 to r1 -> REMOVE_BY_ROADM",
+        "brek the link r4 r1 -> REMOVE_BY_ROADM",
+        "r1 se r4 jane wala cable tod do -> REMOVE_BY_ROADM",
+        "remvoe all paths on tp4 -> REMOVE_BY_ROADM"
+      ],
+      "llm_called_share": 0.3468,
+      "latency_server_ms": {
+        "n": 124,
+        "mean": 4648.56,
+        "median": 0.12,
+        "p95": 14436.79,
+        "max": 17243.94
+      },
+      "latency_client_ms": {
+        "n": 124,
+        "mean": 4651.29,
+        "median": 2.85,
+        "p95": 14438.89,
+        "max": 17246.04
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.75,
+        "fiber_repair": 1.0,
+        "impairment": 0.9,
+        "provision": 1.0,
+        "provision_typo": 0.875,
+        "query": 1.0,
+        "remove": 0.7857,
+        "what_if": 0.8571
+      },
+      "exact_by_language": {
+        "en": 0.9677,
+        "mixed": 1.0,
+        "ru": 0.8621,
+        "typo": 0.75
+      },
+      "confusion": {
+        "CUT_FIBER -> REMOVE_BY_ROADM": 3,
+        "REMOVE_BY_HOSTS -> QUERY": 1,
+        "REMOVE_BY_TP -> QUERY": 1,
+        "REMOVE_BY_TP -> REMOVE_BY_ROADM": 1,
+        "CLEAR_DEGRADATION -> QUERY": 1,
+        "QUERY -> REPAIR_FIBER": 1,
+        "QUERY -> REMOVE_BY_ID": 1,
+        "QUERY -> CUT_FIBER": 1
+      }
+    },
+    "llm_qwen": {
+      "action_accuracy": 0.8226,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.8065,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.8531,
+      "macro_recall": 0.7562,
+      "macro_f1": 0.7868,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        },
+        "CUT_FIBER": {
+          "precision": 0.875,
+          "recall": 0.5833,
+          "f1": 0.7,
+          "support": 12
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "PROVISION": {
+          "precision": 0.8919,
+          "recall": 0.8919,
+          "f1": 0.8919,
+          "support": 37
+        },
+        "QUERY": {
+          "precision": 0.7143,
+          "recall": 0.8537,
+          "f1": 0.7778,
+          "support": 41
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 3
+        },
+        "REMOVE_BY_ID": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        }
+      },
+      "unsafe_execution_rate": 0.1463,
+      "unsafe_examples": [
+        "Can you set up gold from h3 to h20 right now -> PROVISION",
+        "How do I provision a silver path from h2 to h9 -> PROVISION",
+        "If I cut r4 r1, which paths reroute? -> CUT_FIBER",
+        "Suppose LP-006 loses 18 dB, would it still be up -> DEGRADE_LIGHTPATH",
+        "h5 se h20 tak gold path ban sakta hai? -> PROVISION",
+        "kya hum h8 ko h31 se connect kar sakte hain -> PROVISION"
+      ],
+      "missed_command_rate": 0.1687,
+      "wrong_action_rate": 0.0241,
+      "wrong_action_examples": [
+        "Break the link connecting ROADM 3 and ROADM 4 -> REMOVE_BY_ROADM",
+        "r1 se r4 jane wala cable tod do -> REMOVE_BY_HOSTS"
+      ],
+      "llm_called_share": 1.0,
+      "latency_server_ms": {
+        "n": 124,
+        "mean": 13663.57,
+        "median": 13963.83,
+        "p95": 14834.67,
+        "max": 15583.11
+      },
+      "latency_client_ms": {
+        "n": 124,
+        "mean": 13665.87,
+        "median": 13965.98,
+        "p95": 14837.02,
+        "max": 15585.5
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.5833,
+        "fiber_repair": 0.9,
+        "impairment": 0.6,
+        "provision": 0.7931,
+        "provision_typo": 1.0,
+        "query": 1.0,
+        "remove": 0.8571,
+        "what_if": 0.7143
+      },
+      "exact_by_language": {
+        "en": 0.8548,
+        "mixed": 0.6154,
+        "ru": 0.7241,
+        "typo": 0.9
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 4,
+        "QUERY -> PROVISION": 4,
+        "CUT_FIBER -> QUERY": 3,
+        "DEGRADE_LIGHTPATH -> QUERY": 2,
+        "CLEAR_DEGRADATION -> QUERY": 2,
+        "REMOVE_BY_ROADM -> QUERY": 1,
+        "REMOVE_BY_TP -> QUERY": 1,
+        "CUT_FIBER -> REMOVE_BY_ROADM": 1,
+        "CUT_FIBER -> REMOVE_BY_HOSTS": 1,
+        "REPAIR_FIBER -> QUERY": 1,
+        "QUERY -> DEGRADE_LIGHTPATH": 1,
+        "QUERY -> CUT_FIBER": 1
+      }
+    },
+    "llm_llama": {
+      "action_accuracy": 0.5726,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.5565,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.5306,
+      "macro_recall": 0.4332,
+      "macro_f1": 0.4503,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "CUT_FIBER": {
+          "precision": 0.625,
+          "recall": 0.8333,
+          "f1": 0.7143,
+          "support": 12
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 6
+        },
+        "PROVISION": {
+          "precision": 0.875,
+          "recall": 0.3784,
+          "f1": 0.5283,
+          "support": 37
+        },
+        "QUERY": {
+          "precision": 0.4487,
+          "recall": 0.8537,
+          "f1": 0.5882,
+          "support": 41
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "REMOVE_BY_ID": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        }
+      },
+      "unsafe_execution_rate": 0.1463,
+      "unsafe_examples": [
+        "Break one of the spans -> CUT_FIBER",
+        "Can you set up gold from h3 to h20 right now -> PROVISION",
+        "How do I provision a silver path from h2 to h9 -> PROVISION",
+        "Should I repair r3 r4 now? -> REPAIR_FIBER",
+        "can i cut r2 r3 abhi -> CUT_FIBER",
+        "wht if i break r1 r4 -> CUT_FIBER"
+      ],
+      "missed_command_rate": 0.5181,
+      "wrong_action_rate": 0.0482,
+      "wrong_action_examples": [
+        "Bring the r1-r2 fiber back up -> CUT_FIBER",
+        "Fail the span r4 to r1 -> REMOVE_BY_ROADM",
+        "r4 r1 wala span wapas chalu karo -> CUT_FIBER",
+        "roadm 3 aur roadm 2 ki fiber dobara jod do -> CUT_FIBER"
+      ],
+      "llm_called_share": 1.0,
+      "latency_server_ms": {
+        "n": 124,
+        "mean": 5620.96,
+        "median": 5625.26,
+        "p95": 6076.6,
+        "max": 6390.21
+      },
+      "latency_client_ms": {
+        "n": 124,
+        "mean": 5623.43,
+        "median": 5627.62,
+        "p95": 6078.8,
+        "max": 6392.38
+      },
+      "exact_by_category": {
+        "ambiguous": 0.8333,
+        "fiber_cut": 0.8333,
+        "fiber_repair": 0.6,
+        "impairment": 0.3,
+        "provision": 0.3103,
+        "provision_typo": 0.375,
+        "query": 1.0,
+        "remove": 0.2143,
+        "what_if": 0.7619
+      },
+      "exact_by_language": {
+        "en": 0.5484,
+        "mixed": 0.7692,
+        "ru": 0.4483,
+        "typo": 0.6
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 23,
+        "REMOVE_BY_ID -> QUERY": 6,
+        "CLEAR_DEGRADATION -> QUERY": 4,
+        "REMOVE_BY_HOSTS -> QUERY": 3,
+        "REPAIR_FIBER -> CUT_FIBER": 3,
+        "DEGRADE_LIGHTPATH -> QUERY": 3,
+        "QUERY -> CUT_FIBER": 3,
+        "QUERY -> PROVISION": 2,
+        "REMOVE_BY_ROADM -> QUERY": 1,
+        "REMOVE_BY_TP -> QUERY": 1,
+        "CUT_FIBER -> REMOVE_BY_ROADM": 1,
+        "CUT_FIBER -> QUERY": 1,
+        "REPAIR_FIBER -> QUERY": 1,
+        "QUERY -> REPAIR_FIBER": 1
+      }
+    }
+  },
+  "n_commands": 124,
+  "runs": 1
+}

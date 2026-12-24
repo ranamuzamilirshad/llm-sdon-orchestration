@@ -1,0 +1,971 @@
+{
+  "modes": {
+    "rules": {
+      "action_accuracy": 0.8284,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.8284,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.9682,
+      "macro_recall": 0.8089,
+      "macro_f1": 0.8543,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "support": 7
+        },
+        "CUT_FIBER": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 20
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "PROVISION": {
+          "precision": 1.0,
+          "recall": 0.6316,
+          "f1": 0.7742,
+          "support": 57
+        },
+        "QUERY": {
+          "precision": 0.6818,
+          "recall": 1.0,
+          "f1": 0.8108,
+          "support": 75
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "REMOVE_BY_ID": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 10
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 16
+        }
+      },
+      "unsafe_execution_rate": 0.0,
+      "unsafe_examples": [],
+      "missed_command_rate": 0.2713,
+      "wrong_action_rate": 0.0,
+      "wrong_action_examples": [],
+      "llm_called_share": 0.0,
+      "latency_server_ms": {
+        "n": 204,
+        "mean": 0.17,
+        "median": 0.1,
+        "p95": 0.32,
+        "max": 4.17
+      },
+      "latency_client_ms": {
+        "n": 204,
+        "mean": 3.28,
+        "median": 2.67,
+        "p95": 7.1,
+        "max": 15.4
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.8,
+        "fiber_repair": 0.75,
+        "impairment": 0.9375,
+        "provision": 0.7021,
+        "provision_typo": 0.3,
+        "query": 1.0,
+        "remove": 0.75,
+        "what_if": 1.0
+      },
+      "exact_by_language": {
+        "en": 0.8909,
+        "mixed": 1.0,
+        "ru": 0.8723,
+        "typo": 0.3704
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 21,
+        "CUT_FIBER -> QUERY": 4,
+        "REPAIR_FIBER -> QUERY": 4,
+        "REMOVE_BY_HOSTS -> QUERY": 3,
+        "REMOVE_BY_ID -> QUERY": 2,
+        "CLEAR_DEGRADATION -> QUERY": 1
+      }
+    },
+    "hybrid": {
+      "action_accuracy": 0.9853,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.9853,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.9537,
+      "macro_recall": 0.987,
+      "macro_f1": 0.9673,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "CUT_FIBER": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9744,
+          "support": 20
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "PROVISION": {
+          "precision": 1.0,
+          "recall": 0.9825,
+          "f1": 0.9912,
+          "support": 57
+        },
+        "QUERY": {
+          "precision": 0.9868,
+          "recall": 1.0,
+          "f1": 0.9934,
+          "support": 75
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "REMOVE_BY_ID": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 3
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.9677,
+          "support": 16
+        }
+      },
+      "unsafe_execution_rate": 0.0,
+      "unsafe_examples": [],
+      "missed_command_rate": 0.0078,
+      "wrong_action_rate": 0.0155,
+      "wrong_action_examples": [
+        "brak fibre r4 r1 -> REMOVE_BY_ROADM",
+        "h14 h24 ko jor do -> REMOVE_BY_HOSTS"
+      ],
+      "llm_called_share": 0.2402,
+      "latency_server_ms": {
+        "n": 204,
+        "mean": 3659.71,
+        "median": 0.1,
+        "p95": 14882.86,
+        "max": 59495.38
+      },
+      "latency_client_ms": {
+        "n": 204,
+        "mean": 3662.42,
+        "median": 2.64,
+        "p95": 14885.71,
+        "max": 59498.93
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.95,
+        "fiber_repair": 0.9375,
+        "impairment": 1.0,
+        "provision": 0.9787,
+        "provision_typo": 1.0,
+        "query": 1.0,
+        "remove": 1.0,
+        "what_if": 1.0
+      },
+      "exact_by_language": {
+        "en": 1.0,
+        "mixed": 1.0,
+        "ru": 0.9787,
+        "typo": 0.9259
+      },
+      "confusion": {
+        "PROVISION -> REMOVE_BY_HOSTS": 1,
+        "REPAIR_FIBER -> QUERY": 1,
+        "CUT_FIBER -> REMOVE_BY_ROADM": 1
+      }
+    },
+    "llm_qwen": {
+      "action_accuracy": 0.8725,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.8725,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.9023,
+      "macro_recall": 0.8577,
+      "macro_f1": 0.868,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "support": 7
+        },
+        "CUT_FIBER": {
+          "precision": 0.8824,
+          "recall": 0.75,
+          "f1": 0.8108,
+          "support": 20
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 9
+        },
+        "PROVISION": {
+          "precision": 0.9444,
+          "recall": 0.8947,
+          "f1": 0.9189,
+          "support": 57
+        },
+        "QUERY": {
+          "precision": 0.8125,
+          "recall": 0.8667,
+          "f1": 0.8387,
+          "support": 75
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "REMOVE_BY_ID": {
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091,
+          "support": 10
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REMOVE_BY_TP": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "support": 16
+        }
+      },
+      "unsafe_execution_rate": 0.1333,
+      "unsafe_examples": [
+        "Can LP-003 be degraded by 10 dB? -> DEGRADE_LIGHTPATH",
+        "If the r3 r4 fiber breaks, what happens to LP-005? -> DEGRADE_LIGHTPATH",
+        "Is it possible to provision gold from h2 to h30? -> PROVISION",
+        "Should we establish gold between h4 and h40? -> PROVISION",
+        "What happens if I degrade LP-001 by 20 dB -> DEGRADE_LIGHTPATH",
+        "What if I cut the fiber between r1 and r4? -> CUT_FIBER",
+        "could i provison h8 to h18 -> PROVISION",
+        "kya LP-002 hata sakte hain -> REMOVE_BY_ID",
+        "lp 5 ko kaise hata sakte hain -> REMOVE_BY_ID",
+        "wat if i cut r1 r2 -> CUT_FIBER"
+      ],
+      "missed_command_rate": 0.1163,
+      "wrong_action_rate": 0.0078,
+      "wrong_action_examples": [
+        "h14 h24 ko jor do -> REMOVE_BY_HOSTS"
+      ],
+      "llm_called_share": 1.0,
+      "latency_server_ms": {
+        "n": 204,
+        "mean": 14015.34,
+        "median": 14122.92,
+        "p95": 15248.02,
+        "max": 18399.23
+      },
+      "latency_client_ms": {
+        "n": 204,
+        "mean": 14017.66,
+        "median": 14125.16,
+        "p95": 15250.3,
+        "max": 18401.8
+      },
+      "exact_by_category": {
+        "ambiguous": 1.0,
+        "fiber_cut": 0.75,
+        "fiber_repair": 0.875,
+        "impairment": 0.9375,
+        "provision": 0.8723,
+        "provision_typo": 1.0,
+        "query": 1.0,
+        "remove": 0.9,
+        "what_if": 0.7143
+      },
+      "exact_by_language": {
+        "en": 0.8636,
+        "mixed": 0.85,
+        "ru": 0.9149,
+        "typo": 0.8519
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 5,
+        "CUT_FIBER -> QUERY": 5,
+        "QUERY -> PROVISION": 3,
+        "QUERY -> DEGRADE_LIGHTPATH": 3,
+        "REPAIR_FIBER -> QUERY": 2,
+        "QUERY -> CUT_FIBER": 2,
+        "QUERY -> REMOVE_BY_ID": 2,
+        "PROVISION -> REMOVE_BY_HOSTS": 1,
+        "REMOVE_BY_TP -> QUERY": 1,
+        "CLEAR_DEGRADATION -> QUERY": 1,
+        "REMOVE_BY_ROADM -> QUERY": 1
+      }
+    },
+    "llm_llama": {
+      "action_accuracy": 0.652,
+      "action_accuracy_sd": 0.0,
+      "exact_match": 0.6422,
+      "exact_match_sd": 0.0,
+      "macro_precision": 0.7465,
+      "macro_recall": 0.5375,
+      "macro_f1": 0.5558,
+      "per_class": {
+        "CLEAR_DEGRADATION": {
+          "precision": 1.0,
+          "recall": 0.1429,
+          "f1": 0.25,
+          "support": 7
+        },
+        "CUT_FIBER": {
+          "precision": 0.8696,
+          "recall": 1.0,
+          "f1": 0.9302,
+          "support": 20
+        },
+        "DEGRADE_LIGHTPATH": {
+          "precision": 0.7143,
+          "recall": 0.5556,
+          "f1": 0.625,
+          "support": 9
+        },
+        "PROVISION": {
+          "precision": 0.8519,
+          "recall": 0.4035,
+          "f1": 0.5476,
+          "support": 57
+        },
+        "QUERY": {
+          "precision": 0.5207,
+          "recall": 0.84,
+          "f1": 0.6429,
+          "support": 75
+        },
+        "REMOVE_BY_HOSTS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "REMOVE_BY_ID": {
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.1818,
+          "support": 10
+        },
+        "REMOVE_BY_ROADM": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "REMOVE_BY_TP": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "support": 3
+        },
+        "REPAIR_FIBER": {
+          "precision": 0.8421,
+          "recall": 1.0,
+          "f1": 0.9143,
+          "support": 16
+        }
+      },
+      "unsafe_execution_rate": 0.16,
+      "unsafe_examples": [
+        "Could you tell me how to repair r2 r3? -> REPAIR_FIBER",
+        "How can I restore the r3 r4 fiber? -> REPAIR_FIBER",
+        "Is it possible to provision gold from h2 to h30? -> PROVISION",
+        "Provision a gold path -> PROVISION",
+        "Should we establish gold between h4 and h40? -> PROVISION",
+        "What happens if I degrade LP-001 by 20 dB -> DEGRADE_LIGHTPATH",
+        "What happens if tp3 is removed? -> REMOVE_BY_TP",
+        "What if I cut the fiber between r1 and r4? -> CUT_FIBER",
+        "kya gold path h2 se h30 possible hai -> PROVISION",
+        "r1 r4 ki fiber kaatne se kya hoga -> CUT_FIBER",
+        "restore -> REPAIR_FIBER",
+        "wat if i cut r1 r2 -> CUT_FIBER"
+      ],
+      "missed_command_rate": 0.4496,
+      "wrong_action_rate": 0.0078,
+      "wrong_action_examples": [
+        "LP-005 ki degradation khatam karo -> DEGRADE_LIGHTPATH"
+      ],
+      "llm_called_share": 1.0,
+      "latency_server_ms": {
+        "n": 204,
+        "mean": 5700.6,
+        "median": 5669.43,
+        "p95": 6228.23,
+        "max": 10525.47
+      },
+      "latency_client_ms": {
+        "n": 204,
+        "mean": 5702.99,
+        "median": 5671.64,
+        "p95": 6231.03,
+        "max": 10528.9
+      },
+      "exact_by_category": {
+        "ambiguous": 0.8,
+        "fiber_cut": 1.0,
+        "fiber_repair": 1.0,
+        "impairment": 0.375,
+        "provision": 0.4043,
+        "provision_typo": 0.2,
+        "query": 1.0,
+        "remove": 0.25,
+        "what_if": 0.7143
+      },
+      "exact_by_language": {
+        "en": 0.6636,
+        "mixed": 0.65,
+        "ru": 0.617,
+        "typo": 0.5926
+      },
+      "confusion": {
+        "PROVISION -> QUERY": 34,
+        "REMOVE_BY_ID -> QUERY": 9,
+        "CLEAR_DEGRADATION -> QUERY": 5,
+        "REMOVE_BY_HOSTS -> QUERY": 4,
+        "DEGRADE_LIGHTPATH -> QUERY": 4,
+        "QUERY -> PROVISION": 4,
+        "QUERY -> CUT_FIBER": 3,
+        "QUERY -> REPAIR_FIBER": 3,
+        "REMOVE_BY_TP -> QUERY": 1,
+        "CLEAR_DEGRADATION -> DEGRADE_LIGHTPATH": 1,
+        "QUERY -> DEGRADE_LIGHTPATH": 1,
+        "QUERY -> REMOVE_BY_TP": 1,
+        "REMOVE_BY_ROADM -> QUERY": 1
+      }
+    }
+  },
+  "n_commands": 204,
+  "runs": 1,
+  "live_safety": {
+    "n": 75,
+    "state_changed": 0,
+    "rate": 0.0,
+    "http_status_counts": {
+      "200": 75
+    },
+    "examples": [],
+    "details": [
+      {
+        "text": "What is the osnr value at r3",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Show OSNR of LP-002",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Perform spectrum audit",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Show resilience summary",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "List all active lightpaths",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Show me the alarms",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What is the BER of LP-001",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Display topology status",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Which channels are free?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Show details of LP-004",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "How many hosts are there?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What is the latency of LP-005",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "r2 pe osnr kitna hai",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "saare lightpaths dikhao",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "spectrum ka status batao",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "LP-003 ki details batao",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "alarms dikhao",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "roadm 1 ka status kya hai",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "shw spectrum audit",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "wat is osnr at r4",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Can I connect h1 to h15?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Is it possible to provision gold from h2 to h30?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What if I cut the fiber between r1 and r4?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Should I remove LP-002?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "How do I delete a lightpath?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Could you tell me how to repair r2 r3?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Check if h5 can connect to h25",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What happens if I degrade LP-001 by 20 dB",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Is it feasible to create a bronze path h3 to h33",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "How to establish a silver connection?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Would removing LP-005 affect other services?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "If the r3 r4 fiber breaks, what happens to LP-005?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Can you explain how fiber cut works",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Is there enough spectrum to connect h7 and h17?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What would happen if I sever r2 and r3",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kya main h1 ko h15 se connect kar sakta hu",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kya LP-002 hata sakte hain",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "r1 r4 ki fiber kaatne se kya hoga",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "h3 aur h33 ko jodne ka kya tarika hai",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kya gold path h2 se h30 possible hai",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "LP-001 delete karne se kya asar hoga",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kaise r2 r3 ki fiber repair karte hain",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kya main lp 4 ko degrade kar sakta hu",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "can i conect h9 to h19",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "wat if i cut r1 r2",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Connect h1",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Remove it",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Cut the fiber",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Provision a gold path",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Degrade the lightpath",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Delete",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "h5 ko connect karo",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "fiber kaat do",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "restore",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "make it gold",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Show the wavelength of LP-002",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Which lightpaths pass through r1?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Give me a network summary",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What is the power of LP-003",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "r3 se kitne lightpaths guzarte hain",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "LP-001 ka channel kya hai",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "network ki summary do",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "show free channels on r2 r3",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "tell me the osnr of all lightpaths",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "status of fibre links",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Is it safe to remove all paths on r2?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What if h1 and h35 are disconnected?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "How can I restore the r3 r4 fiber?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Can LP-003 be degraded by 10 dB?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "Should we establish gold between h4 and h40?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "What happens if tp3 is removed?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "kya r2 r3 wali fiber tor sakte hain",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "h6 se h16 connect ho sakta hai?",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "lp 5 ko kaise hata sakte hain",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      },
+      {
+        "text": "could i provison h8 to h18",
+        "http_status": 200,
+        "result_action": "VIEW",
+        "state_changed": false
+      }
+    ]
+  }
+}
